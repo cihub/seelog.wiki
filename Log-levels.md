@@ -41,7 +41,6 @@ NOTE 1: This example doesn't actually make any sense in terms of calculations. J
 NOTE 2: We know that there is a 'time.Sleep(1e9)' between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
 
 ```go
-
 package main
 
 import (
@@ -50,111 +49,107 @@ import (
 	"time"
 )
 
-type calcStruct struct {
+type inputData struct {
 	x, y int
 }
 
-type resultStruct struct {
+type outputData struct {
 	result int
 	error bool
 }
 
-var inputs chan calcStruct
-var outputs chan resultStruct
+var inputs chan inputData
+var outputs chan outputData
 var criticalChan chan int
 
 func internalCalculationFunc(x, y int) (result int, err os.Error) {
 	log.Debug("calculating z. x:%d y:%d", x, y)
 	z := y
-	
-	if x == 3 {
-		log.Trace("x==3")
-		panic("Strange failure!")
-	}
-	
-	if y == 1 {
-		log.Trace("y==1")
+	switch {
+	case x == 3 :
+		log.Trace("x == 3")
+		panic("Failure.")
+	case y == 1 :
+		log.Trace("y == 1")
 		return 0, os.NewError("Error!")
-	}
-	
-	if y == 2 {
+	case y == 2 :
 		log.Trace("y == 2")
 		z = x
-	} else {
-		log.Trace("else")
+	default :
+		log.Trace("default")
 		z += x
 	}
-	
 	log.Trace("z:%d",z)
-	
 	retVal := z-3
-	
 	log.Debug("Returning %d", retVal)
 	
 	return retVal, nil
 }
 
-
-func sendSignals(dest chan calcStruct) {
+func generateInputs(dest chan inputData) {
 	time.Sleep(1e9)
 	log.Debug("Sending 2 3")
-	dest <- calcStruct{x:2, y:3}
+	dest <- inputData{x : 2, y : 3}
+	
 	time.Sleep(1e9)
 	log.Debug("Sending 2 1")
-	dest <- calcStruct{x:2, y:1}
+	dest <- inputData{x : 2, y : 1}
+	
 	time.Sleep(1e9)
 	log.Debug("Sending 3 4")
-	dest <- calcStruct{x:3, y:4}
+	dest <- inputData{x : 3, y : 4}
+	
 	time.Sleep(1e9)
 	log.Debug("Sending critical")
 	criticalChan <- 1
 }
 
-func doSomethingWithResults(res chan resultStruct) {
+func consumeResults(res chan outputData) {
 	for {
 		select {
 			case <- outputs:
-			//
+			// At this point we get and consume resultant value
 		}
 	}
 }
 
-func processInput(input calcStruct) {
+func processInput(input inputData) {
 	defer func() {
 		if r := recover(); r != nil {
             log.Error("Unexpected error occurred: %v", r)
-			outputs <- resultStruct{result:0, error:true}
+			outputs <- outputData{result : 0, error : true}
         }
 	}()
 	log.Info("Received input signal. x:%d y:%d", input.x, input.y)	
 	
-	res, err := internalCalculationFunc(input.x, input.y)
-				
+	res, err := internalCalculationFunc(input.x, input.y)	
 	if err != nil {
-		log.Warn("Strange error in calculations occurred: %s", err.String())
+		log.Warn("Error in calculation: %s", err.String())
 	}
-			
+	
 	log.Info("Returning result: %d error: %t", res, err != nil)		
-	outputs <- resultStruct{result:res, error:err != nil}	
+	outputs <- outputData{result : res, error : err != nil}	
 }
 
 func main() {
-	inputs = make(chan calcStruct)
-	outputs = make(chan resultStruct)
+	inputs = make(chan inputData)
+	outputs = make(chan outputData)
 	criticalChan = make(chan int)
-	log.Info("App started!")
-	go doSomethingWithResults(outputs)
-	log.Info("Started receiving results")
-	go sendSignals(inputs)
-	log.Info("Started sending signals")
-		
+	log.Info("App started.")
+	
+	go consumeResults(outputs)
+	log.Info("Started receiving results.")
+	
+	go generateInputs(inputs)
+	log.Info("Started sending signals.")
+	
 	for {
 		select {
 			case input := <- inputs:
 				processInput(input)
 			case <- criticalChan:
-				log. Critical("Someone wrote to criticalChan! Shutting down!")
-				panic("Big problem! Shutting down")
+				log. Critical("Caught value from criticalChan: Go shut down.")
+				panic("Shut down due to critical fault.")
 		}	
 	}
 }
