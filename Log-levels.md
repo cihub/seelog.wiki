@@ -116,12 +116,12 @@ func consumeResults(res chan outputData) {
 func processInput(input inputData) {
 	defer func() {
 		if r := recover(); r != nil {
-            log.Error("Unexpected error occurred: %v", r)
+                        log.Error("Unexpected error occurred: %v", r)
 			outputs <- outputData{result : 0, error : true}
-        }
+                }
 	}()
-	log.Info("Received input signal. x:%d y:%d", input.x, input.y)	
-	
+	log.Info("Received input signal. x:%d y:%d", input.x, input.y)
+
 	res, err := internalCalculationFunc(input.x, input.y)	
 	if err != nil {
 		log.Warn("Error in calculation: %s", err.String())
