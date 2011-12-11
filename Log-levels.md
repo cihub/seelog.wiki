@@ -1,5 +1,5 @@
 ## Introduction
-This document represents our vision of log level gradations, log level meanings, and usage scope. This topic is debatable and there are several concepts, but as we are tuning our code in context of our vision, it is recommended not to deviate from our concepts too much.
+This document represents our vision of the sealog's level gradations, level meanings, and usage scopes. This topic is still debatable as we are tuning the sealog code, it is recommended not to deviate from our concepts too much.
 
 ## Supported log levels
 * **Trace** - Pervasive information about states of all elementary constructs. Use 'Trace' for deep debugging to find a problem part of a function, to check values of temporary variables
@@ -35,9 +35,9 @@ This document represents our vision of log level gradations, log level meanings,
   * "Fatal error: ... App is shutting down to prevent data corruption or loss"
 
 ## Example
-Let's check a working example, which demonstrates usage of log levels in scope of our vision. 
+Take a look at the working example which demonstrates conceptual usage of sealog's levels. 
 
-NOTE 1: This example doesn't actually make any sense in terms of calculations. Just to demonstrate difference in log level usage contexts.
+NOTE 1: This example doesn't actually make any sense in terms of calculations. It's just highlight the difference in log level usage contexts.
 NOTE 2: We know that there is a 'time.Sleep(1e9)' between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
 
 ```go
@@ -148,7 +148,7 @@ func main() {
 			case input := <- inputs:
 				processInput(input)
 			case <- criticalChan:
-				log. Critical("Caught value from criticalChan: Go shut down.")
+				log.Critical("Caught value from criticalChan: Go shut down.")
 				panic("Shut down due to critical fault.")
 		}	
 	}
