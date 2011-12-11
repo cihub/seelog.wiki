@@ -79,10 +79,10 @@ func internalCalculationFunc(x, y int) (result int, err os.Error) {
 	}
 	
 	if y == 2 {
-		log.Trace("x==y")
+		log.Trace("y == 2")
 		z = x
 	} else {
-		log.Trace("x!=y")
+		log.Trace("else")
 		z += x
 	}
 	
