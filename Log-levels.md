@@ -51,8 +51,7 @@ import (
 )
 
 type calcStruct struct {
-	x int
-	y int
+	x, y int
 }
 
 type resultStruct struct {
