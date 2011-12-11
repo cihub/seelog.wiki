@@ -17,4 +17,5 @@ import log "github.com/cihub/sealog"
 
 func main() {
 	log.Info("Hello from Sealog!")
-}```
+}
+```
