@@ -7,3 +7,14 @@ log.Info("Hello from Sealog!")
 ```
 
 'Info' is just one of the log levels supported by Sealog. You can use Trace, Debug, Info, Warn, Error, Critical.
+
+## Working example
+
+```go
+package main
+
+import log "github.com/cihub/sealog"
+
+func main() {
+	log.Info("Hello from Sealog!")
+}```
