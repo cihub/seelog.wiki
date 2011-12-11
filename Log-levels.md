@@ -38,7 +38,7 @@ This document represents our vision of log level gradations, log level meanings,
 Let's check a working example, which demonstrates usage of log levels in scope of our vision. 
 
 NOTE 1: This example doesn't actually make any sense in terms of calculations. Just to demonstrate difference in log level usage contexts.
-NOTE 2: We know that there is a 'time.Sleep(1e9)' between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled
+NOTE 2: We know that there is a 'time.Sleep(1e9)' between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
 
 ```go
 
