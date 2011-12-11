@@ -3,3 +3,4 @@ Natively written in the [Go](http://golang.org/) programming language.
 
 * [Installation](https://github.com/cihub/sealog/wiki/Installation)
 * [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
+* [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
