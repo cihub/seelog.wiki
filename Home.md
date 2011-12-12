@@ -3,7 +3,7 @@ Natively written in the [Go](http://golang.org/) programming language.
 
 If you are new to Sealog, we recommend to read the following sections from top to bottom.
 
-Basic sections:
+## Basic sections:
 
 * [Installation](https://github.com/cihub/sealog/wiki/Installation)
 * [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
@@ -12,7 +12,7 @@ Basic sections:
 * Dispatchers and outputs
 * Formatting
 
-Advanced sections:
+## Advanced sections:
 
 * Behaviors
 * [Sealog concept](https://github.com/cihub/sealog/wiki/Sealog-concept)
