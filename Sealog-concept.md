@@ -91,6 +91,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
 **Description:** sealog.Info("test") is called in any function in file 'perfcriticalfile.go'.
 
 **Result:** no output is produced
+
 **Explanation:**
 
 ![Case 3 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SealogCase3.png)
