@@ -1,13 +1,6 @@
 Sealog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
 Natively written in the [Go](http://golang.org/) programming language. 
 
-Sealog examples can be found in 'examples' folder. Current example list: 
-
-* **examples/exceptions** - demonstrates constraints and exceptions
-* **examples/outputs** - demonstrates dispatchers and writers
-* **examples/formats** - demonstrates formats
-* **examples/behavior** - demonstrates behaviors
-
 If you are new to Sealog, we recommend to read the following sections from top to bottom.
 
 ## Basic sections:
@@ -28,4 +21,11 @@ If you are new to Sealog, we recommend to read the following sections from top t
 * Using multiple loggers
 * Changing config on the fly
 
+## Examples
 
+Sealog examples can be found in 'examples' folder. Current example list: 
+
+* **examples/exceptions** - demonstrates constraints and exceptions
+* **examples/outputs** - demonstrates dispatchers and writers
+* **examples/formats** - demonstrates formats
+* **examples/behavior** - demonstrates behaviors
