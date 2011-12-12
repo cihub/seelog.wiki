@@ -83,7 +83,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
 3. Behavior subsystem uses default behavior (because nothing is specified in config). This is an asynchronous loop behavior. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
 4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
 5. Dispatcher dispatches the message to two outputs: a file and a filter.
-   1. File output uses an associated format "common" ([%LVL] %Msg) and uses it to format message and write to the file "file.log"
+   1. File output uses an associated format "common" ([%LVL] %Msg) to format message and write to the file "file.log"
    2. Filter output only allows messages with level="critical", so this message is skipped by this filter
 
 ### Case 3
@@ -119,7 +119,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
 3. Behavior subsystem uses default behavior (because nothing is specified in config). This is an asynchronous loop behavior. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
 4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
 5. Dispatcher dispatches the message to two outputs: a file and a filter.
-   1. File output uses an associated format "common" ([%LVL] %Msg) and uses it to format message and write to the file "file.log"
+   1. File output uses an associated format "common" ([%LVL] %Msg) to format message and write to the file "file.log"
    2. Filter allows messages with level="critical", so this message is allowed to filter sub-elements
-      1. File output uses an associated format "critical" (%Time %Date %RelFile %Func %Msg) and uses it to format message and write to the file "critical.log"
-      2. Smtp output uses an associated format "criticalemail" (Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog) and uses it to format message and send to e-mail "admin@cin.io"
+      1. File output uses an associated format "critical" (%Time %Date %RelFile %Func %Msg) to format message and write to the file "critical.log"
+      2. Smtp output uses an associated format "criticalemail" (Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog) to format message and send to e-mail "admin@cin.io"
