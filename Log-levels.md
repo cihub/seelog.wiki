@@ -1,13 +1,13 @@
 ## Introduction
-This document represents our vision of the sealog's level gradations, level meanings, and usage scopes. This topic is under final stabilization as we are still tuning Sealog code according to our concepts, however we recommend to stick to the basic rules.
+This document represents our vision of the sealog's level gradations, level meanings, and usage scopes. This topic is under final stabilization as we are still tuning Sealog code according to our concepts, however we recommend you to stick to the basic rules.
 
 ## Supported log levels
-* **Trace** - Pervasive information about states of all elementary constructs. Use 'Trace' for deep debugging to find a problem part of a function, to check values of temporary variables
-* **Debug** - Produces detailed report on system behavior. Diagnostically helpful messages that let you find problems during development
-* **Info** - General information about app work. You should use 'Info' level in your code so that you could leave it 'enabled' even in production. So it is a 'production log level'
-* **Warn** - Small errors, strange situations, failures that are automatically handled in a safe manner
-* **Error** - Serious failure that affects application logic. Not fatal, however, doesn't force app shutdown
-* **Critical** - Final message before app’s death
+* **Trace** - For pervasive information on states of all elementary constructs. Use 'Trace' for in-depth debugging to find problem parts of a function, to check values of temporary variables, etc.
+* **Debug** - For detailed system behavior reports and diagnostic messages to help to locate problems during development.
+* **Info** - For general information on the application's work. Use 'Info' level in your code so that you could leave it 'enabled' even in production. So it is a 'production log level'.
+* **Warn** - For indicating small errors, strange situations, failures that are automatically handled in a safe manner.
+* **Error** - For severe failures that affects application's workflow, not fatal, however (without forcing app shutdown).
+* **Critical** - For producing final messages before application’s death.
 * **Off** - A special log level used to turn off logging
 
 ## Examples of log messages
