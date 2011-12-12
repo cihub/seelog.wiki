@@ -2,7 +2,7 @@
 
 This is a simplified diagram that shows the general parts of Sealog that are used when the log methods are called.
 
-![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SeaLogPipe.png)
+![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/LogPipe.png)
 
 ### A brief description of each block
 * **Sealog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging. This is the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends on them.
@@ -16,3 +16,75 @@ This is a simplified diagram that shows the general parts of Sealog that are use
 * **Dispatcher** is a subsystem which dispatches the message according to the dispatcher configuration. For example, if you want to log to a file, to console, and to network, dispatcher would send the message to these three outputs. 
 * **Format** is a formatting subsystem which provides messages formatting functionality. This is actually the most dangerous place in context of performance. For example, if you choose format like “%Date/%Time [%Level] %Msg”, it would significantly hit the performance, because %Date or %Time both uses the standard Go package ‘time’ and the standard ‘Format’ function for every log message. For example, during one of our early proof-of-concept performance tests of one of our Sealog releases pprof tool showed us that ‘time.Format’ took about 40% of all the time our tests took. So, when high performance is needed, we recommend to use fast “%Ns” format verb, which maps to current time in nanoseconds without any conversions or string formatting operations.
 * **Writers** are the final receivers of the formatted log messages. These are byte receivers and transfer them to hard drive, netword, e-mail, etc. This is another dangerous place in terms of performance. For example, writing to console would significantly lag your app, while writing to file would be less dangerous. And some buffered writers would be even more faster.
+
+## Example
+
+Here is an example which is created to show how the log messages travel through the pipeline. We are going to create a config, explain the goals of this config, and then try to log with different log levels in different functions and see what happens.
+
+### Config 
+
+NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be changed in later versions so this document may be outdated but demonstrates the concept.
+
+```xml
+<sealog minlevel="info">
+    <exceptions>
+        <exception filepattern="perfcriticalfile.go" minlevel="critical"/>
+    </exceptions>
+    <outputs format="common">
+        <file path="file.log"/>
+        <filter levels="critical">
+            <file path="critical.log" formatid="critical"/>
+            <smtp credentialsfile="smtp.cred" address=”admin@cin.io” formatid="criticalemail"/>
+        </filter>
+    </outputs>
+    <formats>
+        <format id="common" format="[%LVL] %Msg"/>
+        <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
+        <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent my Sealog"/>
+    </formats>
+</sealog>
+```
+
+### Config description
+
+* We have a production server, so we want only a few info messages, errors, warnings, critical error messages. We wrote these so that it doesn't hit performance. That's why we set '<sealog minlevel="info">'.
+* We want all of these to be written using a high-performance format "%Ns [%LVL] %Msg", which doesn't use the time.Format or any other operations that would hit performance.
+* For critical errors (Probably server dies with these messages or something becomes totally broken) we want a separate file and a separate format that gives full detail of what happened and where it happened. These messages rarely occur, so we can use an inefficient, but more readable format "%Time %Date %RelFile %Func %Msg" with more info in it.
+* We also want these messages to be sent to our administrator's e-mail. 
+* We have a performance bottleneck file 'perfcriticalfile' and we want an exception for this file: we want only critical errors to be logged from it. 
+
+### Case 1
+
+**Description:** sealog.Debug("test") is called in method 'someFunc' in file 'someFile.go'.
+
+**Result:** no output is produced
+
+**Explanation:**
+
+![Case 1 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SealogCase1.png)
+
+1. Called Sealog with log level = "Debug" and message = "test"
+2. Sealog analyzer found that 'Debug' level is not used anywhere, so it is disabled and sealog.Debug(..) does nothing and returns immediately
+
+### Case 2
+
+**Description:** sealog.Info("test") is called in method 'someFunc' in file 'someFile.go'.
+
+**Result:** 
+
+After some time in other goroutine (default behavior is 'asynchronous') the following happens:
+* "[INF] test" is written to file.log
+
+**Explanation:**
+
+![Case 2 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SealogCase2.png)
+
+1. Called Sealog with log level = "Info" and message = "test"
+2. Sealog analyzer found that 'Info' level is used somewhere, so message is allowed to enter the Behavior subsystem
+3. Behavior subsystem uses default behavior (because nothing is specified in config). This is an asynchronous loop behavior. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
+4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
+5. Dispatcher dispatches the message to two outputs: a file and a filter.
+   1. File output uses an associated format "common" ([%LVL] %Msg) and uses it to format message and write to the file "file.log"
+   2. Filter output only allows messages with level="critical", so this message is skipped by this filter
+
+
