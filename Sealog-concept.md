@@ -40,7 +40,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
     <formats>
         <format id="common" format="[%LVL] %Msg"/>
         <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
-        <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent my Sealog"/>
+        <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog"/>
     </formats>
 </sealog>
 ```
@@ -70,9 +70,8 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
 
 **Description:** sealog.Info("test") is called in method 'someFunc' in file 'someFile.go'.
 
-**Result:** 
+**Result:** After some time in other goroutine the following happens:
 
-After some time in other goroutine (default behavior is 'asynchronous') the following happens:
 * "[INF] test" is written to file.log
 
 **Explanation:**
@@ -87,4 +86,40 @@ After some time in other goroutine (default behavior is 'asynchronous') the foll
    1. File output uses an associated format "common" ([%LVL] %Msg) and uses it to format message and write to the file "file.log"
    2. Filter output only allows messages with level="critical", so this message is skipped by this filter
 
+### Case 3
 
+**Description:** sealog.Info("test") is called in any function in file 'perfcriticalfile.go'.
+
+**Result:** no output is produced
+**Explanation:**
+
+![Case 3 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SealogCase3.png)
+
+1. Called Sealog with log level = "Info" and message = "test"
+2. Sealog analyzer found that 'Info' level is used somewhere, so message is allowed to enter the Behavior subsystem
+3. Behavior subsystem uses default behavior (because nothing is specified in config). This is an asynchronous loop behavior. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
+4. (In other goroutine) Constraints checker states that only "Critical" messages are allowed in file "perfcriticalfile.go", so this message is not sent to the Dispatcher.
+
+### Case 4
+
+**Description:** sealog.Critical("panic!") is called in function "someFunc" in file "someFile.go".
+
+**Result:** After some time in other goroutine the following happens:
+
+* "[CRT] panic!" is written to file.log
+* "2011-12-12 15:04:05 ./someFile.go someFunc panic!" is written to critical.log
+* "Critical error on our server!\n 2011-12-12 15:04:05 ./someFile.go someFunc panic! \nSent by Sealog" is sent to e-mail "admin@cin.io"
+
+**Explanation:**
+
+![Case 4 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SealogCase4.png)
+
+1. Called Sealog with log level = "Critical" and message = "panic!"
+2. Sealog analyzer found that 'Critical' level is used somewhere, so message is allowed to enter the Behavior subsystem
+3. Behavior subsystem uses default behavior (because nothing is specified in config). This is an asynchronous loop behavior. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
+4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
+5. Dispatcher dispatches the message to two outputs: a file and a filter.
+   1. File output uses an associated format "common" ([%LVL] %Msg) and uses it to format message and write to the file "file.log"
+   2. Filter allows messages with level="critical", so this message is allowed to filter sub-elements
+      1. File output uses an associated format "critical" (%Time %Date %RelFile %Func %Msg) and uses it to format message and write to the file "critical.log"
+      2. Smtp output uses an associated format "criticalemail" (Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog) and uses it to format message and send to e-mail "admin@cin.io"
