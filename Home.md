@@ -1,6 +1,24 @@
 Sealog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
 Natively written in the [Go](http://golang.org/) programming language. 
 
+If you are new to Sealog, we recommend to read the following sections from top to bottom.
+
+Basic sections:
+
 * [Installation](https://github.com/cihub/sealog/wiki/Installation)
 * [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
 * [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
+* Constraints and exceptions
+* Dispatchers and outputs
+* Formatting
+
+Advanced sections:
+
+* Behaviors
+* [Sealog concept](https://github.com/cihub/sealog/wiki/Sealog-concept)
+* Impact on performance
+* Writing libraries with Sealog
+* Using multiple loggers
+* Changing config on the fly
+
+
