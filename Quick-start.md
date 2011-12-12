@@ -1,4 +1,4 @@
-Sealog has a default config and a default package-level logger, so to start you just write 2 lines of code:
+Sealog has a default config and default package-level logger, so to start you just write 2 lines of code:
 
 ```go
 package main
@@ -10,4 +10,4 @@ func main() {
 }
 ```
 
-'Info' is just one of the log levels supported by Sealog. You can use Trace, Debug, Info, Warn, Error, Critical.
+'Info' is just one of the log levels supported by Sealog. You can also use Trace, Debug, Info, Warn, Error, Critical levels.
