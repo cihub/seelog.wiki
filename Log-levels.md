@@ -136,13 +136,13 @@ func main() {
 	inputs = make(chan inputData)
 	outputs = make(chan outputData)
 	criticalChan = make(chan int)
-	log.Info("App started.")
+	log.Info("Application started.")
 	
 	go consumeResults(outputs)
-	log.Info("Started receiving results.")
+	log.Info("Receiving results started.")
 	
 	go generateInputs(inputs)
-	log.Info("Started generating inputs.")
+	log.Info("Generating inputs started.")
 	
 	for {
 		select {
