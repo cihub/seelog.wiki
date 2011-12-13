@@ -14,7 +14,7 @@ If you are new to Sealog, we recommend to read the following sections from top t
 
 ## Advanced sections:
 
-* Behaviors
+* [Behaviors](https://github.com/cihub/sealog/wiki/Behaviors)
 * [Sealog concept](https://github.com/cihub/sealog/wiki/Sealog-concept)
 * Impact on performance
 * Writing libraries with Sealog
