@@ -34,7 +34,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) may be 
         <file path="file.log"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address=”admin@cin.io” formatid="criticalemail"/>
+            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
         </filter>
     </outputs>
     <formats>
