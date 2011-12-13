@@ -37,9 +37,9 @@ The section represents our vision of the sealog's level gradations, their meanin
 ## Example
 Take a look at the example below which demonstrates conceptual usage of sealog's levels.
 
-NOTE 1: This example doesn't actually make any sense in terms of calculations. It's just highlight the difference in log level usage contexts.
+NOTE 1: This example doesn't actually make any sense in terms of calculations. It just highlights the difference in log level usage contexts.
 
-NOTE 2: Notice, there is a time span ('time.Sleep(1e9)') between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
+NOTE 2: Sometimes people confuse Info with Debug or even Trace. We tried to mark out the most striking cases where those are put. Please notice how we use 'Info': It is a production log level and we let it play where no performance hit, even in production, is expected.
 
 ```go
 package main
