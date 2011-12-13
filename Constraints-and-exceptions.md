@@ -14,7 +14,7 @@ There are two types of constraints: global constraints and exception constraints
 
 ## Global constraints
 
-Global constraints are meant to be used all over the application. They are like general rules (as opposed to 'exceptions'). These constraints are set in the root 'sealog' element attributes.
+Global constraints are meant to be used all over the application, they are 'regularly applied' rules (as opposed to 'exceptions'). These constraints are set in the root 'sealog' element attributes.
 
 ### Examples
 
@@ -38,13 +38,13 @@ To allow only a specific set of levels (say, trace, info and critical), start yo
 
 ## Exceptions
 
-Exceptions, as opposed to 'general rules', are thought as special cases which break the rules (general constraints). For example, you may want to restrict logging for a specific file or a group of files. Or vice versa: you have really restricting global constraints and you want to allow specific files or funcs to log more.
+Exceptions, as opposed to general rules, are thought as special cases which break (loosen or strengthen) the regular rules (general constraints). For example, you may want to restrict logging for a specific file or group of files. Vice versa: you have really restricting global constraints and you want to allow specific files or funcs to log more.
 
-An exception consists of 'filepattern', 'funcpattern' and a constraint ('minlevel'/'maxlevel' or 'levels). So if you want to override general rules for functions or files (or both) with a specific name pattern, you specify the pattern in the 'filepattern'/'funcpattern' fields and use an overriding constraint.
+An exception consists of 'filepattern', 'funcpattern' and constraint ('minlevel'/'maxlevel' or 'levels). So, if you want to override general rules for functions or files (or both of them) with a specific name pattern, you specify the pattern in the 'filepattern'/'funcpattern' fields and use the overriding constraint.
 
-### How do exceptions work
+### How exceptions work
 
-When you perform logging, for each log call we use runtime.Caller func to get current context. Then, we find the **first** exception which pattern the file/func names meet. If such exception is found, its constraints override the general constraints.
+When you perform logging for each log runtime.Caller func is called under the hood to get the current context. Then we find the **first** exception which pattern the file/func names meet. If such an exception is found, its constraints override the general constraints.
 
 ### Recommendations
 
