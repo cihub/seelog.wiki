@@ -60,10 +60,14 @@ This config would practically do the same as the config above, but it is more ef
 
 ### Currently implemented dispatchers
 
+Config ids:
+
 * splitter - just dispatches messages to all underlying elements
 * filter - dispatches only messages that are allowed. Use 'levels' attribute to list allowed levels
 
 ### Currently implemented receivers
+
+Config ids:
 
 * console - standard console output
 * file - file output
