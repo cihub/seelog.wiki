@@ -10,7 +10,7 @@ If you are new to Sealog, we recommend to read the following sections from top t
 * [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
 * [Constraints and exceptions](https://github.com/cihub/sealog/wiki/Constraints-and-exceptions)
 * [Dispatchers and receivers](https://github.com/cihub/sealog/wiki/Dispatchers-and-receivers)
-* Formatting
+* [Formatting](https://github.com/cihub/sealog/wiki/Formatting)
 
 ## Advanced sections:
 
