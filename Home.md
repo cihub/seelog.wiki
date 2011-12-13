@@ -8,7 +8,7 @@ If you are new to Sealog, we recommend to read the following sections from top t
 * [Installation](https://github.com/cihub/sealog/wiki/Installation)
 * [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
 * [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
-* Constraints and exceptions
+* [Constraints and exceptions](https://github.com/cihub/sealog/wiki/Constraints-and-exceptions)
 * Dispatchers and outputs
 * Formatting
 
