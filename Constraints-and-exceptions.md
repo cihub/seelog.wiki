@@ -49,9 +49,9 @@ When you perform logging for each log the runtime.Caller function is called unde
 
 According to the things said above, there are some simple recommendations:
 
-* **Be moderate with exceptions**, as we run through exception list each time something is logged. Exceptions shouldn't be used as some kind of rules, so just a few should be okay. There was a reason we called them _exceptions_!
+* **Be moderate with exceptions.** As we run through exception list each time something is logged, it's a bad idea to cram it with this kind of rules, just a few should be okay. _There was a reason we called them exceptions_!
 * **Avoid constraints which allow 'trace' or 'debug' levels in production configs.** If you do that, you will tell the Analyzer that 'traces/debugs are allowed somewhere', and all Trace/Debug calls won't just return instantly, but instead will force the constraint checker to run every time runtime.Caller, then fall through exception list, etc. However, such constraints are okay for development or production systems where performance is not crucial. (See the examples below)
-* **Use more specific rules first**. This is just because we use _exactly the first_ exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this one's constraints and won't look at exceptions that go after. More specific rules - first, less specific rules - last. (See the examples below)
+* **Use more specific rules first.** This is just because we use _exactly the first_ exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this one's constraints and won't look at exceptions that go after. More specific rules - first, less specific rules - last. (See the examples below)
 
 ### Examples
 
