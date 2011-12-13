@@ -20,7 +20,7 @@ The main goal of creating such configurations is to create different groups with
         </splitter>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
         </filter>
     </outputs>
     <formats>
