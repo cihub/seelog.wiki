@@ -35,10 +35,11 @@ The section represents our vision of the sealog's level gradations, their meanin
   * "Fatal error: ... App is shutting down to prevent data corruption or loss"
 
 ## Example
-Take a look at the working example which demonstrates conceptual usage of sealog's levels. 
+Take a look at the example below which demonstrates conceptual usage of sealog's levels.
 
 NOTE 1: This example doesn't actually make any sense in terms of calculations. It's just highlight the difference in log level usage contexts.
-NOTE 2: We know that there is a 'time.Sleep(1e9)' between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
+
+NOTE 2: Notice, there is a time span ('time.Sleep(1e9)') between every input. That's why we use 'Info'. But we don't want you to use 'Info' for frequent external inputs, because 'Info' is a 'production log level' and shouldn't affect performance in production, when enabled.
 
 ```go
 package main
@@ -141,7 +142,7 @@ func main() {
 	log.Info("Started receiving results.")
 	
 	go generateInputs(inputs)
-	log.Info("Started sending signals.")
+	log.Info("Started generating inputs.")
 	
 	for {
 		select {
