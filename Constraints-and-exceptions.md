@@ -104,3 +104,8 @@ Let's test the 'more common exceptions first' rule:
 ```
 
 This config would work exactly as it seems to work. But if you wrote these exceptions in other order - it won't be the same. For example, if you put the exception with "main.*" pattern first - then the two other exceptions would be just ignored.
+
+## Demonstration
+
+A working demonstration of different exceptions/constraints configurations can be found here:
+**examples/exceptions**
