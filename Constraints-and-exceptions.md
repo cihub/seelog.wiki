@@ -3,18 +3,17 @@
 Constraints are restricting rules for regulating log levels. If no constraints are 
 specified, then all log levels are allowed.
 
-* Min/max constraints allow levels between min and max values inclusive (for example,
-between [info] and [error]). Both min and max don't have to be present. So, you can
+* **Min/max constraints** allow levels between min and max values inclusive (for example,
+info thru error). Both min and max don't have to be present. So, you can
 allow all log levels above min level OR below max one. Use keywords 'minlevel' and 'maxlevel' to set these constraints.
 
-* List constraints allow levels that are specified in a list. For example, you can 
- allow levels "debug', info, critical" only.  Use keyword 'levels' to set these constraints.
+* **List of constraints** allows levels that are specified in a list. For example, you can feed the string "debug, info, critical" to say logger you want only the three levels available. Use keyword 'levels' to set this kind of constraints.
 
-There are two types of constraints: global constraints and exception constraints
+There are two types of constraints: _global_ constraints and _exception_ constraints
 
 ## Global constraints
 
-Global constraints are meant to be used all over the application, they are 'regularly applied' rules (as opposed to 'exceptions'). These constraints are set in the root 'sealog' element attributes.
+Global constraints are meant to be used all over the application, they are 'regularly applied' rules (as opposed to 'exceptions'). These constraints are set in the sealog root element attributes.
 
 ### Examples
 
@@ -24,13 +23,13 @@ To allow only log levels 'info' and above, start your config with:
 <sealog minlevel="info">
 ```
 
-To allow levels between info and error (i.e. info, warn, error), use:
+To allow levels from info to error (i.e. info, warn, error), use:
 
 ```xml
 <sealog minlevel="info" maxlevel="error">
 ```
 
-To allow only a specific set of levels (say, trace, info and critical), start your config with:
+To allow only a specific set of levels (say, trace, info, and critical), start your config with:
 
 ```xml
 <sealog levels="trace,info,critical">
@@ -38,21 +37,21 @@ To allow only a specific set of levels (say, trace, info and critical), start yo
 
 ## Exceptions
 
-Exceptions, as opposed to general rules, are thought as special cases which break (loosen or strengthen) the regular rules (general constraints). For example, you may want to restrict logging for a specific file or group of files. Vice versa: you have really restricting global constraints and you want to allow specific files or funcs to log more.
+Exceptions, as opposed to general rules, are thought as special cases which break (loosen or strengthen) the regular rules (general constraints). For example, you may want to restrict logging for a specific file or group of files. Vice versa: you have really restricting global constraints and you want to allow specific files or funcs to log at a deeper level.
 
 An exception consists of 'filepattern', 'funcpattern' and constraint ('minlevel'/'maxlevel' or 'levels). So, if you want to override general rules for functions or files (or both of them) with a specific name pattern, you specify the pattern in the 'filepattern'/'funcpattern' fields and use the overriding constraint.
 
 ### How exceptions work
 
-When you perform logging for each log runtime.Caller func is called under the hood to get the current context. Then we find the **first** exception which pattern the file/func names meet. If such an exception is found, its constraints override the general constraints.
+When you perform logging for each log the runtime.Caller function is called under the hood to get the current context. Then we find the **first** exception which pattern the file/func names meet. If such an exception is found, its constraints override the general constraints.
 
 ### Recommendations
 
 According to the things said above, there are some simple recommendations:
 
-* **Do not create too many of them**, as we run through exception list each time we log something. Exceptions shouldn't be used as some kind of rules, so just a few should be okay.
-* **Do not use constraints which allow 'trace' or 'debug' in production configs.** If you do that, you will tell the Analyzer that 'traces/debugs are allowed somewhere', and all Trace/Debug calls won't just return instantly, but instead will force the constraints checker every time to run runtime.Caller, then run through exceptions list, etc. However, such constraints are okay for development or production systems where performance is not so important. (See the examples below)
-* **Use more specific rules first**. This is just because we use exactly the first exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this exception's constraints and won't look at exceptions that go after. So, more specific rules - first, more common rules - last. (See the examples below)
+* **Be moderate with exceptions**, as we run through exception list each time something is logged. Exceptions shouldn't be used as some kind of rules, so just a few should be okay. There was a reason we called them _exceptions_!
+* **Avoid constraints which allow 'trace' or 'debug' levels in production configs.** If you do that, you will tell the Analyzer that 'traces/debugs are allowed somewhere', and all Trace/Debug calls won't just return instantly, but instead will force the constraint checker to run every time runtime.Caller, then fall through exception list, etc. However, such constraints are okay for development or production systems where performance is not crucial. (See the examples below)
+* **Use more specific rules first**. This is just because we use _exactly the first_ exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this one's constraints and won't look at exceptions that go after. More specific rules - first, less specific rules - last. (See the examples below)
 
 ### Examples
 
@@ -103,9 +102,9 @@ Let's test the 'more common exceptions first' rule:
 ...
 ```
 
-This config would work exactly as it seems to work. But if you wrote these exceptions in other order - it won't be the same. For example, if you put the exception with "main.*" pattern first - then the two other exceptions would be just ignored.
+This config would work exactly as it seems to. But if you wrote these exceptions in other order - it won't be the same. For example, if you put the exception with "main.*" pattern first - then the two other exceptions would be just ignored.
 
 ## Demonstration
 
-A working example of different exceptions/constraints configurations can be found here:
+A working example of different configurations exceptions/constraints can be found here:
 **examples/exceptions**
