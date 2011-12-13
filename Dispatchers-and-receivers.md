@@ -56,25 +56,7 @@ This config would practically do the same as the config above, but it is more ef
 
 ![Dispatcher example 2](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/DispRecExample2.png)
 
-## Details
-
-### Currently implemented dispatchers
-
-Config ids:
-
-* splitter - just dispatches messages to all underlying elements
-* filter - dispatches only messages that are allowed. Use 'levels' attribute to list allowed levels
-
-### Currently implemented receivers
-
-Config ids:
-
-* console - standard console output
-* file - file output
-* rollingfile - file with "rotation"
-* buffered - buffered writer
-
-### Formatting
+## Formatting
 
 Formats are applied only when writing to a byte-receiver. Dispatchers inherit format identifiers if 'formatid' is not set. Dispatchers and byte-receivers override any inherited formats if 'format id' is set.
 
