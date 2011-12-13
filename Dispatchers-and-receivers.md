@@ -88,4 +88,4 @@ Let's use the config from example above:
 </sealog>
 ```
 
-It demonstrates the inheritance/overriding features. Topmost splitter has 'common' formatid, so all of its children inherit it: console, file, network and filter. File and smtp receivers that are inside a filter doesn't inherit it because they override it with their own format ids. But for example, if smtp didn't have a 'formatid' attribute set, then it would inherit the 'common' formatid from its parent - 'filter' dispatcher.
+It demonstrates the inheritance/overriding features. Topmost splitter has 'common' formatid, so all of its children inherit it: console, file, network, and filter. File and smtp receivers that are inside a filter doesn't inherit it because they override it with their own format ids. But for example, if smtp didn't have a 'formatid' attribute set, then it would inherit the 'common' formatid from its parent - 'filter' dispatcher.
