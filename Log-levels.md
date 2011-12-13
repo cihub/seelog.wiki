@@ -1,5 +1,5 @@
 ## Introduction
-This document represents our vision of the sealog's level gradations, level meanings, and usage scopes. As we are tuning Sealog code according to our concepts, it is recommended to stick to these basic rules.
+The section represents our vision of the sealog's level gradations, their meanings, and usage scopes. As we are tuning Sealog code according to our concepts, it is recommended to stick to the following rules.
 
 ## Supported log levels
 * **Trace** - For pervasive information on states of all elementary constructs. Use 'Trace' for in-depth debugging to find problem parts of a function, to check values of temporary variables, etc.
