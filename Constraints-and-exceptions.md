@@ -16,7 +16,7 @@ There are two types of constraints: global constraints and exception constraints
 
 Global constraints are meant to be used in the most parts application. They are like general rules (as opposed to 'exceptions'). These constraints are set in the root 'sealog' element attributes.
 
-For example, to allow only log levels starting from 'info' (inclusive), start your config with:
+For example, to allow only log levels 'info' and above, start your config with:
 
 ```xml
 <sealog minlevel="info">
