@@ -42,6 +42,18 @@ Exceptions, as opposed to 'general rules', are thought as special cases which br
 
 An exception consists of 'filepattern', 'funcpattern' and a constraint ('minlevel'/'maxlevel' or 'levels). So if you want to override general rules for functions or files (or both) with a specific name pattern, you specify the pattern in the 'filepattern'/'funcpattern' fields and use an overriding constraint.
 
+### How do exceptions work
+
+When you perform logging, for each log call we use runtime.Caller func to get current context. Then, we find the **first** exception which pattern the file/func names meet. If such exception is found, its constraints override the general constraints.
+
+### Recommendations
+
+According to the things said above, there are some simple recommendations:
+
+* **Do not create too many of them**, as we run through exception list each time we log something. Exceptions shouldn't be used as some kind of rules, so just a few should be okay.
+* **Do not use constraints which allow 'trace' or 'debug' in production configs.** If you do that, you will tell the Analyzer that 'traces/debugs are allowed somewhere', and all Trace/Debug calls won't just return instantly, but instead will force the constraints checker every time to run runtime.Caller, then run through exceptions list, etc. However, such constraints are okay for development or production systems where performance is not so important. (See the examples below)
+* **Use more specific rules first**. This is just because we use exactly the first exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this exception's constraints and won't look at exceptions that go after. So, more specific rules - first, more common rules - last. (See the examples below)
+
 ### Examples
 
 Let's create more restricting rules for all files, beginning with "test". 
@@ -64,14 +76,31 @@ One more example. Now let's create a reverse situation: let's allow only "critic
 	</exceptions>
 ```
 
-### How do exceptions work
+Let's create a production-ready config:
 
-When you perform logging, for each log call we use runtime.Caller func to get current context. Then, we find the **first** exception which pattern the file/func names meet. If such exception is found, its constraints override the general constraints.
+```xml
+<sealog minlevel="info">
+	<exceptions>
+		<exception funcpattern="main.testFunc" minlevel="warn"/>
+                <exception funcpattern="main.testFunc2" minlevel="error"/>
+                <exception funcpattern="*test*" filepattern="tests.go" levels="off"/>
+                <exception funcpattern="*perfCritical" minlevel="critical"/>
+	</exceptions>
+...
+```
 
-### Recommendations
+This config is totally okay for production, because it doesn't have any exceptions which allow levels 'trace' or 'debug'
 
-According to the things said above, there are some simple recommendations:
+Let's test the 'more common exceptions first' rule:
 
-* **Do not create too many of them**, as we run through exception list each time we log something. Exceptions shouldn't be used as some kind of rules, so just a few should be okay.
-* **Do not use constraints which allow 'trace' or 'debug' in production configs.** If you do that, you will tell the Analyzer that 'traces/debugs are allowed somewhere', and all Trace/Debug calls won't just return instantly, but instead will force the constraints checker every time to run runtime.Caller, then run through exceptions list, etc. However, such constraints are okay for development or production systems where performance is not so important.
-* **Use more common rules first**. This is just because we use exactly the first exception which pattern the file/func names meet. So, if your file name meets the 'filepattern' of an exception - the exception subsystem will immediately use this exception's constraints and won't look at exceptions that go after. So, more common rules - first, more specific rules - last.
+```xml
+<sealog minlevel="info">
+	<exceptions>
+                <exception funcpattern="main.testFunc" levels="critical"/>
+                <exception funcpattern="main.test*" minlevel="error"/>
+		<exception funcpattern="main.*" minlevel="warn"/>
+	</exceptions>
+...
+```
+
+This config would work exactly as it seems to work. But if you wrote these exceptions in other order - it won't be the same. For example, if you put the exception with "main.*" pattern first - then the two other exceptions would be just ignored.
