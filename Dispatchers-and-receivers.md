@@ -41,7 +41,7 @@ So, here we use a 'splitter' element to group three receivers by format ('common
         <network address="192.168.0.2" port="8123"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
         </filter>
     </outputs>
     <formats>
@@ -77,7 +77,7 @@ Let's use the config from example above:
         <network address="192.168.0.2" port="8123"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
         </filter>
     </outputs>
     <formats>
