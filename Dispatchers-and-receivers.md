@@ -63,6 +63,13 @@ This config would practically do the same as the config above, but it is more ef
 * splitter - just dispatches messages to all underlying elements
 * filter - dispatches only messages that are allowed. Use 'levels' attribute to list allowed levels
 
+### Currently implemented receivers
+
+* console - standard console output
+* file - file output
+* rollingfile - file with "rotation"
+* buffered - buffered writer
+
 ### Formatting
 
 Formats are applied only when writing to a byte-receiver. Dispatchers inherit format identifiers if 'formatid' is not set. Dispatchers and byte-receivers override any inherited formats if 'format id' is set.
