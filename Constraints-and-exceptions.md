@@ -26,8 +26,10 @@ To allow levels between info and error (i.e. info, warn, error), use:
 
 ```xml
 <sealog minlevel="info" maxlevel="error">
+```
 
 To allow only a specific set of levels (say, trace, info and critical), start your config with:
 
 ```xml
 <sealog levels="trace,info,critical">
+```
