@@ -107,5 +107,5 @@ This config would work exactly as it seems to work. But if you wrote these excep
 
 ## Demonstration
 
-A working demonstration of different exceptions/constraints configurations can be found here:
+A working example of different exceptions/constraints configurations can be found here:
 **examples/exceptions**
