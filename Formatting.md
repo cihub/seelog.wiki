@@ -4,10 +4,10 @@ Sealog provides functionality to change format of messages that are sent to byte
 
 ```xml
 <formats>
-        <format id="common" format="[%LVL] %Msg"/>
-        <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
-        <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog"/>
-    </formats>
+    <format id="common" format="[%LVL] %Msg"/>
+    <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
+    <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Sealog"/>
+</formats>
 ```
 
 Each 'format' node has an 'id' and 'format' attributes. Id is a unique identifier of the format that is used to link format to dispatchers/receivers. The 'format' attribute is used to specify the format string with special 'verbs', starting with '%' symbol. These verbs are replaced with context values or special strings when message is written to byte receiver.
