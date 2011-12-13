@@ -1,4 +1,4 @@
-Sealog has a default config and default package-level logger, so to start you just write 2 lines of code:
+Sealog is designed to be exceptionally handy. Its default config and package-level logger are ready-to-use, so to start you need just 2 lines of code:
 
 ```go
 package main
