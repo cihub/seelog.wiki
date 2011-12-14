@@ -106,7 +106,7 @@ This config would work exactly as it seems to. But if you wrote these exceptions
 
 ## 'Off' log level
 
-'Off' is a special log level that means that logging should be disabled. It can be used both in minlevel and levels constraints, so you could both write a 'minlevel="off"' and 'levels="off"' in global or exception constraints to disable log.
+'Off' is a special log level that means that logging is disabled. It can be used both in minlevel and levels constraints, so you could both write a 'minlevel="off"' and 'levels="off"' in global or exception constraints to disable log.
 
 ## Demonstration
 
