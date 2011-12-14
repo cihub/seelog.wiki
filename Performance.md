@@ -1,6 +1,6 @@
 ## What affects performance
 
-* Length of log message
+* Length of log message and arguments list
 * Dispatcher configuration
 * Format
 * Behavior
