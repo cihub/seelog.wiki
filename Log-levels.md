@@ -10,6 +10,15 @@ The section represents our vision of the sealog's level gradations, their meanin
 * **Critical** - For producing final messages before application’s death.
 * **Off** - A special log level used to turn off logging
 
+## Log level identifiers for config files
+
+* "trace"
+* "debug"
+* "info"
+* "warn"
+* "error"
+* "critical"
+
 ## Examples of log messages
 * **Trace**
   * "Entered parse function validation block"
