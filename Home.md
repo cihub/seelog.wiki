@@ -34,5 +34,5 @@ Sealog examples can be found in 'examples' folder. Current example list:
 
 * Dispatchers
 * Receivers
-* [Formats](https://github.com/cihub/sealog/wiki/Formats-reference)
+* [Formats](https://github.com/cihub/sealog/wiki/Format-reference)
 * Behaviors
