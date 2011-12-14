@@ -6,7 +6,7 @@
 
 **Allowed attributes:** 
 
-* formatid - format that will be inherited by all children nodes that doesn't override it
+* **formatid** - format that will be inherited by all children nodes that doesn't override it
 
 **Example:**
 
@@ -60,8 +60,8 @@ has the same meaning as
 
 **Allowed attributes:** 
 
-* formatid - format that will be inherited by all children nodes that doesn't override it
-* levels - a list of comma delimited log level identifiers ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)) that are in the 'allowed' list
+* **formatid** - format that will be inherited by all children nodes that doesn't override it
+* **levels** - a list of comma delimited log level identifiers ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)) that are in the 'allowed' list
 
 **Example:**
 
