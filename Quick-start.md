@@ -17,7 +17,7 @@ func main() {
 Most wiki sections cover Sealog tuning using a config. There are several funcs in the 'sealog' package that help you create and load a config.
 
 ```go
-conf, err := log.ConfigFromBytes([]byte(testConfig.logConfig))
+conf, err := log.ConfigFromFile("sealog.xml")
 	
 if err != nil {
 	return err
@@ -26,4 +26,4 @@ if err != nil {
 log.SetConfig(conf)
 ```
 
-There are also 'ConfigFromFile' and 'ConfigForCompatibility' funcs. The former is obvious, the latter is described here: [Compatibility config](https://github.com/cihub/sealog/wiki/Compatibility-config)
+There are also 'ConfigFromBytes' and 'ConfigForCompatibility' funcs. The former is obvious, the latter is described here: [Compatibility config](https://github.com/cihub/sealog/wiki/Compatibility-config)
