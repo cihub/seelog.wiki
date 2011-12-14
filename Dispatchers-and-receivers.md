@@ -4,11 +4,11 @@ We use 'receiver' term for back-end byte receivers, like log files, network chan
 ### Dispatchers
 We use 'dispatcher' term for intermediate elements which send messages to multiple underlying receivers/dispatchers.
 ### Example
-Let's visualize these two concepts with an example. Here dispatchers are green and receivers are white. Note the 'filter' dispatcher: it sends only 'critical' messages to its underlying elements.
+We will visualize these two concepts with an example. Here the dispatchers are green and receivers are white. Note the 'filter' dispatcher: it sends only 'critical' messages to its underlying elements.
 
-![Dispatchers and receivers example](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/DispRecExample.png)
+![Example of dispatchers and receivers](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/DispRecExample.png)
 
-The main goal of creating such configurations is to create different groups with common format options or allowed log levels. For example, let's create an example config for the diagram above:
+The main goal of making such configurations is to create different groups with common format options or allowed log levels. For example, let's create an example config for the diagram above:
 
 ```xml
 <sealog>
@@ -31,7 +31,7 @@ The main goal of creating such configurations is to create different groups with
 </sealog>
 ```
 
-So, here we use a 'splitter' element to group three receivers by format ('common') and other two receivers are grouped by allowed log level using a 'filter'. Note that top element 'outputs' is a splitter itself, so we could simplify the config:
+So, here we use a 'splitter' element to group three receivers by format ('common') and other two receivers are grouped by allowed log level using a 'filter'. Note, the top element 'outputs' is a splitter itself, so we could simplify the config:
 
 ```xml
 <sealog>
@@ -52,13 +52,13 @@ So, here we use a 'splitter' element to group three receivers by format ('common
 </sealog>
 ```
 
-This config would practically do the same as the config above, but it is more efficient. Dispatcher diagram for this config looks like:
+This config would practically do the same as the previous but it is more efficient. Dispatcher diagram for this config looks like:
 
 ![Dispatcher example 2](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/DispRecExample2.png)
 
 ## Formatting
 
-Formats are applied only when writing to a byte-receiver. Dispatchers inherit format identifiers if 'formatid' is not set. Dispatchers and byte-receivers override any inherited formats if 'format id' is set.
+Formats are applied _only when writing_ to a byte-receiver. Dispatchers inherit format identifiers if 'formatid' is not set. Dispatchers and byte-receivers override any inherited formats if 'format id' is set.
 
 Let's use the config from example above:
 
@@ -81,7 +81,7 @@ Let's use the config from example above:
 </sealog>
 ```
 
-It demonstrates the inheritance/overriding features. Topmost splitter has 'common' formatid, so all of its children inherit it: console, file, network, and filter. File and smtp receivers that are inside a filter doesn't inherit it because they override it with their own format ids. But for example, if smtp didn't have a 'formatid' attribute set, then it would inherit the 'common' formatid from its parent - 'filter' dispatcher.
+It demonstrates the inheritance/overriding features. The topmost splitter has 'common' formatid, so all of its children inherit it: console, file, network, and filter. File and smtp receivers that are inside a filter do not inherit it because they override it with their own formatids. If smtp has not had a 'formatid' attribute set, then it would inherit the 'common' formatid from its parent - 'filter' dispatcher.
 
 ## Demonstration
 
