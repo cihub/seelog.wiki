@@ -1,6 +1,7 @@
 ## Splitter dispatcher
 
 **Function:** sends the received message to all children nodes
+
 **Element name:** splitter
 
 **Allowed attributes:** 
@@ -54,6 +55,7 @@ has the same meaning as
 ## Filter dispatcher
 
 **Function:** sends the received message to all children nodes only if the log level of the received message is in the 'allowed' list
+
 **Element name:** filter
 
 **Allowed attributes:** 
