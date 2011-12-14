@@ -1,50 +1,51 @@
 ## The concept
 
-We use term 'Behavior' to call algorithm of log message processing in terms of priority and goroutines. There are two types of behaviors: synchronous and asynchronous.
+We use term 'Behavior' to call an algorithm of log message processing synchronism. There are two types of behaviors: synchronous and asynchronous.
 
 ### Synchronous
 
-Synchronous behavior is used to process (check constraints, exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects app performance the most as it lags the main goroutine with logger logic. But it maintains time-order: log is produced at the same exact time the Trace/Debug/.../Critical func returns.
+Synchronous behavior is used to process (check constraints/exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects application performance, as any blocking operation, but maintains time-order: log is produced at the same time the Trace/Debug/.../Critical func returns.
 
 ### Asynchronous
 
-Asynchronous behavior is used to process message creation and message processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and a consumer goroutine fetches messages from the queue and performs the loggin. There are different asynchronous behaviors, based on the consuming algorithms.
+Asynchronous behavior is used to process message creation and processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and the consumer goroutine fetches messages from the queue to perform logging. There are different asynchronous behaviors, based on the consuming algorithms.
 
-* **Async loop** - processes the queue in a 'for' loop without any additional timeouts. Is a trade-off between sync and async timer behaviors as it doesn't block the caller goroutine, but doesn't make any pauses between consuming and processing messages, so may load application a bit if there are too many messages in the queue.
-* **Async timer** - consumes queue messages with a specified interval. This behavior is the most lightweight in terms of application load, because the frequency of logger operations is strictly limited by the interval parameter. However, be careful not to make this interval too big. Main rule: the average interval of messages producing should be less than the average interval of messages consuming. If this rule is not followed, the logger would accumulate too many messages in the queue and when the queue size exceeds limits - a 'flush' would be performed, causing a performance lag.
+* **Async loop** - processes the queue in a simple 'for loop'. Async timer behaviors doesn't block the caller goroutine and makes no pauses between consuming and processing messages. Might lead to high load when the queue gets long.
+* **Async timer** - processes the queue messages at timer ticks. This behavior is the most lightweight in terms of application load because the frequency of logger operations is strictly limited by the interval parameter. However, set this interval reasonable. Main rule is that the average interval of messages producing should be less than the average interval of messages consuming. Disregarding the rule, you make the logger accumulate too many messages in the queue. As the queue size exceeds its limit, the logger flushes messages causing a performance lag.
 
 ## Flush
 
-We recommended a rule for async loop interval tuning: the average interval of messages producing should be less than the average interval of messages consuming. But how do you know whether you set it correct and flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow. Flushing." So if you are tuning your async timer interval and want to see whether it is not too big and queue is not overflowing - check the flushes messages from Sealog in your stdout.
+We've just recommended the rule for async timer interval tuning: the average interval of messages consuming  should be less than the average interval of messages producing. But how do you know whether you set it correct and flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow. Flushing." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
 
 ## Recommendations
 
 ### Synchronous behavior
 
-First of all, we don't recommend you to use sync behavior in production. Actually, we don't recommend using anything but async timer behavior in production. So these use cases are all for development stage:
+First of all, weight all pros and cons of using sync behavior in production. Actually, we would recommend using nothing but async timer behavior in production.
+Use cases are all for development stage:
 
-* You use your log near other output funcs and you want to see output in right order
-* You are debugging your app using log traces so you want all the errors, panics, messages, etc. - to appear in right order
-* You measure performance, so for correct benchmarks you want everything to be executed in one goroutine
-* Any other development cases where the execution order is important and log processing in other goroutine is not okay
+* You use your log near other output funcs and you want to see output in the right order
+* You are debugging your app using log traces so you want all the errors, panics, messages, etc. to appear in the order they occurred
+* You measure performance, for correct benchmarks you want everything to be executed in one goroutine
+* Any other development cases where the execution order is important or log processing in other goroutine is bad
 
-NOTE: Actually, in most real cases you don't need synchronous behavior. It is made for rare specific cases and it is the slowest one, so analyze whether you need it for development. And believe us, you do not need it in production ever.
+NOTE: Actually, in most real cases you don't need synchronous behavior. It is intended for rare specific cases, use it neatly in development.
 
 ### Asynchronous loop behavior
 
-This is the most common behavior, it is enabled by default. You should use it in most cases of development and you can use it in production, if you are not generating tons of log messages during performance critical operations. In the latter case you should try a more recommended option: async timer behavior.
+The most common behavior, set by default. You should use it in most cases of development and you can use it in production if you are not generating tons of log messages within performance-critical operations. In the latter case, you should try another option - async timer behavior.
 
-NOTE: We want you to understand that in most normal situations, where you follow our log level recommendations ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)), the difference between async loop and async timer won't be significant. So in 99% async loop could be used and that's why it is the default behavior set. 
+NOTE: In real life, once you follow our log level recommendations ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)), the difference between async loop and async timer won't be significant. Most likely, async loop can meet your regular logging demands. 
 
 ### Asynchronous timer behavior
 
-This is the special behavior for high-load production, because it limits the log processing operations frequency, thus makes log performance effect predictable (the best option for production). As said above, in 99% normal cases you don't need it. But if your application is specific and you really need to limit the amount of log operations per second, this is your choise.
+The special behavior for high-load production, because it limits the log processing operations frequency making log performance effect predictable (the best option for production). As said above, in 99% normal cases you don't need it. But if your application is specific and you really need to limit the amount of log operations per second, that is your choice.
 
-NOTE: Remember that timer interval should be set so that the average log messages processing frequency is more than the average log producing frequency.
+NOTE: Keep in mind, the timer interval should be set so that the average log messages processing frequency is higher than the average log producing frequency.
 
 ## Demonstration
 
-Take a look at our behaviors example: **examples/behavior**
+Take a look at the example: **examples/behavior**
 
 The main test code here is:
 
@@ -73,7 +74,7 @@ The outputs configuration dispatch trace to a file and debug - to console:
 </outputs>
 ```
 
-So on the console we will only see numbers printed by printf and numbers printed by log debug. Trace func just outputs big log messages to a file to create a laggy operation to feel the difference between behaviors.
+On the console we will only see numbers printed by printf and numbers printed by log debug. Trace func just outputs big log messages to a file to create a laggy operation to feel the difference between behaviors.
 
 Now let's see the difference in behaviors:
 
