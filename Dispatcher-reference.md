@@ -75,3 +75,7 @@ has the same meaning as
     </outputs>
 </sealog>
 ```
+
+# Demonstration
+
+A working demo of dispatcher/receiver functionality can be found here: **examples/outputs**
