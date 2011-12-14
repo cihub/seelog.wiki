@@ -15,7 +15,7 @@ All of these features are possible because Sealog allows multiple configs. Read 
 To write a user-friendly library which uses Sealog inside, you have to do three things thing manually:
 
 * Expose a 'SetConfig' function (or a func with any other name with the same meaning), that would call 'log.SetConfig' inside.
-* Expose a 'EnableLogToWriter(writer io.Writer)' (or a func with any other name with the same meaning), that would call 'log.ConfigForCompatibility(writer, sealog/common.DebugLvl)' and load that config using 'log.SetConfig'. NOTE: Debug can be changed on any other level you think should be used by default for logging into external writers. Log levels are declared in the "sealog/common" package. ([Compatibility config](https://github.com/cihub/sealog/wiki/Compatibility-config))
+* Expose a 'EnableLogToWriter(writer io.Writer)' (or a func with any other name with the same meaning), that would call 'log.ConfigForCompatibility(writer, sealog/common.DebugLvl)' and load that config using 'log.SetConfig'. NOTE: Debug can be changed on any other level you think should be used by default for logging into external writers. Log levels are declared in the "sealog/common" package. ([Compatibility](https://github.com/cihub/sealog/wiki/Compatibility))
 * Disable log by default (load a "<sealog levels="off"/>" config in init() or somewhere like that)
 
 By doing that you allow your library users to do anything they need about your library log:
