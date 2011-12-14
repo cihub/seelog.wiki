@@ -59,6 +59,15 @@ if isDebugEnabled {
 
 **TODO:Put charts and results here**
 
+### Sealog.Debug vs fmt.Println
+
+We prepared conditions for a fair fight: 
+
+* "[%Msg]" format and <console/> output for logger
+* The same message written
+
+**TODO:Put charts and results here**
+
 ### Log messages with parameters are heavier
 
 So, 'log.Debug("Test")' is significantly less performance hitting than 'log.Debug("Test:%s", someVar)'
@@ -80,3 +89,28 @@ Now, the obvious results:
 
 **First test:** concatenation
 
+### A real test
+
+Okay, now let's test that Sealog can really be used in production. Let's pretend we have a high-load web-server which processes 10000 requests per second. Let's use a simple case: the server always reads the requested web-page from disk (size=200kb) and returns it. For simplicity we will use test case "Read200kbX10000" that imitates the work of such a server for one second.
+
+Let's test several things:
+
+**Disabled log levels don't affect**
+
+Let's add 1, 5, 10 'Debug' statements for each request. So we process 10000 requests and perform 10000, 50000, 100000 messages logging. Let's see that these 100000 log statements doesn't make any noticeable effect:
+
+**TODO:Put charts and results here**
+
+**Use 'Info' in production. But not frequently**
+
+One of the performance recommendations is to avoid using 'Info' in funcs that are really frequently called. Instead, use 'Info' to gather statistics or when system state changes.
+
+In our example it would be totally okay to log statistics every second. So this is one 'Info' message with detailed report per 10000 requests. Let's see the effect:
+
+**TODO:Put charts and results here**
+
+### Behaviors comparison
+
+Let's look at different behaviors performance results:
+
+**TODO:Put charts and results here**
