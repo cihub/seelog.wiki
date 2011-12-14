@@ -2,9 +2,11 @@
 
 **Function:** sends the received message to all children nodes
 **Element name:** splitter
+
 **Allowed attributes:** 
 
 * formatid - format that will be inherited by all children nodes that doesn't override it
+
 **Example:**
 
 ```xml
@@ -53,6 +55,7 @@ has the same meaning as
 
 **Function:** sends the received message to all children nodes only if the log level of the received message is in the 'allowed' list
 **Element name:** filter
+
 **Allowed attributes:** 
 
 * formatid - format that will be inherited by all children nodes that doesn't override it
