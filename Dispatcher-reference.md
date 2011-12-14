@@ -24,3 +24,49 @@
     </formats>
 </sealog>
 ```
+
+**Notes:** '<outputs>' element is also a splitter, this is just a special alias for the top splitter, so
+
+```xml
+<sealog>
+    <outputs>
+        <file path="split.log"/>
+        <console />
+    </outputs>
+</sealog>
+```
+
+has the same meaning as
+
+```xml
+<sealog>
+    <splitter>
+        <file path="split.log"/>
+        <console />
+    </splitter>
+</sealog>
+```
+
+,but the latter is not syntactically correct.
+
+## Filter dispatcher
+
+**Function:** sends the received message to all children nodes only if the log level of the received message is in the 'allowed' list
+**Element name:** filter
+**Allowed attributes:** 
+
+* formatid - format that will be inherited by all children nodes that doesn't override it
+* levels - a list of comma delimited log level identifiers ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)) that are in the 'allowed' list
+
+**Example:**
+
+```xml
+<sealog>
+    <outputs>
+        <filter levels="trace,debug">
+	    <file path="filter.log"/>
+	</filter>
+        <console />
+    </outputs>
+</sealog>
+```
