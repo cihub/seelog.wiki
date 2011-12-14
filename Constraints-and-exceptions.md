@@ -104,6 +104,10 @@ Let's test the 'more common exceptions first' rule:
 
 This config would work exactly as it seems to. But if you wrote these exceptions in other order - it won't be the same. For example, if you put the exception with "main.*" pattern first then the two other exceptions would be just ignored.
 
+## 'Off' log level
+
+'Off' is a special log level that means that logging should be disabled. It can be used both in minlevel and levels constraints, so you could both write a 'minlevel="off"' and 'levels="off"' in global or exception constraints to disable log.
+
 ## Demonstration
 
 A working example of different configurations exceptions/constraints can be found here:
