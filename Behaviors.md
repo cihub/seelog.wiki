@@ -180,4 +180,4 @@ Test took 1056000 ns
 
 * Not strict order
 * Top application logic performance (1056000 ns)
-* Most log messages started appear when test was already over
+* Most log messages started to appear when test was already over
