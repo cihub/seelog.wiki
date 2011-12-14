@@ -114,3 +114,13 @@ In our example it would be totally okay to log statistics every second. So this 
 Let's look at different behaviors performance results:
 
 **TODO:Put charts and results here**
+
+### Receivers comparison
+
+Let's look at different receivers performance results:
+
+**TODO:Put charts and results here**
+
+Explanation:
+
+TODO...
