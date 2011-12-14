@@ -28,7 +28,7 @@
 </sealog>
 ```
 
-**Notes:** '<outputs>' element is also a splitter, this is just a special alias for the top splitter, so
+**Notes:** "outputs" element is also a splitter, this is just a special alias for the top splitter, so
 
 ```xml
 <sealog>
@@ -50,7 +50,7 @@ has the same meaning as
 </sealog>
 ```
 
-,but the latter is not syntactically correct.
+ ,but the latter is not syntactically correct.
 
 ## Filter dispatcher
 
