@@ -50,6 +50,7 @@
 * formatid - format that will be used by this receiver
 * filename - path to the log file. On creation, this path is split into folder path and actual file name. The latter will be used as a common part for all files, that act in rolling:
   * In case of 'date' rolling, the file names will be formed this way: 
+
   ```go
      time.LocalTime().Format(rollFileWriter.datePattern)+" "+rollFileWriter.fileName)
   ```
