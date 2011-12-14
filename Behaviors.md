@@ -73,7 +73,7 @@ The outputs configuration dispatch trace to a file and debug - to console:
 </outputs>
 ```
 
-So on the console we will only see numbers printed by printf and numbers printed by log debug.
+So on the console we will only see numbers printed by printf and numbers printed by log debug. Trace func just outputs a big log messages to a file to create a laggy operation to feel the difference between behaviors.
 
 Now let's see the difference in behaviors:
 
@@ -99,8 +99,85 @@ Sync test
 1323855125310749000 [Debug] 29
 Test took 5534000 ns
 ```
+
 **Explanation:** 
 
 * Strict order (Look at numbers sequence)
 * Lower application logic performance (5534000 ns)
 * Log messages appear immediately
+
+### Async loop
+
+**Output**
+
+```text
+Async loop test
+0
+2
+4
+6
+8
+1323855125312089000 [Debug] 1
+10
+12
+14
+1323855125312295000 [Debug] 3
+16
+18
+20
+22
+24
+26
+1323855125313583000 [Debug] 5
+28
+Test took 2103000 ns
+1323855125313877000 [Debug] 7
+1323855125314066000 [Debug] 9
+1323855125314684000 [Debug] 11
+1323855125314862000 [Debug] 13
+1323855125315035000 [Debug] 15
+...
+1323855125316549000 [Debug] 23
+1323855125316628000 [Debug] 25
+1323855125316706000 [Debug] 27
+1323855125316988000 [Debug] 29
+```
+
+**Explanation:** 
+
+* Not strict order
+* Higher application logic performance (2103000 ns)
+* Log messages appear with a small delay
+
+### Async timer
+
+**Output**
+
+```text
+Async timer test
+0
+2
+4
+6
+...
+20
+1323857988142199000 [Debug] 1
+22
+24
+26
+28
+Test took 1056000 ns
+1323857988142704000 [Debug] 3
+1323857988143893000 [Debug] 5
+1323857988144213000 [Debug] 7
+...
+1323857988148460000 [Debug] 25
+1323857988148774000 [Debug] 27
+1323857988149520000 [Debug] 29
+```
+
+**Explanation:** 
+
+* Not strict order
+* Top application logic performance (1056000 ns)
+* Most log messages started appear when test was already over
