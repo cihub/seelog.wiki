@@ -7,7 +7,7 @@ specified, then all log levels are allowed.
 info thru error). Both min and max don't have to be present. So, you can
 allow all log levels above min level OR below max one. Use keywords 'minlevel' and 'maxlevel' to set these constraints.
 
-* **List of constraints** allows levels that are specified in a list. For example, you can feed the string "debug, info, critical" to say logger you want only the three levels available. Use keyword 'levels' to set this kind of constraints.
+* **List of constraints** allows levels only specified in a list. For example, you can feed the string "debug, info, critical" to say logger you want three levels. Use keyword 'levels' to set this kind of constraints.
 
 There are two types of constraints: _global_ constraints and _exception_ constraints
 
