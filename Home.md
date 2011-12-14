@@ -33,6 +33,6 @@ Sealog examples can be found in 'examples' folder. Current example list:
 # Reference
 
 * [Dispatchers](https://github.com/cihub/sealog/wiki/Dispatcher-reference)
-* Receivers
+* [Receivers](https://github.com/cihub/sealog/wiki/Receiver-reference)
 * [Formats](https://github.com/cihub/sealog/wiki/Format-reference)
 * Behaviors
