@@ -73,7 +73,7 @@ The outputs configuration dispatch trace to a file and debug - to console:
 </outputs>
 ```
 
-So on the console we will only see numbers printed by printf and numbers printed by log debug. Trace func just outputs a big log messages to a file to create a laggy operation to feel the difference between behaviors.
+So on the console we will only see numbers printed by printf and numbers printed by log debug. Trace func just outputs big log messages to a file to create a laggy operation to feel the difference between behaviors.
 
 Now let's see the difference in behaviors:
 
