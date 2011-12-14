@@ -17,7 +17,7 @@ To find out how each of these factors affect performance in different situations
 
 However, there are several simple recommendations, that almost gives you a guarantee that log operations won't noticeably affect your business logic performance in production. So, when you are running in production:
 
-* Don't use 'Info' (and above) messages in a performance critical operations that are frequently called. Check [Log levels](https://github.com/cihub/sealog/wiki/Log-levels) wiki page.
+* Don't use 'Info' (and above) messages in performance critical operations that are frequently called. Check [Log levels](https://github.com/cihub/sealog/wiki/Log-levels) wiki page.
 * Don't allow log levels below 'Info' both in global constraints AND in exceptions.
 * Avoid special calculations that are done just to log something. For example: log.Debug("Result=%d", calculateResult()) would of course call 'calculateResults() every time, even if Debug is totally disabled. If you really need that, use a closure: log.Debug(func() string { calculateResults() })
 * Don't use too many exceptions. So it is always better to pass references to something already calculated in your log arguments lists.
