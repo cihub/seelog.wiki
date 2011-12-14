@@ -32,7 +32,7 @@ Sealog examples can be found in 'examples' folder. Current example list:
 
 # Reference
 
-* Dispatchers
+* [Dispatchers](https://github.com/cihub/sealog/wiki/Dispatcher-reference)
 * Receivers
 * [Formats](https://github.com/cihub/sealog/wiki/Format-reference)
 * Behaviors
