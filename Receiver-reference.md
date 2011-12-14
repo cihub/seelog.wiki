@@ -98,6 +98,16 @@
 ```xml
 <sealog>
     <outputs>
+        <buffered size="10000" flushperiod="1000">
+            <file path="bufFile.log"/>
+        </buffered>
+    </outputs>
+</sealog>
+```
+
+```xml
+<sealog>
+    <outputs>
         <buffered size="10000" flushperiod="1000" formatid="someFormat">
             <rollingfile type="date" filename="logs/roll.log" datepattern="02.01.2006" />
         </buffered>
@@ -108,14 +118,4 @@
 </sealog>
 ```
 
-```xml
-<sealog>
-    <outputs>
-        <buffered size="10000" flushperiod="1000">
-            <file path="bufFile.log"/>
-        </buffered>
-    </outputs>
-</sealog>
-```
-
-**NOTE:** this writer is just a wrapper around its inner writer, it accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: in case you want specific formatting - specify 'formatid' attribute for the 'buffered' node and not for the inner writer, like in the last example.
+**NOTE:** this writer t accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
