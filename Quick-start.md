@@ -27,3 +27,5 @@ log.SetConfig(conf)
 ```
 
 There are also 'ConfigFromBytes' and 'ConfigForCompatibility' funcs. The former is obvious, the latter is described here: [Compatibility config](https://github.com/cihub/sealog/wiki/Compatibility-config)
+
+NOTE: You can run 'SetConfig' at any time. Configurations switching is described here: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
