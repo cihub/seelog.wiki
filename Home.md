@@ -19,7 +19,7 @@ If you are new to Sealog, we recommend to read the following sections from top t
 * [Performance](https://github.com/cihub/sealog/wiki/Performance)
 * Writing libraries with Sealog
 * [Using multiple loggers](https://github.com/cihub/sealog/wiki/Using-multiple-loggers)
-* Changing config on the fly
+* [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
 
 ## Examples
 
