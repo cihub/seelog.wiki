@@ -14,7 +14,7 @@ Each 'format' node has an 'id' and 'format' attributes. Id is a unique identifie
 
 To check how formats are linked to dispatchers/receivers, check the 'Formatting' part of this section: [Dispatchers-and-receivers](https://github.com/cihub/sealog/wiki/Dispatchers-and-receivers)
 
-## Verbs list
+## List of verbs
 
 * Message context:
   * %Level - log level (Trace, Debug, Info, Warn, Error, Critical)
