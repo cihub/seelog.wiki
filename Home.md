@@ -29,3 +29,10 @@ Sealog examples can be found in 'examples' folder. Current example list:
 * **examples/outputs** - demonstrates dispatchers and writers
 * **examples/formats** - demonstrates formats
 * **examples/behavior** - demonstrates behaviors
+
+# Reference
+
+* Dispatchers
+* Receivers
+* [Formats](https://github.com/cihub/sealog/wiki/Formats-reference)
+* Behaviors
