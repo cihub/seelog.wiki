@@ -1,6 +1,6 @@
 ## File
 
-**Function:** writer received messages to a file
+**Function:** writes received messages to a file
 
 **Element name:** file
 
@@ -13,8 +13,8 @@
 
 ```xml
 <sealog>
-	<outputs>
-		<file path="log.log"/>
-	</outputs>
+    <outputs>
+        <file path="log.log"/>
+    </outputs>
 </sealog>
 ```
