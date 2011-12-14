@@ -149,7 +149,7 @@ Test took 2103000 ns
 * Higher application logic performance (2103000 ns)
 * Log messages appear with a small delay
 
-### Async timer
+### Async timer (Interval = 5 microseconds)
 
 **Output**
 
