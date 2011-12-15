@@ -1,6 +1,6 @@
 ## Simplified concept
 
-This is a simplified diagram that shows general parts of Sealog that are used when the log methods are called.
+The simplified diagram bellow shows principal parts of Sealog.
 
 ![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/LogPipe.png)
 
