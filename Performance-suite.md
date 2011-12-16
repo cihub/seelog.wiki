@@ -45,7 +45,7 @@ You've noticed the 'Prepare logger: load config' point in the previous section. 
 
 For details on all of these configs, you should check any of the performance reports, located at the [Downloads](https://github.com/cihub/sealog/downloads) page.
 
-## Significant performance tests
+## Some tests
 
 ### You only pay for enabled log levels
 
