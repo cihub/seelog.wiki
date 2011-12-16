@@ -11,7 +11,7 @@ Therefore, this section is about logging with different configs in the same appl
 
 ## Why do you need that?
 
-Actually, you don't need it in most cases. If you need to change some parameters on the fly, read this section: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly). So, multiple configs should be used in case you really need different logger configurations to exist **simultaneously**.
+Actually, you should avoid it in most cases. If you need to change some parameters on the fly, read this section: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly). So, multiple configs should be used in case you really need different logger configurations to exist **simultaneously**.
 
 Usually, the most common use-case for this functionality is logging in programs with multiple modules, e.g. you import 2-3 libraries that also use Sealog, so you want to pass them special configs. See [Writing libraries with Sealog](https://github.com/cihub/sealog/wiki/Writing-libraries-with-Sealog).
 
