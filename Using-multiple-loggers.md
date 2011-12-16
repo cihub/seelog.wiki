@@ -17,7 +17,7 @@ Usually, the most common use-case for this functionality is logging in programs 
 
 Another practical case is logging in extremely performance critical situations: it is sometimes not acceptable to write many exceptions and filters in dispatching scheme for performance critical sections, because it could make things too complicated. In these cases it could be better to write a simple config, which just holds 1 constraint and 1 output and just use this config in all such critical files. 
 
-NOTE: In most situations, even in high-load apps, you don't need that, because you just should log so much. Info messages and warns for diagnostics (not frequent), errors and critical for errors (also not frequent). Debug and Trace should be disabled in production configs. So probably, this 'multi-config' feature should be used rarely in case it is absolutely needed.
+NOTE: In most situations, even in high-load apps, you don't need that, because you just should avoid logging too much. Info messages and warns for diagnostics (not frequent), errors and critical for errors (also not frequent). Debug and Trace should be disabled in production configs. So probably, this 'multi-config' feature should be used rarely in case it is absolutely needed.
 
 ## Sealog inner structure
 
