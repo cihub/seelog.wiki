@@ -15,7 +15,7 @@ Actually, you don't need it in most cases. If you need to change some parameters
 
 Usually, the most common use-case for this functionality is logging in programs with multiple modules, e.g. you import 2-3 libraries that also use Sealog, so you want to pass them special configs. See [Writing libraries with Sealog](https://github.com/cihub/sealog/wiki/Writing-libraries-with-Sealog).
 
-Another practical case is logging in extremely performance critical situations: it is sometimes not acceptable to write many exception cases and filters in dispatching scheme for performance critical sections, because it could make things too complicated. In these cases it could be better to write a simple config, which just holds 1 constraint and 1 output and just use this config in all such critical files. 
+Another practical case is logging in extremely performance critical situations: it is sometimes not acceptable to write many exceptions and filters in dispatching scheme for performance critical sections, because it could make things too complicated. In these cases it could be better to write a simple config, which just holds 1 constraint and 1 output and just use this config in all such critical files. 
 
 NOTE: In most situations, even in high-load apps, you don't need that, because you just should log so much. Info messages and warns for diagnostics (not frequent), errors and critical for errors (also not frequent). Debug and Trace should be disabled in production configs. So probably, this 'multi-config' feature should be used rarely in case it is absolutely needed.
 
