@@ -6,8 +6,8 @@ package main
 import log "github.com/cihub/sealog"
 
 func main() {
+    defer log.Flush()
     log.Info("Hello from Sealog!")
-    log.Flush()    
 }
 ```
 
