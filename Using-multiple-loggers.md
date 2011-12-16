@@ -3,7 +3,7 @@
 What actually a Sealog logger is? It is:
 
 * A set of funcs which hold the common algorithms
-* A configurations which specifies all parameters
+* A configuration which specifies all parameters
 
 The former is always the same, so if the loggers are 'different', it is obvious that actually the 'configurations' are different.
 
