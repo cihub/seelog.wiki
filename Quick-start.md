@@ -33,4 +33,4 @@ NOTE: You can run 'SetConfig' at any time. Configurations switching is described
 
 ## Flush
 
-Used to process all messages that are left in the log message queue and to flush all data in buffered writers. Use this before app shutdown not to lose any log data.
+Used to process all messages left in the log message queue and flush all data to the buffered writers. Use this before the app shutdown not to lose any log data.
