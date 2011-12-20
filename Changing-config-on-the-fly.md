@@ -1,6 +1,6 @@
 ## The concept
 
-Sealog was designed to be as stateless as possible: There is no initialization step, the Sealog is immediately ready for logging right after the importing its lib path. If you want to refine your logger's configuration, you simply need to create a new config and call 'SetConfig' func. The number of such reconfigurations is unlimited.
+Sealog was designed to be as stateless as possible: There is no initialization step, Sealog is immediately ready for logging right after the importing its lib-path. If you want to refine your logger's configuration, you simply need to create a new config and call 'SetConfig' func. The number of such reconfigurations is unlimited.
 
 We have a test, that performs long-time config switching in 1000 multiple goroutines that log messages and switch config after each message.
 
