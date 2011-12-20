@@ -1,8 +1,8 @@
 ## The concept
 
-Sealog was designed to be as stateless as it could be. So there is no 'Initialization' step, you just import Sealog and you immediately can log and do all operations. Then, if you want to change something, you create a new config and call 'SetConfig' func. You can call it any amount of times.
+Sealog was designed to be as stateless as possible: There is no initialization step, you just import Sealog to be immediately ready for logging. If you want to refine your logger's configuration, you simply need to create a new config and call 'SetConfig' func. The number of such reconfigurations is unlimited.
 
-We even have a test, that performs long-time config switching in 1000 multiple goroutines that log messages and switch config after each message.
+We have a test, that performs long-time config switching in 1000 multiple goroutines that log messages and switch config after each message.
 
 It is located here: **sealog/test/stressconfig**
 
