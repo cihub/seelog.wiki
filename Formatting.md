@@ -1,6 +1,6 @@
 ## The concept
 
-Sealog provides functionality to change format of messages that are sent to byte receivers. Formats are set in "formats" config section, like this:
+Sealog provides functionality to change format of messages that are sent to byte receivers. Formats are set in 'formats' config section, like this:
 
 ```xml
 <formats>
