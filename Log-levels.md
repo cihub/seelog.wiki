@@ -48,7 +48,7 @@ Take a look at the example below which demonstrates conceptual usage of sealog's
 
 NOTE 1: This example doesn't actually make any sense in terms of calculations. It just highlights the difference in log level usage contexts.
 
-NOTE 2: Sometimes people confuse Info with Debug or even Trace. We tried to mark out the most striking cases where those are put. Please notice how we use 'Info': It is a production log level and we let it play where no performance hit, even in production, is expected.
+NOTE 2: Sometimes people confuse Info with Debug or even Trace. We tried to mark out the most striking cases where those are put. Please notice the 'Info' usage cases: It is a production log level and we let it play where no performance hit, even in production, is expected.
 
 ```go
 package main
