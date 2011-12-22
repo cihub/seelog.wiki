@@ -27,7 +27,7 @@ _Default_:
 ```xml
 <sealog type="asyncloop">
 	<outputs>
-		<file path="` + filepath.Join(LogDir, "log.log") + `"/>
+		<file path="..."/>
 	</outputs>
 </sealog>
 ```
@@ -37,7 +37,7 @@ _Production_:
 ```xml
 <sealog type="asynctimer" asyncinterval="1000">
 	<outputs formatid="msg">
-		<file path="` + filepath.Join(LogDir, "logMsg.log") + `"/>
+		<file path="..."/>
 	</outputs>
 	<formats>
 		<format id="msg" format="%Msg"/>
@@ -50,7 +50,7 @@ _Debug (Synchronous)_:
 ```xml
 <sealog type="sync">
 	<outputs formatid="msg">
-		<file path="` + filepath.Join(LogDir, "logMsg.log") + `"/>
+		<file path="..."/>
 	</outputs>
 	<formats>
 		<format id="msg" format="%Ns %Level %Msg %FullPath %Func %Time %n"/>
