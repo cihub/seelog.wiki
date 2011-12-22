@@ -23,9 +23,9 @@ But how do you know whether you set it correct and flushes don't happen? This is
 
 ## Recommendations
 
-### Synchronous behavior
+### Synchronous logger
 
-First of all, weight all pros and cons of using sync behavior in production. Actually, we would recommend using nothing but async timer behavior in production.
+First of all, weight all pros and cons of using sync logger in production. Actually, we would recommend using nothing but async timer behavior in production.
 Use cases are all for development stage:
 
 * You use your log near other output funcs and you want to see output in the right order
@@ -35,13 +35,13 @@ Use cases are all for development stage:
 
 NOTE: Actually, in most real cases you don't need synchronous behavior. It is intended for rare specific cases, use it neatly in development.
 
-### Asynchronous loop behavior
+### Asynchronous loop logger
 
-The most common behavior, set by default. You should use it in most cases of development and you can use it in production if you are not generating tons of log messages within performance-critical operations. In the latter case, you should try another option - async timer behavior.
+The most common logger type, set by default. You should use it in most cases of development and you can use it in production if you are not generating tons of log messages within performance-critical operations. In the latter case, you should try another option - async timer behavior.
 
 NOTE: In real life, once you follow our log level recommendations ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)), the difference between async loop and async timer won't be significant. Most likely, async loop can meet your regular logging demands. 
 
-### Asynchronous timer behavior
+### Asynchronous timer logger
 
 The special behavior for high-load production, because it limits the log processing operations frequency making log performance effect predictable (the best option for production). As said above, in 99% normal cases you don't need it. But if your application is specific and you really need to limit the amount of log operations per second, that is your choice.
 
@@ -49,7 +49,7 @@ NOTE: Keep in mind, the timer interval should be set so that the average log mes
 
 ## Demonstration
 
-Take a look at the example: **examples/behavior**
+Take a look at the example: **examples/types**
 
 The main test code here is:
 
@@ -82,7 +82,7 @@ On the console we will only see numbers printed by printf and numbers printed by
 
 Now let's see the difference in behaviors:
 
-### Sync behavior
+### Sync logger
 
 **Output**
 
