@@ -4,7 +4,7 @@ There are two types of loggers: synchronous and asynchronous.
 
 ### Synchronous
 
-Synchronous logger is used to process (check constraints/exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects application performance, as any blocking operation, but maintains time-order: log is produced at the same time the Trace/Debug/.../Critical func returns.
+Synchronous logger is used to process (check constraints/exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects application performance, as any blocking operation, but preserves time-order: log is produced at the same time the Trace/Debug/.../Critical func returns.
 
 ### Asynchronous
 
