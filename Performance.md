@@ -2,7 +2,8 @@
 
 If you have 'levels="off"' in your config, you don't get any visible effect from log statements.
 
-Benchmark results (Time measured in nanoseconds):
+**Y-axis**:Time(ns)
+**X-axis**:Log statements count
 
 ![Disabled](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/Disabled.png)
 
