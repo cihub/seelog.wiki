@@ -55,8 +55,8 @@ package main
 
 import (
 	log "github.com/cihub/sealog"
-	"os"
 	"time"
+	"errors"
 )
 
 type inputData struct {
@@ -72,7 +72,7 @@ var inputs chan inputData
 var outputs chan outputData
 var criticalChan chan int
 
-func internalCalculationFunc(x, y int) (result int, err os.Error) {
+func internalCalculationFunc(x, y int) (result int, err error) {
 	log.Debug("calculating z. x:%d y:%d", x, y)
 	z := y
 	switch {
@@ -81,7 +81,7 @@ func internalCalculationFunc(x, y int) (result int, err os.Error) {
 		panic("Failure.")
 	case y == 1 :
 		log.Trace("y == 1")
-		return 0, os.NewError("Error!")
+		return 0, errors.New("Error!")
 	case y == 2 :
 		log.Trace("y == 2")
 		z = x
@@ -126,15 +126,15 @@ func consumeResults(res chan outputData) {
 func processInput(input inputData) {
 	defer func() {
 		if r := recover(); r != nil {
-                        log.Error("Unexpected error occurred: %v", r)
+            log.Error("Unexpected error occurred: %v", r)
 			outputs <- outputData{result : 0, error : true}
-                }
+        }
 	}()
-	log.Info("Received input signal. x:%d y:%d", input.x, input.y)
-
+	log.Info("Received input signal. x:%d y:%d", input.x, input.y)	
+	
 	res, err := internalCalculationFunc(input.x, input.y)	
 	if err != nil {
-		log.Warn("Error in calculation: %s", err.String())
+		log.Warn("Error in calculation: %s", err.Error())
 	}
 	
 	log.Info("Returning result: %d error: %t", res, err != nil)		
@@ -145,20 +145,21 @@ func main() {
 	inputs = make(chan inputData)
 	outputs = make(chan outputData)
 	criticalChan = make(chan int)
-	log.Info("Application started.")
+	log.Info("App started.")
 	
 	go consumeResults(outputs)
-	log.Info("Receiving results started.")
+	log.Info("Started receiving results.")
 	
 	go generateInputs(inputs)
-	log.Info("Generating inputs started.")
+	log.Info("Started sending signals.")
 	
 	for {
 		select {
 			case input := <- inputs:
 				processInput(input)
 			case <- criticalChan:
-				log.Critical("Caught value from criticalChan: Go shut down.")
+				log. Critical("Caught value from criticalChan: Go shut down.")
+				log.Flush()
 				panic("Shut down due to critical fault.")
 		}	
 	}
