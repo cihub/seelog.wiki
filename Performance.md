@@ -9,8 +9,6 @@
 
 We use a performance test suite to evaluate Sealog effect on application performance. The suite and results are described in detail here: [Performance suite](https://github.com/cihub/sealog/wiki/Performance-suite)
 
-The performance reports for different releases will be put into Sealog [Downloads](https://github.com/cihub/sealog/downloads)
-
 ## Performance recommendations
 
 To find out how each of these factors affect performance in different situations, check performance reports and analyze the result charts. Some of the conclusions are already made in [Performance suite](https://github.com/cihub/sealog/wiki/Performance-suite) section, but if you are going to understand deeply what goes on, you should check the performance reports.
