@@ -10,9 +10,11 @@ If you have 'levels="off"' in your config, you don't get any visible effect from
 
 ![Disabled](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/Disabled.png)
 
-## Different logger types
+## Different loggers
 
 Read about different logger types here: [Logger types](https://github.com/cihub/sealog/wiki/Logger-types)
+
+This benchmark shows you the difference in logger performance between fast async logger configurations and a really slow synchronous logging with a heavy format.
 
 ### Benchmark
 
