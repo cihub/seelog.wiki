@@ -17,10 +17,46 @@ Read about different logger types here: [Logger types](https://github.com/cihub/
 ### Benchmark
 
 **Y-axis**:Time(ns)
+
 **X-axis**:Log statements count
+
 **Configurations**:
 
 _Default_:
+
+```xml
+<sealog type="asyncloop">
+	<outputs>
+		<file path="` + filepath.Join(LogDir, "log.log") + `"/>
+	</outputs>
+</sealog>
+```
+
+_Production_:
+
+```xml
+<sealog type="asynctimer" asyncinterval="1000">
+	<outputs formatid="msg">
+		<file path="` + filepath.Join(LogDir, "logMsg.log") + `"/>
+	</outputs>
+	<formats>
+		<format id="msg" format="%Msg"/>
+	</formats>
+</sealog>
+```
+
+_Debug (Synchronous)_:
+
+```xml
+<sealog type="sync">
+	<outputs formatid="msg">
+		<file path="` + filepath.Join(LogDir, "logMsg.log") + `"/>
+	</outputs>
+	<formats>
+		<format id="msg" format="%Ns %Level %Msg %FullPath %Func %Time %n"/>
+	</formats>
+</sealog>
+```
 
 ![Configs](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/Configs.png)
 
