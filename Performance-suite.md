@@ -43,8 +43,6 @@ You can ask why do we do these 'reading first time', 'write one test message' in
 
 You've noticed the 'Prepare logger: load config' point in the previous section. Actually, we have a lot of configurations that we compare to each other. Our file where we list all the compared configs is about ~2000 lines of code, so we definitely won't list them here.
 
-For details on all of these configs, you should check any of the performance reports, located at the [Downloads](https://github.com/cihub/sealog/downloads) page.
-
 ## Some tests
 
 ### You only pay for enabled log levels
