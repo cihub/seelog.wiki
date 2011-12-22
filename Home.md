@@ -35,4 +35,4 @@ Sealog examples can be found in 'examples' folder. Current example list:
 * [Dispatchers](https://github.com/cihub/sealog/wiki/Dispatcher-reference)
 * [Receivers](https://github.com/cihub/sealog/wiki/Receiver-reference)
 * [Formats](https://github.com/cihub/sealog/wiki/Format-reference)
-* [Types](https://github.com/cihub/sealog/wiki/Logger-type-reference)
+* [Types](https://github.com/cihub/sealog/wiki/Logger-types-reference)
