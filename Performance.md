@@ -21,6 +21,6 @@ However, there are several simple recommendations, that almost gives you a guara
 * Don't use too many exceptions. So it is always better to pass references to something already calculated in your log arguments lists.
 * Don't use heavy formats. For example, "%Date/%Time" verbs are really heavy in terms of logging. So use "%Ns" instead. Sealog uses a pretty fast log format by default, so if you don't change it, it's okay in terms of performance.
 * Use asynchronous behavior (Async timer has a minimal effect on performance)
-* Never use concatenation. Use 'log.Debug("var1=%s",var1)' instead of 'log.Debug("var1=" + var1)'. This is because we fight versus memory allocations in log messages using internal byte buffers and other stuff and any concatenations would just waste all our efforts.
+* Never use concatenation. Use 'log.Debug("var1=%s",var1)' instead of 'log.Debug("var1=" + var1)'.
 
 These rules are for production. In development, you can use heavy formats to make log more readable (but more laggy) and do other things that would help debugging if performance is not so critical during development.
