@@ -2,6 +2,8 @@
 
 If you have 'levels="off"' in your config, you don't get any visible effect from log statements.
 
+### Benchmark
+
 **Y-axis**:Time(ns)
 
 **X-axis**:Log statements count
