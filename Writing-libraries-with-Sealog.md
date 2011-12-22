@@ -1,8 +1,8 @@
 ## Why?
 
-You might ask: What is so special about the libraries. The short answer is they are designed to be used in other code, that may have its own log policy. So, if you are design a library for external use, it's great practice to expose some functions that would allow to control log configuration of the library.
+You might ask: What is so special about the libraries. The short answer is they are designed to be used in other code, that may have its own log policy. So, if you design a library for external use, it's great practice to expose functions which allow to control log configuration of the library.
 
-The most obvious features that most library users would like to see include:
+The most obvious features overwhelming majority of developers would like to see include:
 
 * Disabling log from a library
 * Make a special config for a library
