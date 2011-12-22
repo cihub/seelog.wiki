@@ -8,18 +8,18 @@ Synchronous logger is used to process (check constraints/exceptions, dispatch, a
 
 ### Asynchronous
 
-Asynchronous loggers are used to perform message creation and processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and the consumer goroutine fetches messages from the queue to perform logging. There are different asynchronous behaviors, based on the consuming algorithms:
+Asynchronous logger is used to perform message creation and processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and the consumer goroutine fetches messages from the queue performing logging. There are different asynchronous behaviors based on the consuming algorithms:
 
 * **Async loop** - processes the queue in a simple 'for loop'. Async loop logger doesn't block the caller goroutine and makes no pauses between consuming and processing messages. Might lead to high load when the queue gets long.
-* **Async timer** - processes the queue messages at timer ticks. This behavior is the most lightweight in terms of application load because the frequency of logger operations is strictly limited by the interval parameter. However, set this interval reasonable. Main rule is that the average interval of messages producing should be greater than the average interval of messages consuming. Disregarding the rule, you make the logger accumulate too many messages in the queue. As the queue size exceeds its limit, the logger flushes messages causing a performance lag.
+* **Async timer** - processes the queue messages solely at timer ticks. This behavior is the most lightweight in terms of application load because the frequency of logger operations is strictly limited by the interval parameter. However, set this interval reasonable. The main rule is that the average interval of message producing should be greater than the average interval of message consuming. Disregarding the rule, you make the logger accumulate too many messages in the queue. As a result, the queue size exceeds its limit and the logger flushes the messages causing a performance lag.
 
 ## Flush
 
-We've just recommended the rule for async timer interval tuning: the average interval of messages consuming should be less than the average interval of messages producing. 
+We've just recommended the rule for async timer's interval tuning: the average interval of message consuming should be less than the average interval of message producing. 
 
 Current log messages limit in the queue is **10000**.
 
-But how do you know whether you set it correct and flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow: more than 10000 messages in the queue." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
+But how do you know whether you set it correct and unwanted flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow: more than 10000 messages in the queue." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
 
 ## Recommendations
 
