@@ -28,11 +28,11 @@ Sealog examples can be found in 'examples' folder. Current example list:
 * **examples/exceptions** - demonstrates constraints and exceptions
 * **examples/outputs** - demonstrates dispatchers and writers
 * **examples/formats** - demonstrates formats
-* **examples/behavior** - demonstrates behaviors
+* **examples/types** - demonstrates logger types
 
 # Reference
 
 * [Dispatchers](https://github.com/cihub/sealog/wiki/Dispatcher-reference)
 * [Receivers](https://github.com/cihub/sealog/wiki/Receiver-reference)
 * [Formats](https://github.com/cihub/sealog/wiki/Format-reference)
-* [Behaviors](https://github.com/cihub/sealog/wiki/Behavior-reference)
+* [Types](https://github.com/cihub/sealog/wiki/Logger-type-reference)
