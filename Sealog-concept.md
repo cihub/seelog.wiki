@@ -2,7 +2,7 @@
 
 The simplified diagram bellow shows principal parts of Sealog.
 
-![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/LogPipe.png)
+![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SeaLogPipe.png)
 
 ### A brief description of each block
 * **Sealog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging and the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends.
