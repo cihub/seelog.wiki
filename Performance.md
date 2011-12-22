@@ -14,7 +14,7 @@ If you have 'levels="off"' in your config, you don't get any visible effect from
 
 Read about different logger types here: [Logger types](https://github.com/cihub/sealog/wiki/Logger-types)
 
-This benchmark shows you the difference in logger performance between fast async logger configurations and a really slow synchronous logging with a heavy format.
+This benchmark shows you the difference in logger performance between fast async logger configurations and a really slow synchronous logger with a heavy format.
 
 ### Benchmark
 
