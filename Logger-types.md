@@ -1,21 +1,25 @@
 ## The concept
 
-We use term 'Behavior' to call an algorithm of log message processing synchronism. There are two types of behaviors: synchronous and asynchronous.
+There are two types of loggers: synchronous and asynchronous.
 
 ### Synchronous
 
-Synchronous behavior is used to process (check constraints/exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects application performance, as any blocking operation, but maintains time-order: log is produced at the same time the Trace/Debug/.../Critical func returns.
+Synchronous logger is used to process (check constraints/exceptions, dispatch, and format) log messages in the same goroutine where the Trace/Debug/.../Critical func was called. This behavior affects application performance, as any blocking operation, but maintains time-order: log is produced at the same time the Trace/Debug/.../Critical func returns.
 
 ### Asynchronous
 
-Asynchronous behavior is used to process message creation and processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and the consumer goroutine fetches messages from the queue to perform logging. There are different asynchronous behaviors, based on the consuming algorithms.
+Asynchronous loggers are used to perform message creation and processing in two different goroutines. Trace/Debug/.../Critical put messages in a queue and the consumer goroutine fetches messages from the queue to perform logging. There are different asynchronous behaviors, based on the consuming algorithms:
 
-* **Async loop** - processes the queue in a simple 'for loop'. Async timer behaviors doesn't block the caller goroutine and makes no pauses between consuming and processing messages. Might lead to high load when the queue gets long.
+* **Async loop** - processes the queue in a simple 'for loop'. Async loop logger doesn't block the caller goroutine and makes no pauses between consuming and processing messages. Might lead to high load when the queue gets long.
 * **Async timer** - processes the queue messages at timer ticks. This behavior is the most lightweight in terms of application load because the frequency of logger operations is strictly limited by the interval parameter. However, set this interval reasonable. Main rule is that the average interval of messages producing should be greater than the average interval of messages consuming. Disregarding the rule, you make the logger accumulate too many messages in the queue. As the queue size exceeds its limit, the logger flushes messages causing a performance lag.
 
 ## Flush
 
-We've just recommended the rule for async timer interval tuning: the average interval of messages consuming should be less than the average interval of messages producing. But how do you know whether you set it correct and flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow. Flushing." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
+We've just recommended the rule for async timer interval tuning: the average interval of messages consuming should be less than the average interval of messages producing. 
+
+Current log messages limit in the queue is **10000**.
+
+But how do you know whether you set it correct and flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow: more than 10000 messages in the queue." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
 
 ## Recommendations
 
