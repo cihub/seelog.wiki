@@ -6,8 +6,8 @@ The simplified diagram bellow shows principal parts of Sealog.
 
 ### A brief description of each block
 * **Sealog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging and the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends.
-* **Behavior** is a subsystem which is responsible for logging strategy in terms of application load and logger priority. This subsystem allows developer to choose different logger behaviors to tune the way the logger loads the application. There are different behaviors:
-  * **Synchronous behavior:** Logging is performed in the same goroutine where Trace/Debug/.../Critical func are    called. It is a blocking behavior, chosen to log into file we would be forced to wait until the Trace/Debug/.../Critical func returns (until the file IO is finished).
+* **Behavior** is our our shortcut for logging strategy in terms of application load and logger priority. Logger types (sync logger/async loop logger/async timer logger) differ in their behaviors.
+  * **Synchronous behavior:** __(<sealog type="sync")__) Logging is performed in the same goroutine where Trace/Debug/.../Critical func are    called. It is a blocking behavior, chosen to log into file we would be forced to wait until the Trace/Debug/.../Critical func returns (until the file IO is finished).
   * **Asynchronous behavior:** Trace/Debug/.../Critical creates a struct with message, arguments, log level, and then puts it into a queue (a channel actually). The application is not blocked and func returns immediately. Then the queue is processed in another goroutine according to the behavior type.
 
     _Async loop behavior_: Simple async behavior which processes the queue in a 'for loop'. So the goroutine tries to process messages as fast as possible.
