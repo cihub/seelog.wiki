@@ -1,19 +1,17 @@
+## You don't pay for disabled log levels
+
+![Disabled](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/Disabled.png)
+
 ## What affects performance
 
 * Length of log message and arguments list
 * Dispatcher configuration
 * Format
-* Behavior
-
-## Sealog performance tests
-
-We use a performance test suite to evaluate Sealog effect on application performance. The suite and results are described in detail here: [Performance suite](https://github.com/cihub/sealog/wiki/Performance-suite)
+* Logger type (Sync/Async)
 
 ## Performance recommendations
 
-To find out how each of these factors affect performance in different situations, check performance reports and analyze the result charts. Some of the conclusions are already made in [Performance suite](https://github.com/cihub/sealog/wiki/Performance-suite) section, but if you are going to understand deeply what goes on, you should check the performance reports.
-
-However, there are several simple recommendations, that almost gives you a guarantee that log operations won't noticeably affect your business logic performance in production. So, when you are running in production:
+There are several simple recommendations, that almost gives you a guarantee that log operations won't noticeably affect your business logic performance in production. So, when you are running in production:
 
 * Don't use 'Info' (and above) messages in performance critical operations that are frequently called. Check [Log levels](https://github.com/cihub/sealog/wiki/Log-levels) wiki page.
 * Don't allow log levels below 'Info' both in global constraints AND in exceptions.
