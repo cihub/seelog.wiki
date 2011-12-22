@@ -16,4 +16,4 @@ To check how formats are linked to dispatchers/receivers, check the 'Formatting'
 
 ## List of verbs
 
-Check the [Reference](https://github.com/cihub/sealog/wiki/Formats-sheet)
+Check the [Reference](https://github.com/cihub/sealog/wiki/Format-reference)
