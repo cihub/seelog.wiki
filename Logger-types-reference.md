@@ -1,17 +1,17 @@
-Behaviors are set in the top "sealog" element. The behavior attribute name is "behavior".
+Logger types are set in the top "sealog" element. The attribute name is "type".
 
 ## Synchronous
 
 **Function:** processes log message in the same goroutine where the log func was called
 
-**Behavior attribute:** sync
+**Type attribute value:** sync
 
 **Additional attributes:** none
 
 **Example:**
 
 ```xml
-<sealog behavior="sync">
+<sealog type="sync">
     ...
 </sealog>
 ```
@@ -20,14 +20,14 @@ Behaviors are set in the top "sealog" element. The behavior attribute name is "b
 
 **Function:** processes log messages in a separate goroutine. Gets messages from the message queue in a 'for' loop.
 
-**Behavior attribute:** asyncloop (This is the default behavior, so you can just omit 'behavior' attribute)
+**Type attribute value:** asyncloop (This is the default type, so you can just omit 'type' attribute)
 
 **Additional attributes:** none
 
 **Example:**
 
 ```xml
-<sealog behavior="asyncloop">
+<sealog type="asyncloop">
     ...
 </sealog>
 ```
@@ -42,7 +42,7 @@ Behaviors are set in the top "sealog" element. The behavior attribute name is "b
 
 **Function:** processes log messages in a separate goroutine. Gets messages from the message queue with a specified time interval.
 
-**Behavior attribute:** asynctimer
+**Type attribute value:** asynctimer
 
 **Additional attributes:** 
 
@@ -51,7 +51,7 @@ Behaviors are set in the top "sealog" element. The behavior attribute name is "b
 **Example:**
 
 ```xml
-<sealog behavior="asynctimer" asyncinterval="5000">
+<sealog type="asynctimer" asyncinterval="5000">
     ...
 </sealog>
 ```
