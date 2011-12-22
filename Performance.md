@@ -1,6 +1,6 @@
 ## You don't pay for disabled log levels
 
-If you have 'levels="off"' in your config, you don't get any visible effect from log statements. During our internal testing we never got any benchmark results > 1 microsecond:
+If you have 'levels="off"' in your config, you don't get any visible effect from log statements. During our internal testing we never got any benchmark results > 1 microsecond (Time measured in nanoseconds):
 
 ![Disabled](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/Disabled.png)
 
