@@ -41,6 +41,11 @@ func SetLogWriter(writer io.Writer) error {
 	UseLogger(newLogger)
 	return nil
 }
+
+// Call this before app shutdown
+func FlushLog() {
+	logger.Flush()
+}
 ```
 
 By doing that you allow your library users to do anything they need about your library log:
@@ -48,6 +53,10 @@ By doing that you allow your library users to do anything they need about your l
 * Log is disabled by default
 * Specific logger can be passed to the library using a 'yourLibrary.UseLogger(...)' call
 * You can enable library log without importing Sealog with a 'yourLibrary.SetLogWriter(writer)' call
+
+## Avoid using package level funcs in libraries
+
+Because it can result in a non-predictable behavior. Package level funcs (Trace, Debug, ... , UseConfig, ReplaceConfig, Flush, ...) are designed to be used in final applications. Use library-level logger variables like in example above.
 
 ## Demonstration
 
