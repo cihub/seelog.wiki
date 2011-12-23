@@ -18,19 +18,27 @@ func main() {
 Most wiki sections cover Sealog tuning using a config. There are several funcs in the 'sealog' package that help you create and load the config.
 
 ```go
-conf, err := log.ConfigFromFile("sealog.xml")
+logger, err := log.LoggerFromFile("sealog.xml")
 	
 if err != nil {
 	return err
 }
 	
-log.UseConfig(conf)
+log.ReplaceLogger(logger)
 ```
 
-There are also 'ConfigFromBytes' and 'ConfigFromWriterAndLevel' funcs. The former is obvious, the latter is used to write log to an io.Writer and avoid creating Sealog xml configs.
+There are also 'LoggerFromBytes' and 'LoggerFromWriterAndLevel' funcs. The former is obvious, the latter is used to write log to an io.Writer and avoid creating Sealog xml configs.
 
-NOTE: You can run 'UseConfig' at any time. Configurations switching is described here: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
+NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is described here: [Changing logger on the fly](https://github.com/cihub/sealog/wiki/Changing-logger-on-the-fly)
 
 ## Flush
 
 Used to process all messages left in the log message queue and flush all data from buffered writers. Use this before the app shutdown not to lose any log data.
+
+## ReplaceLogger and UseLogger
+
+Both funcs change the package level variable responsible for current logger. This variable is used in package level funcs 'Trace', 'Debug', etc.
+
+The former correctly closes the previous logger (flushing all data to avoid data loss) and then replaces the old one with the new one. This is the most recommended func when you change one configuration to another.
+
+The latter just starts using the new logger (replaces the 'current logger' pointer), ignoring the previous one. This func should be used when you 'switch' between loggers and you don't need to close any of them when changing.
