@@ -41,4 +41,4 @@ Both funcs change the package level variable responsible for the current logger.
 
 The former correctly closes the previous logger (with flushing log data) and then replaces the old one with the new one. This is the most recommended func when you change one configuration to another.
 
-The latter only flushes the previous logger (without closing it) and then replaces the old one with the new one. This func should be used when you 'switch' between loggers and you don't need to close any of them when changing.
+The latter only flushes the previous logger (without closing it) and then replaces it with the new one. This func should be used when you 'switch' between loggers and you don't need to close any of them when changing.
