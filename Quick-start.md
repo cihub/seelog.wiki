@@ -31,9 +31,11 @@ There are also 'LoggerFromBytes' and 'LoggerFromWriterAndLevel' funcs. The forme
 
 NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is described here: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
 
-## Flush
+## Defer block and flushing
 
-The process when all the messages left in a log message queue are pushed out from the buffers. It's typically used in the defer block to prevent any log data loss independently of whether the logged function panics or not.
+In many scenarios log information generated cannot be processed in the main goroutine. In these cases we suggest asynchronous loggers which work in a non-blocking mode sequentially gulping down the buffed messages from the queue. In such situations it is crucial to make sure that we will not lose any log data if application suffers panic crash. We resolved it with log.Flush() in the defer block of the main function, what guarantees that all the messages left in a log message queue will be normally processed independently of whether the application panics or not.
+
+NOTE: The only place where the defer block must be placed is the **main function** of an executable. Don't bother about such a deferred flushing when writing packages.
 
 ## ReplaceLogger and UseLogger
 
