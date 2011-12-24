@@ -33,7 +33,7 @@ NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is descr
 
 ## Flush
 
-Used to process all messages left in the log message queue and flush all data from buffered writers. Use this before the app shutdown not to lose any log data.
+The process when all the messages left in a log message queue are pushed out from the buffers. It's typically used in the defer block to prevent any log data loss independently of whether the logged function panics or not.
 
 ## ReplaceLogger and UseLogger
 
