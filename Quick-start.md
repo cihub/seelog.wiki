@@ -37,8 +37,8 @@ The process when all the messages left in a log message queue are pushed out fro
 
 ## ReplaceLogger and UseLogger
 
-Both funcs change the package level variable responsible for current logger. This variable is used in package level funcs 'Trace', 'Debug', etc.
+Both funcs change the package level variable responsible for the current logger. This variable is used in package level funcs 'Trace', 'Debug', etc.
 
-The former correctly closes the previous logger (flushing all data to avoid data loss) and then replaces the old one with the new one. This is the most recommended func when you change one configuration to another.
+The former correctly closes the previous logger (with flushing log data) and then replaces the old one with the new one. This is the most recommended func when you change one configuration to another.
 
 The latter only flushes the previous logger (without closing it) and then replaces the old one with the new one. This func should be used when you 'switch' between loggers and you don't need to close any of them when changing.
