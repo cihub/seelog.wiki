@@ -15,7 +15,7 @@ func main() {
 
 ## Loading config
 
-Most wiki sections cover Sealog tuning using a config. There are several funcs in the 'sealog' package that help you create and load a config.
+Most wiki sections cover Sealog tuning using a config. There are several funcs in the 'sealog' package that help you create and load the config.
 
 ```go
 logger, err := log.LoggerFromFile("sealog.xml")
