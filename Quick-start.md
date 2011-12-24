@@ -33,7 +33,7 @@ NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is descr
 
 ## Defer block and flushing
 
-In many scenarios log information generated cannot be processed in the main goroutine. In these cases we suggest asynchronous loggers which work in a non-blocking mode sequentially gulping down the buffed messages from the queue. In such situations it is crucial to make sure that we will not lose any log data if application suffers panic crash. We resolved it with log.Flush() in the defer block of the main function, what guarantees that all the messages left in a log message queue will be normally processed independently of whether the application panics or not.
+In many scenarios log information generated cannot be processed in the main goroutine. In these cases we suggest asynchronous loggers which work in a non-blocking mode sequentially gulping down the buffed messages from the queue. In such situations it is crucial to make sure enough of no log data losses if application suffers panic crash. We resolved it with log.Flush() in the defer block of the main function, what guarantees that all the messages left in a log message queue will be normally processed independently of whether the application panics or not.
 
 NOTE: The only place where the defer block must be placed is the **main function** of an executable. Don't bother about such a deferred flushing when writing packages.
 
