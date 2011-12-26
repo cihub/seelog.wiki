@@ -12,4 +12,4 @@
 * Global variables and functions for easy usage in standalone apps
 * Functions for flexible usage in libraries
 * Multiple loggers usage
-* Flushing (To avoid data loss before app shutdown)
+* Flushing (To avoid data losses on application shutting down)
