@@ -8,4 +8,3 @@
 * Closure log funcs
 * 'Critical' messages would force instant flush
 * Log viewer
-* Performance improvements (Avoid string allocations)
