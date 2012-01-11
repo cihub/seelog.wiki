@@ -27,7 +27,7 @@ if err != nil {
 log.ReplaceLogger(logger)
 ```
 
-There are also 'LoggerFromBytes' and 'LoggerFromWriterAndLevel' funcs. The former is obvious, the latter is used to write log to an io.Writer and avoid creating Sealog xml configs.
+There are also 'LoggerFromConfigAsBytes' and 'LoggerFromWriterWithMinLevel' funcs. The former is obvious, the latter is used to write log to an io.Writer and avoid creating Sealog xml configs.
 
 NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is described here: [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
 
