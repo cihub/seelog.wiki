@@ -14,26 +14,40 @@ The most obvious features overwhelming majority of developers would like to see 
 To write a user-friendly library which uses Sealog inside, you may use the following template:
 
 ```go
-var logger log.LoggerInterface
+package yourlibrary 
+
+import (
+	sealog "github.com/cihub/sealog"
+	common "github.com/cihub/sealog/common"
+	"io"
+	"errors"
+)
+
+var logger sealog.LoggerInterface
 
 func init() {
 	DisableLog()
 }
 
+// DisableLog disables all library log output
 func DisableLog() {
-	logger = log.Disabled
+	logger = sealog.Disabled
 }
 
-func UseLogger(newLogger log.LoggerInterface) {
+// UseLogger uses a specified sealog.LoggerInterface to output library log.
+// Use this func if you are using Sealog logging system in your app.
+func UseLogger(newLogger sealog.LoggerInterface) {
 	logger = newLogger
 }
 
+// SetLogWriter uses a specified io.Writer to output library log.
+// Use this func if you are not using Sealog logging system in your app.
 func SetLogWriter(writer io.Writer) error {
 	if writer == nil {
 		return errors.New("Nil writer")
 	}
 	
-	newLogger, err := log.LoggerFromWriterWithMinLevel(writer, common.TraceLvl)
+	newLogger, err := sealog.LoggerFromWriterWithMinLevel(writer, common.TraceLvl)
 	if err != nil {
 		return err
 	}
