@@ -11,7 +11,7 @@ The most obvious features overwhelming majority of developers would like to see 
 
 ## How to write a library
 
-To write a user-friendly library which uses Sealog inside, you may use the following template:
+To write a user-friendly library which uses Sealog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go'):
 
 ```go
 package yourlibrary 
