@@ -1,6 +1,6 @@
 ## The concept
 
-Sealog was designed to be as stateless as possible: There is no initialization step, Sealog is immediately ready for logging right after the importing its lib-path. If you want to refine your logger's configuration, you simply need to create a new xml config and call 'ReplaceLogger' func. The number of such reconfigurations is unlimited.
+Sealog was designed to be as stateless as possible: There is no initialization step, Sealog is immediately ready for logging right after importing its lib-path. If you want to refine your logger's configuration, you simply need to create a new xml config and call 'ReplaceLogger' func. The number of such reconfigurations is unlimited.
 
 We have a test which demonstrates the logger switching in 1000 logging goroutines _after each message_.
 
