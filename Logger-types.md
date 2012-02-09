@@ -54,13 +54,13 @@ Take a look at the example: **examples/types**
 The main test code here is:
 
 ```go
-	start := time.Nanoseconds()
+	start := time.Now()
 	for i:=0; i < 30; i+=2 {
 		fmt.Printf("%d\n", i)
 		log.Trace(longMessage)
 		log.Debug("%d", i + 1)
 	}
-	end := time.Nanoseconds()
+	end := time.Now()
 	dur := end - start
 	fmt.Printf("Test took %d ns\n", dur)
 ```
