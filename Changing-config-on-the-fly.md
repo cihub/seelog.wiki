@@ -1,15 +1,15 @@
 ## The concept
 
-Sealog was designed to be as stateless as possible: There is no initialization step, Sealog is immediately ready for logging right after importing its lib-path. If you want to refine your logger's configuration, you simply need to create a new xml config and call 'ReplaceLogger' func. The number of such reconfigurations is unlimited.
+Seelog was designed to be as stateless as possible: There is no initialization step, Seelog is immediately ready for logging right after importing its lib-path. If you want to refine your logger's configuration, you simply need to create a new xml config and call 'ReplaceLogger' func. The number of such reconfigurations is unlimited.
 
 We have a test which demonstrates the logger switching in 1000 logging goroutines _after each message_.
 
-It is located here: **sealog/test/stressconfig**
+It is located here: **https://github.com/cihub/seelog-examples/stresstest**
 
 Result of one of latest stress test runs:
 
 ```text
-~/go/src/pkg/github.com/cihub/sealog/config/stresstest$ ./stresstest
+~/.../github.com/cihub/seelog-examples/stresstest$ ./stresstest
 Logger replaced 100001 times. Average replacement frequency: 4757.623047 times / second. 
 Output log is consistent: no log messages are missing or come in incorrect order.
 PASS! Output is valid
