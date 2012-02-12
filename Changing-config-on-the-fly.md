@@ -8,7 +8,7 @@ It is located here: **sealog/test/stressconfig**
 
 Result of one of latest stress test runs:
 
-```
+```text
 ~/go/src/pkg/github.com/cihub/sealog/config/stresstest$ ./stresstest
 Logger replaced 100001 times. Average replacement frequency: 4757.623047 times / second. 
 Output log is consistent: no log messages are missing or come in incorrect order.
