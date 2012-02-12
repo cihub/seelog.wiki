@@ -6,6 +6,15 @@ We have a test which demonstrates the logger switching in 1000 logging goroutine
 
 It is located here: **sealog/test/stressconfig**
 
+Result of one of latest stress test runs:
+
+```
+~/go/src/pkg/github.com/cihub/sealog/config/stresstest$ ./stresstest
+Logger replaced 100001 times. Average replacement frequency: 4757.623047 times / second. 
+Output log is consistent: no log messages are missing or come in incorrect order.
+PASS! Output is valid
+```
+
 ## How to change config on the fly
 
 The short answer is simple: call ReplaceLogger with a new logger at any moment of time. But the main thing here is to provide such functionality to your application users. For example, if you would like to change logging configuration of your server on-the-fly without restarting it, you need to create some kind of web-interface with a config text box and a 'submit' button that would consequently call 'log.LoggerFromBytes(...)' and 'log.ReplaceLogger'. If the LoggerFromBytes returned an error, like config syntax error, you should create a corresponding error web-page response.
