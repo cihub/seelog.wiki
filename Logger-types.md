@@ -55,10 +55,10 @@ The main test code here is:
 
 ```go
 start := time.Now()
-for i := 0; i < 30; i += 2 {
-    fmt.Printf("%d\n", i)
-    log.Trace(longMessage)
-    log.Debug("%d", i+1)
+for i := 0; i < 50; i += 2 {
+	fmt.Printf("%d\n", i)
+	log.Trace(longMessage)
+	log.Debug("%d", i+1)
 }
 end := time.Now()
 dur := end.Sub(start)
