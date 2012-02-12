@@ -34,9 +34,9 @@ func DisableLog() {
 	logger = seelog.Disabled
 }
 
-// UseLogger uses a specified sealog.LoggerInterface to output library log.
+// UseLogger uses a specified seelog.LoggerInterface to output library log.
 // Use this func if you are using Seelog logging system in your app.
-func UseLogger(newLogger sealog.LoggerInterface) {
+func UseLogger(newLogger seelog.LoggerInterface) {
 	logger = newLogger
 }
 
@@ -66,7 +66,7 @@ By doing that you allow your library users to do anything they need about your l
 
 * Log is disabled by default
 * Specific logger can be passed to the library using a 'yourLibrary.UseLogger(...)' call
-* You can enable library log without importing Sealog with a 'yourLibrary.SetLogWriter(writer)' call
+* You can enable library log without importing Seelog with a 'yourLibrary.SetLogWriter(writer)' call
 
 **Note:**Actually, this template should be almost the same for all libraries using Seelog, so you could just create 'log.go' file once and copy it to all your libraries (just change 'package' statement).
 
