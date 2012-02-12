@@ -5,7 +5,7 @@ The simplified diagram bellow shows principal parts of Sealog.
 ![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/SeaLogPipe.png)
 
 ### A brief description of each block
-* **Sealog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging and the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends.
+* **Seelog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging and the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends.
 * **Fast check** is a fast 'if' instruction that check whether this log level is disabled. Log level is disabled if it is not used in any constraints (both general constraints and exceptions).
 * **Logger** represents logging strategy in terms of application load and logger priority. Logger types (sync logger/async loop logger/async timer logger) differ in their behaviors.
   * **Synchronous:**) Logging is performed in the same goroutine where Trace/Debug/.../Critical func are    called. It is a blocking behavior, chosen to log into file we would be forced to wait until the Trace/Debug/.../Critical func returns (until the file IO is finished).
