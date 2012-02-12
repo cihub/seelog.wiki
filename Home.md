@@ -1,20 +1,20 @@
 Seelog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
 Natively written in the [Go](http://golang.org/) programming language. 
 
-**Current features:**https://github.com/cihub/sealog/wiki/Current-features
+**Current features:**https://github.com/cihub/seelog/wiki/Current-features
 
-**Planned features:** https://github.com/cihub/sealog/wiki/Planned-features-in-version-2.0.0
+**Planned features:** https://github.com/cihub/seelog/wiki/Planned-features-in-version-2.0.0
 
-If you are new to Sealog, we recommend to read the following sections from top to bottom.
+If you are new to Seelog, we recommend to read the following sections from top to bottom.
 
 ## Basic sections:
 
-* [Installation](https://github.com/cihub/sealog/wiki/Installation)
-* [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
-* [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
-* [Constraints and exceptions](https://github.com/cihub/sealog/wiki/Constraints-and-exceptions)
-* [Dispatchers and receivers](https://github.com/cihub/sealog/wiki/Dispatchers-and-receivers)
-* [Formatting](https://github.com/cihub/sealog/wiki/Formatting)
+* [Installation](https://github.com/cihub/seelog/wiki/Installation)
+* [Quick-start](https://github.com/cihub/seelog/wiki/Quick-start)
+* [Log levels](https://github.com/cihub/seelog/wiki/Log-levels)
+* [Constraints and exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions)
+* [Dispatchers and receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
+* [Formatting](https://github.com/cihub/seelog/wiki/Formatting)
 
 ## Advanced sections:
 
