@@ -11,19 +11,19 @@ The most obvious features overwhelming majority of developers would like to see 
 
 ## How to write a library
 
-To write a user-friendly library which uses Sealog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go'):
+To write a user-friendly library which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go'):
 
 ```go
 package yourlibrary 
 
 import (
-	sealog "github.com/cihub/sealog"
-	common "github.com/cihub/sealog/common"
+	sealog "github.com/cihub/seelog"
+	common "github.com/cihub/seelog/common"
 	"io"
 	"errors"
 )
 
-var logger sealog.LoggerInterface
+var logger seelog.LoggerInterface
 
 func init() {
 	DisableLog()
@@ -35,13 +35,13 @@ func DisableLog() {
 }
 
 // UseLogger uses a specified sealog.LoggerInterface to output library log.
-// Use this func if you are using Sealog logging system in your app.
+// Use this func if you are using Seelog logging system in your app.
 func UseLogger(newLogger sealog.LoggerInterface) {
 	logger = newLogger
 }
 
 // SetLogWriter uses a specified io.Writer to output library log.
-// Use this func if you are not using Sealog logging system in your app.
+// Use this func if you are not using Seelog logging system in your app.
 func SetLogWriter(writer io.Writer) error {
 	if writer == nil {
 		return errors.New("Nil writer")
@@ -68,7 +68,7 @@ By doing that you allow your library users to do anything they need about your l
 * Specific logger can be passed to the library using a 'yourLibrary.UseLogger(...)' call
 * You can enable library log without importing Sealog with a 'yourLibrary.SetLogWriter(writer)' call
 
-**Note:**Actually, this template should be almost the same for all libraries using Sealog, so you could just create 'log.go' file once and copy it to all your libraries (just change 'package' statement).
+**Note:**Actually, this template should be almost the same for all libraries using Seelog, so you could just create 'log.go' file once and copy it to all your libraries (just change 'package' statement).
 
 ## Avoid using package level funcs in libraries
 
@@ -76,8 +76,8 @@ Because it can result in a non-predictable behavior. Package level funcs (Trace,
 
 ## Demonstration
 
-There is a demonstration of recommendations, given above in **examples/library**. There are several packages there that implement the following:
+There is a demonstration of recommendations, given above in **seelog-examples/library**. There are several packages there that implement the following:
 
 * Library package
-* App that uses it with Sealog features
+* App that uses it with Seelog features
 * App that uses it without importing Sealog
