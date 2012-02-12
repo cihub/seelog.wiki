@@ -4,4 +4,4 @@
 [Getting Started](http://golang.org/doc/install.html) document and follow the instructions. **Note:** Currently we are supporting latest weekly releases.
 
 ## Installation
-* goinstall github.com/cihub/sealog
+* go install github.com/cihub/sealog
