@@ -28,6 +28,7 @@ If you are new to Seelog, we recommend to read the following sections from top t
 ## Examples
 
 Seelog examples can be found here: [seelog-examples](https://github.com/cihub/seelog-examples)
+
 # Reference
 
 * [Dispatchers](https://github.com/cihub/seelog/wiki/Dispatcher-reference)
