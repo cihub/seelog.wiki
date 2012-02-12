@@ -6,7 +6,7 @@ We use 'dispatcher' term for intermediate elements which send messages to multip
 ### Example
 We will visualize these two concepts with an example. Here the dispatchers are green and receivers are white. Note the 'filter' dispatcher: it sends only 'critical' messages to its underlying elements.
 
-![Example of dispatchers and receivers](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/DispRecExample.png)
+![Example of dispatchers and receivers](http://i1130.photobucket.com/albums/m540/bond_ds/sealog/DispRecExample.png)
 
 The main goal of making such configurations is to create different groups with common format options or allowed log levels. For example, let's create an example config for the diagram above:
 
