@@ -1,33 +1,33 @@
-Sealog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
+Seelog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
 Natively written in the [Go](http://golang.org/) programming language. 
 
 **Current features:**https://github.com/cihub/sealog/wiki/Current-features
 
 **Planned features:** https://github.com/cihub/sealog/wiki/Planned-features-in-version-2.0.0
 
-If you are new to Sealog, we recommend to read the following sections from top to bottom.
+If you are new to Seelog, we recommend to read the following sections from top to bottom.
 
 ## Basic sections:
 
-* [Installation](https://github.com/cihub/sealog/wiki/Installation)
-* [Quick-start](https://github.com/cihub/sealog/wiki/Quick-start)
-* [Log levels](https://github.com/cihub/sealog/wiki/Log-levels)
-* [Constraints and exceptions](https://github.com/cihub/sealog/wiki/Constraints-and-exceptions)
-* [Dispatchers and receivers](https://github.com/cihub/sealog/wiki/Dispatchers-and-receivers)
-* [Formatting](https://github.com/cihub/sealog/wiki/Formatting)
+* [Installation](https://github.com/cihub/seelog/wiki/Installation)
+* [Quick-start](https://github.com/cihub/seelog/wiki/Quick-start)
+* [Log levels](https://github.com/cihub/seelog/wiki/Log-levels)
+* [Constraints and exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions)
+* [Dispatchers and receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
+* [Formatting](https://github.com/cihub/seelog/wiki/Formatting)
 
 ## Advanced sections:
 
-* [Logger types](https://github.com/cihub/sealog/wiki/Logger-types)
-* [Sealog concept](https://github.com/cihub/sealog/wiki/Sealog-concept)
-* [Performance](https://github.com/cihub/sealog/wiki/Performance)
-* [Writing libraries with Sealog](https://github.com/cihub/sealog/wiki/Writing-libraries-with-Sealog)
-* [Using multiple loggers](https://github.com/cihub/sealog/wiki/Using-multiple-loggers)
-* [Changing config on the fly](https://github.com/cihub/sealog/wiki/Changing-config-on-the-fly)
+* [Logger types](https://github.com/cihub/seelog/wiki/Logger-types)
+* [Seelog concept](https://github.com/cihub/seelog/wiki/Seelog-concept)
+* [Performance](https://github.com/cihub/seelog/wiki/Performance)
+* [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Sealog)
+* [Using multiple loggers](https://github.com/cihub/seelog/wiki/Using-multiple-loggers)
+* [Changing config on the fly](https://github.com/cihub/seelog/wiki/Changing-config-on-the-fly)
 
 ## Examples
 
-Sealog examples can be found in 'examples' folder. Current example list: 
+Seelog examples can be found in 'examples' folder. Current example list: 
 
 * **examples/exceptions** - demonstrates constraints and exceptions
 * **examples/outputs** - demonstrates dispatchers and writers
