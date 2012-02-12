@@ -86,3 +86,11 @@ It demonstrates the inheritance/overriding features. The topmost splitter has 'c
 ## Demonstration
 
 A working demo of dispatcher/receiver functionality can be found here: [outputs](https://github.com/cihub/seelog-examples/tree/master/outputs)
+
+## List of dispatchers
+
+Check the [Reference](https://github.com/cihub/seelog/wiki/Dispatcher-reference)
+
+## List of receivers
+
+Check the [Reference](https://github.com/cihub/seelog/wiki/Receiver-reference)
