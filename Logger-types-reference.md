@@ -1,19 +1,19 @@
-Logger types are set in the top "sealog" element. The attribute name is "type".
+Logger types are set in the top "seelog" element. The attribute name is "type".
 
 ## Synchronous
 
-**Function:** processes log message in the same goroutine where the log func was called
+**Function:** Processes log message in the same goroutine where the log func was called
 
-**Type attribute value:** sync
+**Type attribute value:** Sync
 
-**Additional attributes:** none
+**Additional attributes:** None
 
 **Example:**
 
 ```xml
-<sealog type="sync">
+<seelog type="sync">
     ...
-</sealog>
+</seelog>
 ```
 
 ## Asynchronous loop
@@ -27,15 +27,15 @@ Logger types are set in the top "sealog" element. The attribute name is "type".
 **Example:**
 
 ```xml
-<sealog type="asyncloop">
+<seelog type="asyncloop">
     ...
-</sealog>
+</seelog>
 ```
 
 ```xml
-<sealog>
+<seelog>
     ...
-</sealog>
+</seelog>
 ```
 
 ## Asynchronous timer
@@ -51,7 +51,7 @@ Logger types are set in the top "sealog" element. The attribute name is "type".
 **Example:**
 
 ```xml
-<sealog type="asynctimer" asyncinterval="5000">
+<seelog type="asynctimer" asyncinterval="5000">
     ...
-</sealog>
+</seelog>
 ```
