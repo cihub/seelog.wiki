@@ -13,26 +13,26 @@ There are two types of constraints: _global_ constraints and _exception_ constra
 
 ## Global constraints
 
-Global constraints are meant to be used all over the application, they are 'regularly applied' rules (as opposed to 'exceptions'). These constraints are set in the sealog root element attributes.
+Global constraints are meant to be used all over the application, they are 'regularly applied' rules (as opposed to 'exceptions'). These constraints are set in the seelog root element attributes.
 
 ### Examples
 
 To allow only log levels 'info' and above, start your config with:
 
 ```xml
-<sealog minlevel="info">
+<seelog minlevel="info">
 ```
 
 To allow levels from info to error (i.e. info, warn, error), use:
 
 ```xml
-<sealog minlevel="info" maxlevel="error">
+<seelog minlevel="info" maxlevel="error">
 ```
 
 To allow only a specific set of levels (say, trace, info, and critical), start your config with:
 
 ```xml
-<sealog levels="trace,info,critical">
+<seelog levels="trace,info,critical">
 ```
 
 ## Exceptions
@@ -58,7 +58,7 @@ According to the things said above, there are some simple recommendations:
 Let's create more restricting rules for all files, beginning with "test". 
 
 ```xml
-<sealog minlevel="info">
+<seelog minlevel="info">
 	<exceptions>
 		<exception filepattern="test*" minlevel="error"/>
 	</exceptions>
@@ -69,7 +69,7 @@ This way you will get 'info', 'warn', 'error', 'critical' messages for all files
 One more example. Now let's create a reverse situation: let's allow only 'critical' messages as a general rule, but allow "warn, error, critical" levels for a function "main.testFunc" (package 'main', func 'testFunc'):
 
 ```xml
-<sealog levels="critical">
+<seelog levels="critical">
 	<exceptions>
 		<exception funcpattern="main.testFunc" minlevel="warn"/>
 	</exceptions>
@@ -78,7 +78,7 @@ One more example. Now let's create a reverse situation: let's allow only 'critic
 Let's create a production-ready config:
 
 ```xml
-<sealog minlevel="info">
+<seelog minlevel="info">
 	<exceptions>
 		<exception funcpattern="main.testFunc" minlevel="warn"/>
                 <exception funcpattern="main.testFunc2" minlevel="error"/>
@@ -93,7 +93,7 @@ This config is totally okay for production, because it doesn't have any exceptio
 Let's test the 'more common exceptions first' rule:
 
 ```xml
-<sealog minlevel="info">
+<seelog minlevel="info">
 	<exceptions>
                 <exception funcpattern="main.testFunc" levels="critical"/>
                 <exception funcpattern="main.test*" minlevel="error"/>
