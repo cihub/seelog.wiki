@@ -68,6 +68,8 @@ By doing that you allow your library users to do anything they need about your l
 * Specific logger can be passed to the library using a 'yourLibrary.UseLogger(...)' call
 * You can enable library log without importing Sealog with a 'yourLibrary.SetLogWriter(writer)' call
 
+**Note:**Actually, this template should be almost the same for all libraries using Sealog, so you could just create 'log.go' file once and copy it to all your libraries (just change 'package' statement).
+
 ## Avoid using package level funcs in libraries
 
 Because it can result in a non-predictable behavior. Package level funcs (Trace, Debug, ... , UseConfig, ReplaceConfig, Flush, ...) are designed to be used in final applications. Use library-level logger variables like in example above.
