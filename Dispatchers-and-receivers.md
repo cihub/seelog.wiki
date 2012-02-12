@@ -54,7 +54,7 @@ So, here we use a 'splitter' element to group three receivers by format ('common
 
 This config would practically do the same as the previous but it is more efficient. Dispatcher diagram for this config looks like:
 
-![Dispatcher example 2](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/DispRecExample2.png)
+![Dispatcher example 2](https://github.com/downloads/cihub/seelog/DispRecExample2.png)
 
 ## Formatting
 
