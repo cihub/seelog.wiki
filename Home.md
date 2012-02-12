@@ -39,4 +39,4 @@ Seelog examples can be found in 'examples' folder. Current example list:
 * [Dispatchers](https://github.com/cihub/seelog/wiki/Dispatcher-reference)
 * [Receivers](https://github.com/cihub/seelog/wiki/Receiver-reference)
 * [Formats](https://github.com/cihub/seelog/wiki/Format-reference)
-* [Types](https://github.com/cihub/sealog/wiki/Logger-types-reference)
+* [Types](https://github.com/cihub/seelog/wiki/Logger-types-reference)
