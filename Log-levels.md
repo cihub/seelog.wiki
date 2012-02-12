@@ -1,5 +1,5 @@
 ## Introduction
-The section represents our vision of the sealog's level gradations, their meanings, and usage scopes. As we are tuning Sealog code according to our concepts, it is recommended to stick to the following rules.
+The section represents our vision of the Seelog's level gradations, their meanings, and usage scopes. As we are tuning Seelog code according to our concepts, it is recommended to stick to the following rules.
 
 ## Supported log levels
 * **Trace** - For pervasive information on states of all elementary constructs. Use 'Trace' for in-depth debugging to find problem parts of a function, to check values of temporary variables, etc.
@@ -44,7 +44,7 @@ The section represents our vision of the sealog's level gradations, their meanin
   * "Fatal error: ... App is shutting down to prevent data corruption or loss"
 
 ## Example
-Take a look at the example below which demonstrates conceptual usage of sealog's levels.
+Take a look at the example below which demonstrates conceptual usage of Seelog's levels.
 
 NOTE 1: This example doesn't actually make any sense in terms of calculations. It just highlights the difference in log level usage contexts.
 
@@ -54,7 +54,7 @@ NOTE 2: Sometimes people confuse Info with Debug or even Trace. We tried to mark
 package main
 
 import (
-	log "github.com/cihub/sealog"
+	log "github.com/cihub/seelog"
 	"time"
 	"errors"
 )
