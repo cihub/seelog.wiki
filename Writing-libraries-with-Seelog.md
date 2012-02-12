@@ -80,4 +80,4 @@ There is a demonstration of recommendations, given above in **seelog-examples/li
 
 * Library package
 * App that uses it with Seelog features
-* App that uses it without importing Sealog
+* App that uses it without importing Seelog
