@@ -1,8 +1,8 @@
 ## File
 
-**Function:** writes received messages to a file
+**Function:** Writes received messages to a file
 
-**Element name:** file
+**Element name:** File
 
 **Allowed attributes:** 
 
@@ -12,11 +12,11 @@
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <file path="log.log"/>
     </outputs>
-</sealog>
+</seelog>
 ```
 
 ## Console
@@ -32,11 +32,11 @@
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <console/>
     </outputs>
-</sealog>
+</seelog>
 ```
 
 ## Rolling file writer (or "Rotation file writer")
@@ -66,19 +66,19 @@
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
 	<outputs>
 		<rollingfile type="size" filename="logs/roll.log" maxsize="1000" maxrolls="5" />
 	</outputs>
-</sealog>
+</seelog>
 ```
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <rollingfile type="date" filename="logs/roll.log" datepattern="02.01.2006" />
     </outputs>
-</sealog>
+</seelog>
 ```
 
 ## Buffered writer
@@ -96,17 +96,17 @@
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <buffered size="10000" flushperiod="1000">
             <file path="bufFile.log"/>
         </buffered>
     </outputs>
-</sealog>
+</seelog>
 ```
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <buffered size="10000" flushperiod="1000" formatid="someFormat">
             <rollingfile type="date" filename="logs/roll.log" datepattern="02.01.2006" />
@@ -115,7 +115,7 @@
     <formats>
         ...
     </formats>
-</sealog>
+</seelog>
 ```
 
 **NOTE:** this writer accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
