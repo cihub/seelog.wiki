@@ -7,7 +7,7 @@ The most obvious features overwhelming majority of developers would like to see 
 * Disabling log from a library
 * Make a special logger for a library
 * Force a library to run its log messages in the same log files as the application
-* Write library log without importing 'sealog'
+* Write library log without importing 'seelog'
 
 ## How to write a library
 
@@ -17,7 +17,7 @@ To write a user-friendly library which uses Seelog inside, you may use the follo
 package yourlibrary 
 
 import (
-	sealog "github.com/cihub/seelog"
+	seelog "github.com/cihub/seelog"
 	common "github.com/cihub/seelog/common"
 	"io"
 	"errors"
@@ -31,7 +31,7 @@ func init() {
 
 // DisableLog disables all library log output
 func DisableLog() {
-	logger = sealog.Disabled
+	logger = seelog.Disabled
 }
 
 // UseLogger uses a specified sealog.LoggerInterface to output library log.
@@ -47,7 +47,7 @@ func SetLogWriter(writer io.Writer) error {
 		return errors.New("Nil writer")
 	}
 	
-	newLogger, err := sealog.LoggerFromWriterWithMinLevel(writer, common.TraceLvl)
+	newLogger, err := seelog.LoggerFromWriterWithMinLevel(writer, common.TraceLvl)
 	if err != nil {
 		return err
 	}
