@@ -19,7 +19,7 @@ We've just recommended the rule for async timer's interval tuning: the average i
 
 Current log messages limit in the queue is **10000**.
 
-But how do you know whether you set it correct and unwanted flushes don't happen? This is pretty simple: Sealog will write a following message to the stdout (Sealog uses stdout to output its internal errors, messages, etc.): "Sealog queue overflow: more than 10000 messages in the queue." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Sealog in your stdout.
+But how do you know whether you set it correct and unwanted flushes don't happen? This is pretty simple: Seelog will write a following message to the stdout (Seelog uses stdout to output its internal errors, messages, etc.): "Seelog queue overflow: more than 10000 messages in the queue." So if you are tuning your async timer interval and want to see whether it is all okay with the queue check the flush messages from Seelog in your stdout.
 
 ## Recommendations
 
@@ -39,7 +39,7 @@ NOTE: Actually, in most real cases you don't need synchronous behavior. It is in
 
 The most common logger type, set by default. You should use it in most cases of development and you can use it in production if you are not generating tons of log messages within performance-critical operations. In the latter case, you should try another option - async timer behavior.
 
-NOTE: In real life, once you follow our log level recommendations ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)), the difference between async loop and async timer won't be significant. Most likely, async loop can meet your regular logging demands. 
+NOTE: In real life, once you follow our log level recommendations ([Log levels](https://github.com/cihub/seelog/wiki/Log-levels)), the difference between async loop and async timer won't be significant. Most likely, async loop can meet your regular logging demands. 
 
 ### Asynchronous timer logger
 
