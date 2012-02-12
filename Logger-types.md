@@ -112,7 +112,7 @@ Test took 14024000 ns
 **Explanation:** 
 
 * Strict order (Look at numbers sequence)
-* Lower application logic performance (5534000 ns)
+* Lower application logic performance (14024000 ns)
 * Log messages appear immediately
 
 ### Async loop
@@ -153,7 +153,7 @@ Test took 1984000 ns
 **Explanation:** 
 
 * Not strict order
-* Higher application logic performance (2103000 ns)
+* Higher application logic performance (1984000 ns)
 * Log messages appear with a small delay
 
 ### Async timer (Interval = 5 milliseconds)
@@ -188,5 +188,5 @@ Test took 525000 ns
 **Explanation:** 
 
 * Not strict order
-* Top application logic performance (1056000 ns)
+* Top application logic performance (525000 ns)
 * Most log messages started to appear when test was already over
