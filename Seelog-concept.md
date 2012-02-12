@@ -2,7 +2,7 @@
 
 The simplified diagram bellow shows principal parts of Seelog.
 
-![Simplified pipeline](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/SeeLogPipe.png)
+![Simplified pipeline](https://github.com/downloads/cihub/seelog/SeeLogPipe.png)
 
 ### A brief description of each block
 * **Seelog.Trace/Debug/Info/Warn/Error/Critical** are the actual funcs used to perform logging and the starting point. The parameters of these funcs are the same as fmt.Sprintf params (Log format and arguments list). Log performance depends on the length of message and parameters in the same way as fmt.Sprintf performance depends.
@@ -62,7 +62,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 
 **Explanation:**
 
-![Case 1 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/SeelogCase1.png)
+![Case 1 explanation](https://github.com/downloads/cihub/seelog/SeelogCase1.png)
 
 1. Called Seelog with log level = "Debug" and message = "test"
 2. Seelog analyzer found that 'Debug' level is not used anywhere, so it is disabled and seelog.Debug(..) does nothing and returns immediately
@@ -77,7 +77,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 
 **Explanation:**
 
-![Case 2 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/SeelogCase2.png)
+![Case 2 explanation](https://github.com/downloads/cihub/seelog/SeelogCase2.png)
 
 1. Called Seelog with log level = "Info" and message = "test"
 2. Seelog analyzer found that 'Info' level is used somewhere, so message is allowed to be processed by Logger
@@ -95,7 +95,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 
 **Explanation:**
 
-![Case 3 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/SeelogCase3.png)
+![Case 3 explanation](https://github.com/downloads/cihub/seelog/SeelogCase3.png)
 
 1. Called Seelog with log level = "Info" and message = "test"
 2. Seelog analyzer found that 'Info' level is used somewhere, so message is allowed to be processed by Logger
@@ -114,7 +114,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 
 **Explanation:**
 
-![Case 4 explanation](http://i1130.photobucket.com/albums/m540/bond_ds/seelog/SeelogCase4.png)
+![Case 4 explanation](https://github.com/downloads/cihub/seelog/SeelogCase4.png)
 
 1. Called Seelog with log level = "Critical" and message = "panic!"
 2. Seelog analyzer found that 'Critical' level is used somewhere, so message is allowed to be processed by Logger
