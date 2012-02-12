@@ -1,8 +1,8 @@
 ## Splitter dispatcher
 
-**Function:** sends received messages to all children nodes
+**Function:** Sends received messages to all children nodes
 
-**Element name:** splitter
+**Element name:** Splitter
 
 **Allowed attributes:** 
 
@@ -11,7 +11,7 @@
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <splitter formatid="format1">
             <file path="log.log"/>
@@ -25,29 +25,29 @@
     <formats>
         ...
     </formats>
-</sealog>
+</seelog>
 ```
 
 **Notes:** "outputs" element is also a splitter, this is just a special alias for the top splitter, so
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <file path="split.log"/>
         <console />
     </outputs>
-</sealog>
+</seelog>
 ```
 
 has the same meaning as
 
 ```xml
-<sealog>
+<seelog>
     <splitter>
         <file path="split.log"/>
         <console />
     </splitter>
-</sealog>
+</seelog>
 ```
 
  ,but the latter is not syntactically correct.
@@ -61,19 +61,19 @@ has the same meaning as
 **Allowed attributes:** 
 
 * **formatid** - format that will be inherited by all children nodes that doesn't override it
-* **levels** - a list of comma delimited log level identifiers ([Log levels](https://github.com/cihub/sealog/wiki/Log-levels)) that are in the 'allowed' list
+* **levels** - a list of comma delimited log level identifiers ([Log levels](https://github.com/cihub/seelog/wiki/Log-levels)) that are in the 'allowed' list
 
 **Example:**
 
 ```xml
-<sealog>
+<seelog>
     <outputs>
         <filter levels="trace,debug">
 	    <file path="filter.log"/>
 	</filter>
         <console />
     </outputs>
-</sealog>
+</seelog>
 ```
 
 # Demonstration
