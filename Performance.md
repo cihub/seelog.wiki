@@ -8,7 +8,7 @@ If you have 'levels="off"' in your config, you don't get any visible effect from
 
 **X-axis**:Log statements count
 
-![Disabled](https://github.com/downloads/cihub/seelog/Disabled.png)
+![Disabled](https://github.com/downloads/cihub/seelog/LogDisabled.png)
 
 ## Different loggers
 
