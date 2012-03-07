@@ -35,7 +35,7 @@ NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is descr
 
 In many scenarios log information generated cannot be processed in the main goroutine. In these cases we suggest asynchronous loggers which work in a non-blocking mode sequentially gulping down the buffered messages from the queue. In such situations it is crucial to be sure enough that no log data losses if an application suffers a panic crash. We resolved it with log.Flush() in the defer block of the main function, what guarantees that all the messages left in a log message queue will be normally processed independently of whether the application panics or not.
 
-NOTE: The only place where the defer block must be put is the **main function** of an executable, before any usages of seelog constructs. Don't bother about  deferred flushing when writing packages: [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
+NOTE: The only place where the defer block must be put is the **main function** of an executable, **before** any usages of the seelog constructs. Don't bother about  deferred flushing when writing packages: [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
 
 ## ReplaceLogger and UseLogger
 
