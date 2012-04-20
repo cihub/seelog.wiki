@@ -5,5 +5,5 @@
 * Config auto-updater (file watcher)
 * Adaptive async timer logger (Interval depends on msg count in the queue)
 * Compatibility with standard 'log' package
-* Closure log funcs
+* Closure/Func log funcs
 * 'Critical' messages would force instant flush
