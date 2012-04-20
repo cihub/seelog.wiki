@@ -24,7 +24,7 @@ The main goal of making such configurations is to create different groups with c
         </filter>
     </outputs>
     <formats>
-        <format id="common" format="[%LVL] %Msg"/>
+        <format id="common" format="[%LEV] %Msg"/>
         <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
         <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog"/>
     </formats>
@@ -45,7 +45,7 @@ So, here we use a 'splitter' element to group three receivers by format ('common
         </filter>
     </outputs>
     <formats>
-        <format id="common" format="[%LVL] %Msg"/>
+        <format id="common" format="[%LEV] %Msg"/>
         <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
         <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog"/>
     </formats>
@@ -74,7 +74,7 @@ Let's use the config from example above:
         </filter>
     </outputs>
     <formats>
-        <format id="common" format="[%LVL] %Msg"/>
+        <format id="common" format="[%LEV] %Msg"/>
         <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
         <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog"/>
     </formats>
