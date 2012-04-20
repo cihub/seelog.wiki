@@ -4,7 +4,7 @@ Seelog provides functionality to change format of messages that are sent to byte
 
 ```xml
 <formats>
-    <format id="common" format="[%LVL] %Msg"/>
+    <format id="common" format="[%LEV] %Msg"/>
     <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
     <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog"/>
 </formats>
