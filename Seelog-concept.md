@@ -39,7 +39,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
         </filter>
     </outputs>
     <formats>
-        <format id="common" format="[%LVL] %Msg"/>
+        <format id="common" format="[%LEV] %Msg"/>
         <format id="critical" format="%Time %Date %RelFile %Func %Msg"/>
         <format id="criticalemail" format="Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog"/>
     </formats>
@@ -49,7 +49,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 ### Config description
 
 * We have a production server, so we want only a few info messages, errors, warnings, critical error messages. We wrote these so that it doesn't hit performance. That's why we set '<seelog minlevel="info">'.
-* We want all of these to be written using a high-performance format "%Ns [%LVL] %Msg", which doesn't use the time.Format or any other operations that would hit performance.
+* We want all of these to be written using a high-performance format "%Ns [%LEV] %Msg", which doesn't use the time.Format or any other operations that would hit performance.
 * For critical errors (Probably server dies with these messages or something becomes totally broken) we want a separate file and a separate format that gives full detail of what happened and where it happened. These messages rarely occur, so we can use an inefficient, but more readable format "%Time %Date %RelFile %Func %Msg" with more info in it.
 * We also want these messages to be sent to our administrator's e-mail. 
 * We have a performance bottleneck file 'perfcriticalfile' and we want an exception for this file: we want only critical errors to be logged from it. 
@@ -84,7 +84,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 3. Default logger type is used (because nothing is specified in config). This is an asynchronous loop logger. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
 4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
 5. Dispatcher dispatches the message to two outputs: a file and a filter.
-   1. File output uses an associated format "common" ([%LVL] %Msg) to format message and write to the file "file.log"
+   1. File output uses an associated format "common" ([%LEV] %Msg) to format message and write to the file "file.log"
    2. Filter output only allows messages with level="critical", so this message is skipped by this filter
 
 ### Case 3
@@ -121,7 +121,7 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
 3. Default logger type is used (because nothing is specified in config). This is an asynchronous loop logger. It means that we put the log message to a channel and other goroutine receives messages from this channel and processes them in a loop.
 4. (In other goroutine) Constraints checker states that it is allowed to use "Info" log level in function "someFunc" in file "someFile.go", so the message proceeds to the dispatcher.
 5. Dispatcher dispatches the message to two outputs: a file and a filter.
-   1. File output uses an associated format "common" ([%LVL] %Msg) to format message and write to the file "file.log"
+   1. File output uses an associated format "common" ([%LEV] %Msg) to format message and write to the file "file.log"
    2. Filter allows messages with level="critical", so this message is allowed to filter sub-elements
       1. File output uses an associated format "critical" (%Time %Date %RelFile %Func %Msg) to format message and write to the file "critical.log"
       2. Smtp output uses an associated format "criticalemail" (Critical error on our server!\n    %Time %Date %RelFile %Func %Msg \nSent by Seelog) to format message and send to e-mail "admin@cin.io"
