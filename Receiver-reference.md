@@ -158,9 +158,10 @@
 <seelog>
   <outputs>
    <filter levels="error,critical">
-   <smtp senderaddress="nns@none.org" sendername="ANS" hostname="mail.none.org" hostport="587" username="nns" password="123">
-    <recipient address="hans-meier@none.com"/>
-   </smtp>
+    <smtp senderaddress="nns@none.org" sendername="ANS" hostname="mail.none.org" hostport="587" username="nns" password="123">
+     <recipient address="hans-meier@none.com"/>
+    </smtp>
+   </filter>
   </outputs>
  </seelog>
 ```
