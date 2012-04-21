@@ -2,7 +2,7 @@
 
 **Function:** Writes received messages to a file
 
-**Element name:** File
+**Element name:** file
 
 **Allowed attributes:** 
 
