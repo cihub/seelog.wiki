@@ -23,7 +23,7 @@
 
 **Function:** writes received messages to std out
 
-**Element name:** console
+**Element name:** Console
 
 **Allowed attributes:** 
 
@@ -41,7 +41,7 @@
 
 ## Rolling file writer (or "Rotation file writer")
 
-**Function:** writes received messages to a file, until date changes or file exceeds a specified limit. After that the current log file is renamed and writer starts to log into a new file. If you roll by size, you can set a limit for such renamed files count, if you want, and then the rolling writer would delete older ones when the files count exceed the specified limit.
+**Function:** Writes received messages to a file, until date changes or file exceeds a specified limit. After that the current log file is renamed and writer starts to log into a new file. If you roll by size, you can set a limit for such renamed files count, if you want, and then the rolling writer would delete older ones when the files count exceed the specified limit.
 
 **Element name:** rollingfile
 
@@ -83,7 +83,7 @@
 
 ## Buffered writer
 
-**Function:** acts like a buffer wrapping other writer. Buffered writer stores data in memory and flushes it every flush period or when buffer is full.
+**Function:** Acts like a buffer wrapping other writer. Buffered writer stores data in memory and flushes it every flush period or when buffer is full.
 
 **Element name:** buffered
 
@@ -118,11 +118,11 @@
 </seelog>
 ```
 
-**NOTE:** this writer accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
+**NOTE:** This writer accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
 
 ## SMTP Writer
 
-**Function:** sends emails 
+**Function:** Sends emails to the specified recipients using a password-protected (but generally unsecured) email account at a given post server. 
 
 **Element name:** smtp
 
@@ -148,7 +148,10 @@
   <outputs>
    <smtp senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
     <recipient address="john-smith@none.com"/>
+    <recipient address="hans-meier@none.com"/>
    </smtp>
   </outputs>
  </seelog>
 ```
+
+**NOTE:** Look at the above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs.
