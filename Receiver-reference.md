@@ -166,4 +166,6 @@
  </seelog>
 ```
 
-**NOTE:** Look at the first above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs. The second example demonstrates the most sensible way to use this writer - notifications from the application on (rare) extraordinary situations. Technically, you can set other filter levels, yet get ready for being flooded with diagnostic emails.
+**NOTE 1:** Look at the first above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as security reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs and we strongly recommend you not to use personal or corporate post accounts for SMTP writer. Best practice is to dedicate a isolated post account especially for email notification service.
+
+**NOTE 2:** The second example demonstrates the most sensible way to use this writer - notifications from the application on (rare) extraordinary situations. Technically, you can set other filter levels, yet get ready for being flooded with diagnostic emails.
