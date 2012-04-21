@@ -120,7 +120,7 @@
 
 **NOTE:** This writer accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
 
-## SMTP Writer
+## SMTP writer
 
 **Function:** Sends emails to the specified recipients using a password-protected (but generally unsecured) email account at a given post server. 
 
@@ -139,7 +139,7 @@
 
 **Allowed attributes:**
 
-* **address** - email address of the recipient
+* **address** - email address of the recipient (who receives messages from notifiers)
 
 **Example:**
 
@@ -154,4 +154,15 @@
  </seelog>
 ```
 
-**NOTE:** Look at the above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs.
+```xml
+<seelog>
+  <outputs>
+   <filter levels="error,critical">
+   <smtp senderaddress="nns@none.org" sendername="ANS" hostname="mail.none.org" hostport="587" username="nns" password="123">
+    <recipient address="hans-meier@none.com"/>
+   </smtp>
+  </outputs>
+ </seelog>
+```
+
+**NOTE:** Look at the first above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs. The second example demonstrates the most sensible way to use this writer - notifications from the application on (rare) extraordinary situations. Technically, you can set other filter levels, yet get ready for being flooded with diagnostic emails.
