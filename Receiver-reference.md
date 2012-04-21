@@ -1,4 +1,4 @@
-## File
+## File writer
 
 **Function:** Writes received messages to a file
 
@@ -19,7 +19,7 @@
 </seelog>
 ```
 
-## Console
+## Console writer
 
 **Function:** writes received messages to std out
 
