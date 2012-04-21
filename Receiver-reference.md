@@ -119,3 +119,36 @@
 ```
 
 **NOTE:** this writer accumulates data written using a specific format and then flushes it into the inner writer. So inner writers couldn't have its own format: set 'formatid' only for buffered element, like in the last example.
+
+## SMTP Writer
+
+**Function:** sends emails 
+
+**Element name:** smtp
+
+**Allowed attributes:**
+
+* **senderaddress** - email address of the sender
+* **sendername** - name of the sender
+* **hostname** - host name of a post server (typically - mail.XXX.YYY)
+* **hostport** - TCP port of the post server (typically - 587)
+* **username** - user name used to login to the post server
+* **password** - password to the post server
+
+**Subelement name:** recipient
+
+**Allowed attributes:**
+
+* **address** - email address of the recipient
+
+**Example:**
+
+```xml
+<seelog>
+  <outputs>
+   <smtp senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
+    <recipient address="john-smith@none.com"/>
+   </smtp>
+  </outputs>
+ </seelog>
+```
