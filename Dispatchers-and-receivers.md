@@ -20,7 +20,10 @@ The main goal of making such configurations is to create different groups with c
         </splitter>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp formatid="criticalemail" senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
+                <recipient address="john-smith@none.com"/>
+                <recipient address="hans-meier@none.com"/>
+            </smtp>
         </filter>
     </outputs>
     <formats>
@@ -41,7 +44,10 @@ So, here we use a 'splitter' element to group three receivers by format ('common
         <network address="192.168.0.2" port="8123"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp formatid="criticalemail" senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
+                <recipient address="john-smith@none.com"/>
+                <recipient address="hans-meier@none.com"/>
+            </smtp>
         </filter>
     </outputs>
     <formats>
@@ -70,7 +76,10 @@ Let's use the config from example above:
         <network address="192.168.0.2" port="8123"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp formatid="criticalemail" senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
+                <recipient address="john-smith@none.com"/>
+                <recipient address="hans-meier@none.com"/>
+            </smtp>
         </filter>
     </outputs>
     <formats>
