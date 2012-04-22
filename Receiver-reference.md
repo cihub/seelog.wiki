@@ -124,6 +124,7 @@
 
 **Function:** Sends emails to the specified recipients using a password-protected (but generally unsecured) email account at a given post server. 
 
+
 **Element name:** smtp
 
 **Allowed attributes:**
@@ -135,7 +136,8 @@
 * **username** - user name used to login to the post server
 * **password** - password to the post server
 
-**Subelement name:** recipient
+
+### Subelement: recipient
 
 **Allowed attributes:**
 
