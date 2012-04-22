@@ -35,7 +35,10 @@ NOTE: Syntax of some elements and their attributes (like 'smtp' element) is subj
         <file path="file.log"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
-            <smtp credentialsfile="smtp.cred" address="admin@cin.io" formatid="criticalemail"/>
+            <smtp formatid="criticalemail" senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
+                <recipient address="john-smith@none.com"/>
+                <recipient address="hans-meier@none.com"/>
+            </smtp>
         </filter>
     </outputs>
     <formats>
