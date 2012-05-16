@@ -78,7 +78,7 @@ So, if you perform log in the same file in the same func with the same log level
 
 ## Performance recommendations
 
-There are several simple recommendations, that almost gives you a guarantee that log operations won't noticeably affect your business logic performance in production. So, when you are running in production:
+There are several simple recommendations, that almost gives you a guarantee that log operations won't noticeably affect your business logic performance in production. So, **when you are running in production**:
 
 * Don't use 'Info' (and above) messages in performance critical operations that are frequently called. Check [Log levels](https://github.com/cihub/seelog/wiki/Log-levels) wiki page.
 * Don't allow log levels below 'Info' both in global constraints AND in exceptions.
