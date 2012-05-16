@@ -82,7 +82,8 @@ There are several simple recommendations, that almost gives you a guarantee that
 
 * Don't use 'Info' (and above) messages in performance critical operations that are frequently called. Check [Log levels](https://github.com/cihub/seelog/wiki/Log-levels) wiki page.
 * Don't allow log levels below 'Info' both in global constraints AND in exceptions.
-* Try to avoid special calculations that are done just to log something. For example: log.Debug("Result=%d", calculateResult()) would of course call 'calculateResults() every time, even if Debug is totally disabled. * * Don't use too many exceptions. 
+* Try to avoid special calculations that are done just to log something. For example: log.Debug("Result=%d", calculateResult()) would of course call 'calculateResults() every time, even if Debug is totally disabled. 
+* Don't use too many exceptions. 
 * Don't use heavy formats. For example, "%Date/%Time" verbs are really heavy in terms of logging. So use "%Ns" instead. Seelog uses a pretty fast log format by default, so if you don't change it, it's okay in terms of performance.
 * Use asynchronous behavior (Async timer has a minimal effect on performance)
 * Never use concatenation. Use 'log.Debug("var1=%s",var1)' instead of 'log.Debug("var1=" + var1)'.
