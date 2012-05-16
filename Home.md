@@ -1,6 +1,8 @@
 Seelog is a powerful and easy-to-learn logging framework that provides functionality for flexible dispatching, filtering, and formatting.
 Natively written in the [Go](http://golang.org/) programming language. 
 
+**Current version:** 1.0
+
 **Current features:** https://github.com/cihub/seelog/wiki/Current-features
 
 **Planned features:** https://github.com/cihub/seelog/wiki/Planned-features-in-version-2.0.0
