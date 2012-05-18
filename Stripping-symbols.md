@@ -15,5 +15,5 @@ You can use Seelog with such binaries, but because of the fact that you can't ge
 
 ## Recommendations
 
-* Use a special logger config for stripped binaries.
+* Use a special logger config for binaries with stripped symbols.
 * In the config, avoid exceptions and format verbs that use file/func name.
