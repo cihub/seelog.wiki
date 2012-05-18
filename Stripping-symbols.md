@@ -10,7 +10,7 @@ go build -ldflags '-s'
 
 You can still use Seelog with such binaries. However, note the following effects because of the fact that you cannot now get method/file caller info:
 
-* All [exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions)are ignored, only global constraints are used.
+* All [exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions) are ignored, only global constraints are used.
 * Format verbs that use file/func name print errors to log outputs.
 
 ## Recommendations
