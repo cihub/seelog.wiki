@@ -83,7 +83,7 @@ I = m + (C - Min(c, C)) / C * (M - m)
 **Example:**
 
 ```xml
-<seelog type="adaptive" mininterval="2000000" maxinterval="1000000000" critmsgcount="50">
+<seelog type="adaptive" mininterval="2000000" maxinterval="1000000000" critmsgcount="500">
 	<outputs formatid="msg">
 		<console/>
 	</outputs>
