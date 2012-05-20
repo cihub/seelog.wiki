@@ -12,6 +12,7 @@ Asynchronous logger is used to perform message creation and processing in two di
 
 * **Async loop** - processes the queue in a simple 'for loop'. Async loop logger doesn't block the caller goroutine and makes no pauses between consuming and processing messages. Might lead to high load when the queue gets long.
 * **Async timer** - processes the queue messages solely at timer ticks. This behavior is the most lightweight in terms of application load because the frequency of logger operations is strictly limited by the interval parameter. However, set this interval reasonable. The main rule is that the average interval of message producing should be greater than the average interval of message consuming. Disregarding the rule, you make the logger accumulate too many messages in the queue. As a result, the queue size exceeds its limit and the logger flushes the messages causing a performance lag.
+* **Async adaptive** - acts like an async timer logger, but its timer interval depends on the current queue message count. The more messages are in the queue the less the interval would be. This type of logger is created to avoid the situations where you have lots of log messages in the queue because the async timer interval is too big. 
 
 ## Flush
 
