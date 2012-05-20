@@ -26,6 +26,7 @@ If you are new to Seelog, we recommend to read the following sections from top t
 * [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
 * [Using multiple loggers](https://github.com/cihub/seelog/wiki/Using-multiple-loggers)
 * [Changing config on the fly](https://github.com/cihub/seelog/wiki/Changing-config-on-the-fly)
+* [Stripping symbols](https://github.com/cihub/seelog/wiki/Stripping-symbols)
 
 ## Examples
 
