@@ -7,7 +7,7 @@ The section represents our vision of the Seelog's level gradations, their meanin
 * **Info** - For general information on the application's work. Use 'Info' level in your code so that you could leave it 'enabled' even in production. So it is a 'production log level'.
 * **Warn** - For indicating small errors, strange situations, failures that are automatically handled in a safe manner.
 * **Error** - For severe failures that affects application's workflow, not fatal, however (without forcing app shutdown).
-* **Critical** - For producing final messages before application’s death. *Note:* critical messages force immediate flush because in critical situation it is important to avoid log message losses if app crashes.
+* **Critical** - For producing final messages before application’s death. **Note:** critical messages force immediate flush because in critical situation it is important to avoid log message losses if app crashes.
 * **Off** - A special log level used to turn off logging
 
 ## Log level identifiers for config files
