@@ -16,8 +16,8 @@ To check how formats are linked to dispatchers/receivers, check the 'Formatting'
 
 ## List of verbs
 
-Check the [Reference](https://github.com/cihub/seelog/wiki/Format-reference)
+Check the [Reference](https://github.com/cihub/seelog/wiki/Format-reference).
 
 ## Predefined formats
 
-Check the [Predefined formats](https://github.com/cihub/seelog/wiki/Predefined-formats)
+Check the [Predefined formats](https://github.com/cihub/seelog/wiki/Predefined-formats) section.
