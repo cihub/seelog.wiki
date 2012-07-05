@@ -171,3 +171,26 @@
 **NOTE 1:** Look at the first above example to get an idea of how to use SMTP writer. Keep in mind that email noreply-notification-service@none.org must not be considered as security reliable. It's potentially exposed to hacking attacks due to explicit password publication in configs and we strongly recommend you not to use personal or corporate post accounts for SMTP writer. The best practice suggests dedicating an isolated post account especially for email notification service.
 
 **NOTE 2:** The second example demonstrates the most sensible way to use this writer - notifications from the application on (rare) extraordinary situations. Technically, you can set other filter levels, yet get ready for being flooded with diagnostic emails.
+
+## Conn writer
+
+**Function:** Writes received messages to a network connection.
+
+**Element name:** conn
+
+**Allowed attributes:** 
+
+* **formatid** - format that will be used by this receiver
+* **net** - network ( "tcp", "udp", "tcp4", "udp4", ... )
+* **addr** - network address ( ":1000", "127.0.0.1:8888", ... )
+* **reconnectonmsg** - If true connection will be opened on each write otherwise on first write. Default - false.
+
+**Example:**
+
+```xml
+<seelog type="sync">
+	<outputs>
+		<conn net="tcp" addr=":8888" />
+	</outputs>
+</seelog>
+```
