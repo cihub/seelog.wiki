@@ -73,7 +73,7 @@ var outputs chan outputData
 var criticalChan chan int
 
 func internalCalculationFunc(x, y int) (result int, err error) {
-	log.Debug("calculating z. x:%d y:%d", x, y)
+	log.Debugf("calculating z. x:%d y:%d", x, y)
 	z := y
 	switch {
 	case x == 3 :
@@ -89,9 +89,9 @@ func internalCalculationFunc(x, y int) (result int, err error) {
 		log.Trace("default")
 		z += x
 	}
-	log.Trace("z:%d",z)
+	log.Tracef("z:%d",z)
 	retVal := z-3
-	log.Debug("Returning %d", retVal)
+	log.Debugf("Returning %d", retVal)
 	
 	return retVal, nil
 }
@@ -126,18 +126,18 @@ func consumeResults(res chan outputData) {
 func processInput(input inputData) {
 	defer func() {
 		if r := recover(); r != nil {
-            log.Error("Unexpected error occurred: %v", r)
+            log.Errorf("Unexpected error occurred: %v", r)
 			outputs <- outputData{result : 0, error : true}
         }
 	}()
-	log.Info("Received input signal. x:%d y:%d", input.x, input.y)	
+	log.Infof("Received input signal. x:%d y:%d", input.x, input.y)	
 	
 	res, err := internalCalculationFunc(input.x, input.y)	
 	if err != nil {
-		log.Warn("Error in calculation: %s", err.Error())
+		log.Warnf("Error in calculation: %s", err.Error())
 	}
 	
-	log.Info("Returning result: %d error: %t", res, err != nil)		
+	log.Infof("Returning result: %d error: %t", res, err != nil)		
 	outputs <- outputData{result : res, error : err != nil}	
 }
 
