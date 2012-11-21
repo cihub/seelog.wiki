@@ -4,4 +4,4 @@
 * **(DONE)** Adaptive async timer logger (Interval depends on msg count in the queue)
 * Full compatibility with standard 'log' package
 * **(DONE)** Automatic forcing instant flush for 'critical' messages 
-* Rolling log archiving
+* **(DONE)** Rolling log archiving
