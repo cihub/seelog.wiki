@@ -60,6 +60,8 @@
 * **maxrolls** - an attribute used only with type="size". Maximal count of renamed files. When this limit is exceeded, older rolls are removed. Should be >= zero.
 * **maxsize** - an attribute used only with type="size". This is the size limit (in bytes) exceeding which results in a roll.
 * **datepattern** - an attribute used only with type="date". This is the pattern that would be used in 'time.LocalTime().Format' to form a file name. The "date" (actually, this means both date & time) rolling occurs when 'time.LocalTime().Format(rollFileWriter.datePattern)' returns something different than the current file name. This means that you create daily rotation using a format with a day identifier like **"02.01.2006"**. Or you can create an hourly rotation using a format with an hour identifier like **"02.01.2006.15"**.
+* **archivetype** - an attribute used to specify the type of the archive where old rolls are stored instead of removal. Possible values: "none", "zip". If set to "none", no archivation is performed (old rolls are just deleted).
+* **archivepath** - an attribute used when **archivetype** is not set to "none". Specifies the path of the archive where old rolls are stored. 
 
 **Important:** Do not use any special symbols that are not allowed in filenames. 
 
