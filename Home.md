@@ -17,6 +17,7 @@ If you are new to Seelog, we recommend to read the following sections from top t
 * [Constraints and exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions)
 * [Dispatchers and receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
 * [Formatting](https://github.com/cihub/seelog/wiki/Formatting)
+* [Migrating from standard log pkg](https://github.com/cihub/seelog/wiki/Migration-from-standard-log-package)
 
 ## Advanced sections:
 
