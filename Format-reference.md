@@ -16,6 +16,7 @@
   * %Time - shortcut for ‘15:04:05’
   * %Date(...) - date with format, specified in parentheses. Uses standard time.Format, so check http://golang.org/src/pkg/time/format.go for identifiers list. Use it like that: "%Date(2006-01-02)" (or any other format)
 * Special symbols
+  * %EscN - terminal ANSI CSI n [;k] m escape. Check [Colored output](https://github.com/cihub/seelog/wiki/Colorizing-output) for details
   * %n - newline
   * %t - tab
 
