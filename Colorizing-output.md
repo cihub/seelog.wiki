@@ -1,6 +1,6 @@
 Sometimes you may want to colorize your terminal output. Often this is done using [CSI n [;k] m](http://en.wikipedia.org/wiki/ANSI_escape_code) sequences.
 
-Seelog formats are set using XML, so there is no way to use them inside format identifiers. But there is a special format verb called 'EscM' that takes the 'n[;k]' part as the parameter. You can use it to perform graphical options customization for your terminal outputs.
+Seelog formats are set using XML, so there is no way to use these sequences inside format identifiers. But there is a special format verb called 'EscM' that takes the 'n[;k]' part as the parameter. You can use it to perform graphical options customization for your terminal outputs.
 
 ## Example
 
