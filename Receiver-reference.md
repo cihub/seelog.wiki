@@ -52,7 +52,7 @@
   * In case of 'date' rolling, the file names will be formed this way: 
 
   ```go
-     time.LocalTime().Format(rollFileWriter.datePattern)+" "+rollFileWriter.fileName)
+     time.Now().Format(rollfileWriter.datePattern)+" "+rollFileWriter.fileName)
   ```
   * In case of 'size' rolling, the file names will be formed this way: "**filename.#**". 
     For example: app.log, app.log.1, app.log.2, app.log.3, ...
