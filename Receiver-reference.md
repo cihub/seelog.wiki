@@ -57,7 +57,7 @@
   * In case of 'size' rolling, the file names will be formed this way: "**filename.#**". 
     For example: app.log, app.log.1, app.log.2, app.log.3, ...
 * **type** - rotation type: "date" or "size"
-* **maxrolls** - Maximal count of renamed files. When this limit is exceeded, older rolls are removed. Should be >= zero.
+* **maxrolls** - Maximal count of renamed files. When this limit is exceeded, older rolls are removed. Should be >= zero. NOTE: Before version **2.3** this attribute was not applicable to the 'date' rolling writer.
 * **archivetype** - an attribute used to specify the type of the archive where old rolls are stored instead of removal. Possible values: "none", "zip". If set to "none", no archivation is performed (old rolls are just deleted).
 * **archivepath** - an attribute used when **archivetype** is not set to "none". Specifies the path of the archive where old rolls are stored. 
 
