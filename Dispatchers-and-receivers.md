@@ -94,7 +94,7 @@ It demonstrates the inheritance/overriding features. The topmost splitter has 'c
 
 ## Demonstration
 
-A working demo of dispatcher/receiver functionality can be found here: [outputs](https://github.com/cihub/seelog-examples/tree/master/outputs)
+A working demo of dispatcher/receiver functionality can be found here: [outputs](https://github.com/cihub/seelog-examples/blob/master/outputs_main.go)
 
 ## List of dispatchers
 
