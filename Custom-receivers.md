@@ -20,7 +20,7 @@ There are two sub-cases of this scenario:
 
 In this scenario, you redirect all seelog output to something really simple, that can be fully described by the io.Writer interface. For such cases, you should use ```seelog.LoggerFromWriterWithMinLevelAndFormat```. It takes an io.Writer, format, and a minimal log level as the only parameters. Minimal log level gives you the possibility to have production/development builds with minimal level set to 'info' or 'trace' accordingly.
 
-**Usage example:**
+**Example:**
 
 In this example we have a simple io.Writer and just proxy all seelog output to it. Here we emulate the 'production' situation, so minimal level is set to 'info'.
 
@@ -62,7 +62,7 @@ This scenario is similar to the previous one, but here you need to log to a logg
 
 In this situation you use ```LoggerFromCustomReceiver``` that takes a custom receiver which implements ```seelog.CustomReceiver``` interface.
 
-**Usage example:**
+**Example:**
 
 Let's pretend that we use a logging subsystem that logs using 3 log levels and a function info:
 
@@ -142,7 +142,7 @@ This is the scenario when you have your own logging subsystem/component and you 
 
 In this scenario you just call seelog functions from your other logging subsystem and call ```SetAdditionalStackDepth``` to detect actual caller func (not the subsystem one). The latter will be explained using the following example.
 
-**Usage example:**
+**Example:**
 
 ```go
 package main
@@ -220,7 +220,7 @@ There are two sub-scenarios here.
 
 This is the case when custom receiver doesn't depend on any other variables/parameters in code or if those dependencies are set one time and doesn't change. However it may depend on attributes in config. This will be explained by the following example.
 
-**Usage example:**
+**Example:**
 
 Let's try to create a custom receiver that logs everything using fmt.Printf, but adds a custom prefix. We need to implement ```seelog.CustomReceiver``` to describe this type of receiver.
 
@@ -276,7 +276,7 @@ Now we ready to use it. Let's create a couple of these receivers with different 
 	if err != nil {
 		panic(err)
 	}
-	defer log.Flush()
+	defer logger.Flush()
 	err = log.ReplaceLogger(logger)
 	if err != nil {
 		panic(err)
@@ -309,3 +309,186 @@ Note that now we are actually a part of seelog infrastructure (unlike Scenario 1
 <format id="test" format="%Func %LEV %Msg%n"/>
 ```
 
+#### Scenario 3.2: Custom receivers with context
+
+Unlike Scenario 3.1, in this case our receivers are dependent on some kind of variable or parameter in code, that is needed for their creation and that may change. This case is different from Scenario 3.1 in the fact that you cannot call ```RegisterReceiver``` just once, you need to call something like that every time logger is created. This is best illustrated by an example.
+
+**Example:**
+
+This case is best illustrated when we have custom receivers that use some kind of context to log messages. Let's pretend that we need to use the following struct as our custom receiver:
+
+```go
+type SomeContext struct {
+	id string
+}
+
+type SomeContextDependentLogger struct{}
+
+func (l *SomeContextDependentLogger) Log(msg string, context SomeContext) {
+	fmt.Printf("[%s] %s", context.id, msg)
+}
+
+var ctxLogger = &SomeContextDependentLogger{}
+```
+
+As we see, it needs some context as a parameter to the log func itself. Thus, our ```CustomReceiver``` that is going to be wrapping this struct needs to store the context data to be able to pass it to this specific logger:
+
+```go
+type CustomReceiver struct {
+	context SomeContext
+}
+
+func (cr *CustomReceiver) ReceiveMessage(message string, level log.LogLevel, context log.LogContextInterface) error {
+	ctxLogger.Log(message, cr.context)
+	return nil
+}
+func (cr *CustomReceiver) AfterParse(initArgs log.CustomReceiverInitArgs) error {
+	return nil
+}
+func (cr *CustomReceiver) Flush() {
+
+}
+func (cr *CustomReceiver) Close() error {
+	return nil
+}
+```
+
+Here comes the difference between Scenario 3.1 and 3.2: instead of using package-level ```seelog.RegisterReceiver``` (Scenario 3.1), here we are going to use parser options to register receiver locally, for the time of parsing only:
+
+```go
+func testLogWithContext(c SomeContext) {
+	testConfig := `
+<seelog>
+	<outputs>
+		<custom name="myreceiver" formatid="test"/>
+		<console formatid="test"/>
+	</outputs>
+	<formats>
+		<format id="test" format="%Func %LEV %Msg%n"/>
+	</formats>
+</seelog>
+`
+	parserParams := &log.CfgParseParams{
+		CustomReceiverProducers: map[string]log.CustomReceiverProducer{
+			"myreceiver": func(log.CustomReceiverInitArgs) (log.CustomReceiver, error) {
+				return &CustomReceiver{c}, nil
+			},
+		},
+	}
+	logger, err := log.LoggerFromParamConfigAsString(testConfig, parserParams)
+	if err != nil {
+		panic(err)
+	}
+	defer logger.Flush()
+	err = log.ReplaceLogger(logger)
+	if err != nil {
+		panic(err)
+	}
+	log.Debug("Test1")
+	log.Info("Test2")
+}
+```
+
+Here we use another flavor of logger creation funcs that uses parser parameters, that tell the parser how to create the custom receiver, when it meets the 'myreceiver' element. Let's test it and create two different loggers with different contexts for each of them:
+
+```go
+func main() {
+	testLogWithContext(SomeContext{"#1"})
+	testLogWithContext(SomeContext{"#2"})
+}
+```
+
+Output:
+
+```
+main.testLogWithContext DBG Test1
+[#1] main.testLogWithContext DBG Test1
+main.testLogWithContext INF Test2
+[#1] main.testLogWithContext INF Test2
+main.testLogWithContext DBG Test1
+[#2] main.testLogWithContext DBG Test1
+main.testLogWithContext INF Test2
+[#2] main.testLogWithContext INF Test2
+```
+
+#### Note about Google App Engine integration:
+
+At the time of this wiki article creation, Google App Engine used exactly the same approach as mentioned in the Scenario 3.2. To log something you needed a context:
+
+```go
+    c := appengine.NewContext(r)
+    c.Infof("Requested URL: %v", r.URL)
+```
+
+This is a typical case where you have a 'logger-per-request' approach (because you have appengine.Context per request) and this is a typical example of Scenario 3.2 usage. Code of a simple ```appengine``` wrapper and its usage may look like:
+
+```go
+type AppEngineReceiver struct {
+	c *appengine.Context
+}
+
+func (cr *AppEngineReceiver) ReceiveMessage(message string, level log.LogLevel, context log.LogContextInterface) error {
+	switch level {
+	case log.TraceLvl:
+		fallthrough
+	case log.DebugLvl:
+		cr.c.Debugf(message)
+	case log.InfoLvl:
+		cr.c.Infof(message)
+	case log.WarnLvl:
+		cr.c.Warningf(message)
+	case log.ErrorLvl:
+		cr.c.Errorf(message)
+	case log.CriticalLvl:
+		cr.c.Criticalf(message)
+	}
+	return nil
+}
+func (cr *AppEngineReceiver) AfterParse(initArgs log.CustomReceiverInitArgs) error {
+	return nil
+}
+func (cr *AppEngineReceiver) Flush() {
+
+}
+func (cr *AppEngineReceiver) Close() error {
+	return nil
+}
+
+func Logger(w http.ResponseWriter, r *http.Request) (log.LoggerInterface, error) {
+	testConfig := `
+<seelog>
+	<outputs>
+		<custom name="appengine" formatid="test"/>
+	</outputs>
+	<formats>
+		<format id="test" format="%Func %LEV %Msg%n"/>
+	</formats>
+</seelog>
+`
+	parserParams := &log.CfgParseParams{
+		CustomReceiverProducers: map[string]log.CustomReceiverProducer{
+			"appengine": func(log.CustomReceiverInitArgs) (log.AppEngineReceiver, error) {
+				return &AppEngineReceiver{appengine.NewContext(r)}, nil
+			},
+		},
+	}
+	logger, err := log.LoggerFromParamConfigAsString(testConfig, parserParams)
+	if err != nil {
+		return nil, err
+	}
+	return logger, nil
+}
+
+func HttpHandler(rw http.ResponseWriter, req *http.Request) {
+	l, err := Logger(rw, req)
+	if err != nil {
+		// do something
+	}
+	defer l.Flush()
+
+	l.Debugf("Test %d", 12345)
+	l.Info("Test")
+
+	// ...
+}
+```
