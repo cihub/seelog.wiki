@@ -12,6 +12,7 @@
   * Rolling log writer (Logging with rotation)
   * Connection writer
   * SMTP writer
+  * User defined custom receivers
 * Archiving option for rolling logger
 * Global variables and functions for easy usage in standalone apps
 * Functions for flexible usage in libraries
