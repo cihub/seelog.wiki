@@ -136,7 +136,7 @@ DEBUG from main.main: Test
 INFO from main.main: Test2
 ```
 
-### Scenario 2: seelog as a 'receiver' itself
+### Scenario 2: seelog as a 'receiver'
 
 This is the scenario when you have your own logging subsystem/component and you want to redirect its log stream to seelog. This is the opposite situation to Scenario 1.
 
@@ -208,3 +208,104 @@ To get the idea of ```SetAdditionalStackDepth``` lets pretend that it is not cal
 ```
 
 It is actually valid output because these are the functions where seelog was called. But in current scenario you are actually redirecting your subsystem log messages to seelog, so actually you need to know where your subsystem func was called, not the seelog one. That's why ```SetAdditionalStackDepth``` is used. Its argument is set to the additional number of caller stack frames to skip to get to the actual caller func.
+
+
+### Scenario 3: Custom receivers inside seelog
+
+In this scenario you utilize all the capabilities of seelog AND you add additional custom receivers that may be used in seelog config alongside others.
+
+There are two sub-scenarios here.
+
+#### Scenario 3.1: Custom receivers without context/with fixed context
+
+This is the case when custom receiver doesn't depend on any other variables/parameters in code or if those dependencies are set one time and doesn't change. However it may depend on attributes in config. This will be explained by the following example.
+
+**Usage example:**
+
+Let's try to create a custom receiver that logs everything using fmt.Printf, but adds a custom prefix. We need to implement ```seelog.CustomReceiver``` to describe this type of receiver.
+
+```go
+type CustomReceiver struct { // implements seelog.CustomReceiver
+	prefix string // Just an example. Any data may be present
+}
+
+func (ar *CustomReceiver) ReceiveMessage(message string, level log.LogLevel, context log.LogContextInterface) error {
+	fmt.Printf("[%s].%s", ar.prefix, message) // Just log message, but prepend a prefix
+	return nil
+}
+func (ar *CustomReceiver) AfterParse(initArgs log.CustomReceiverInitArgs) error {
+	var ok bool
+	ar.prefix, ok = initArgs.XmlCustomAttrs["prefix"]
+	if !ok {
+		ar.prefix = "No prefix"
+	}
+	return nil
+}
+func (ar *CustomReceiver) Flush() {
+
+}
+func (ar *CustomReceiver) Close() error {
+	return nil
+}
+```
+
+Check the ```AfterParse``` implementation. Unlike Scenario 1.2, here it is going to be called, because here we are actually going to parse a config. ```initArgs.XmlCustomAttrs``` contains map of values of ```<custom>``` attributes beginning with ```data-``` prefix (the prefix won't be included in map keys).
+
+Now we should register this type:
+
+```go
+log.RegisterReceiver("myreceiver", &CustomReceiver{})
+```
+
+Now we ready to use it. Let's create a couple of these receivers with different prefixes!
+
+```go
+	testConfig := `
+<seelog>
+	<outputs>
+		<custom name="myreceiver" formatid="test"/>
+		<custom name="myreceiver" formatid="test" data-prefix="CustomPrefix"/>
+		<console formatid="test"/>
+	</outputs>
+	<formats>
+		<format id="test" format="%Func %LEV %Msg%n"/>
+	</formats>
+</seelog>
+`
+	logger, err := log.LoggerFromConfigAsBytes([]byte(testConfig))
+	if err != nil {
+		panic(err)
+	}
+	defer log.Flush()
+	err = log.ReplaceLogger(logger)
+	if err != nil {
+		panic(err)
+	}
+```
+
+After this, two instances of ```CustomReceiver``` will be created and ```AfterParse``` will be called for both of them. 
+
+Now we have 3 receivers: console, myreceiver (mapped to CustomReceiver) without prefix and myreceiver with prefix="CustomPrefix". So, if we log something:
+
+```go
+log.Debug("Test1")
+log.Info("Test2")
+```
+
+we get the following output:
+
+```
+main.main DBG Test1
+[No prefix].main.main DBG Test1
+[CustomPrefix].main.main DBG Test1
+main.main INF Test2
+[No prefix].main.main INF Test2
+[CustomPrefix].main.main INF Test2
+```
+
+Note that now we are actually a part of seelog infrastructure (unlike Scenario 1, where seelog was just a proxy), so all formatting/filtering/other rules are applied. For instance, CustomReceiver gets message = "main.main DBG Test1" because its format id in config was set to 'test', defined as:
+
+```xml
+<format id="test" format="%Func %LEV %Msg%n"/>
+```
+
