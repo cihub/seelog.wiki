@@ -10,6 +10,7 @@
   * %RelFile - caller path relative to the application runtime directory
   * %Func - caller function name
   * %FuncShort - caller function name part after the last dot
+  * %Line - line number where logger was called
 * Date and time
   * %Ns - time.Now().UnixNano()
   * %Date - shortcut for ‘2006-01-02’
