@@ -316,7 +316,7 @@ Note that now we are actually a part of seelog infrastructure (unlike Scenario 1
 
 #### Scenario 3.2: Custom receivers with context
 
-Unlike Scenario 3.1, in this case our receivers are dependent on some kind of variable or parameter in code, that is needed for their creation and that may change. This case is different from Scenario 3.1 in the fact that you cannot call ```RegisterReceiver``` just once, you need to call something like that every time logger is created. This is best illustrated by an example.
+Unlike Scenario 3.1, in this case our receivers are dependent on some kind of variable or parameter in code, that is needed for their creation and that may change. This case is different from Scenario 3.1 in the fact that you cannot call ```RegisterReceiver``` just once, you need to call something like that every time logger is created.
 
 **Example:**
 
