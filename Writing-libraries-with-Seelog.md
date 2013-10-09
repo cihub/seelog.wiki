@@ -69,7 +69,7 @@ By doing that you allow your library users to do anything they need about your l
 
 ### Custom receivers
 
-In version 'v2.5', a new feature was introduced: [Custom receivers](https://github.com/cihub/seelog/wiki/custom-receivers). Using custom receivers, you may connect seelog to almost any other log system/log consumer. So if you are using seelog v2.5 or above, the template above (e.g. ```SetLogWriter```) may be changed to something more flexible using ```seelog.LoggerFromWriterWithMinLevelAndFormat``` or even ```seelog.LoggerFromCustomReceiver```.
+In version 'v2.5', a new feature was introduced: [Custom receivers](https://github.com/cihub/seelog/wiki/custom-receivers). Using custom receivers, you may connect seelog to almost any other log system/log consumer. So if you are using seelog v2.5 or above, the template above may be changed to something more flexible using ```seelog.LoggerFromWriterWithMinLevelAndFormat``` or even ```seelog.LoggerFromCustomReceiver```.
 
 ## Avoid using package level funcs in libraries
 
