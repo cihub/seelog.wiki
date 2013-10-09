@@ -1,6 +1,6 @@
 Seelog tries to provide you with the most popular receiver options like: file (simple/rolling), console, network connection, etc.
 
-But sometimes you run into a situation where you either have non-seelog logging system and want to use them together (e.g. AppEngine) or you want to implement another receiver (e.g. syslog).
+But sometimes you run into a situation where you either have non-seelog logging system and want to use them together (e.g. Google App Engine) or you want to implement another receiver (e.g. syslog).
 
 To provide you with the possibility to implement another receiver or create an adapter for another logging system, seelog has different custom functions and techniques.
 
