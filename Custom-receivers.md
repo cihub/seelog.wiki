@@ -13,8 +13,6 @@ Each of these techniques is best used in a typical scenario. There are several s
 
 ## Custom scenarios
 
-There are different scenarios with custom receivers/adapters and seelog provides different methods for each of them.
-
 ### Scenario 1: seelog as a proxy
 
 This is the scenario when you use seelog in all your code, but under some circumstances, want to just redirect all its output to another logging system. For example, you'd like to leave seelog calls there to be able to return to its functionality later, but currently you would like to just use it as a proxy.
