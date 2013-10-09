@@ -262,7 +262,7 @@ Now we should register this type:
 log.RegisterReceiver("myreceiver", &CustomReceiver{})
 ```
 
-Now we ready to use it. Let's create a couple of these receivers with different prefixes!
+And we are ready to use it. Let's create a couple of these receivers with different prefixes!
 
 ```go
 	testConfig := `
