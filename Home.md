@@ -15,19 +15,20 @@ If you are new to Seelog, we recommend to read the following sections from top t
 * [Constraints and exceptions](https://github.com/cihub/seelog/wiki/Constraints-and-exceptions)
 * [Dispatchers and receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
 * [Formatting](https://github.com/cihub/seelog/wiki/Formatting)
+* [Colored output](https://github.com/cihub/seelog/wiki/Colorizing-output)
 * [Migrating from standard log pkg](https://github.com/cihub/seelog/wiki/Migration-from-standard-log-package)
 
 ## Advanced sections:
 
-* [Logger types](https://github.com/cihub/seelog/wiki/Logger-types)
 * [Seelog concept](https://github.com/cihub/seelog/wiki/Seelog-concept)
 * [Performance](https://github.com/cihub/seelog/wiki/Performance)
+* [Logger types](https://github.com/cihub/seelog/wiki/Logger-types)
 * [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
 * [Using multiple loggers](https://github.com/cihub/seelog/wiki/Using-multiple-loggers)
 * [Changing config on the fly](https://github.com/cihub/seelog/wiki/Changing-config-on-the-fly)
 * [Stripping symbols](https://github.com/cihub/seelog/wiki/Stripping-symbols)
 * [Custom receivers](https://github.com/cihub/seelog/wiki/custom-receivers)
-* [Colored output](https://github.com/cihub/seelog/wiki/Colorizing-output)
+
 
 ## Examples
 
