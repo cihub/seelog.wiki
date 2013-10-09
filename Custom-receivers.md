@@ -254,7 +254,7 @@ func (ar *CustomReceiver) Close() error {
 }
 ```
 
-Check the ```AfterParse``` implementation. Unlike Scenario 1.2, here it is going to be called, because here we are actually going to parse a config. ```initArgs.XmlCustomAttrs``` contains map of values of ```<custom>``` attributes beginning with ```data-``` prefix (the prefix won't be included in map keys).
+Check the ```AfterParse``` implementation. Unlike Scenario 1.2, here it is going to be called, because here we are actually going to parse a config. ```initArgs.XmlCustomAttrs``` contains map of values of ```<custom>``` attributes beginning with ```data-``` (won't be included in map keys).
 
 Now we should register this type:
 
