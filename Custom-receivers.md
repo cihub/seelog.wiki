@@ -12,6 +12,8 @@ There are different scenarios with custom receivers/adapters and seelog provides
 
 This is the scenario when you use seelog in all your code, but under some circumstances, want to just redirect all its output to another logging system. For example, you'd like to leave seelog calls there to be able to return to its functionality later, but currently you would like to just use it as a proxy.
 
+In this scenario, seelog doesn't use any of its filter/exception/dispatching functionality and just stands as a proxy.
+
 There are two sub-cases of this scenario:
 
 #### Scenario 1.1: Proxy to a simple writer
@@ -133,3 +135,76 @@ Output:
 DEBUG from main.main: Test
 INFO from main.main: Test2
 ```
+
+### Scenario 2: seelog as a 'receiver' itself
+
+This is the scenario when you have your own logging subsystem/component and you want to redirect its log stream to seelog. This is the opposite situation to Scenario 1.
+
+In this scenario you just call seelog functions from your other logging subsystem and call ```SetAdditionalStackDepth``` to detect actual caller func (not the subsystem one). The latter will be explained using the following example.
+
+**Usage example:**
+
+```go
+package main
+
+import (
+	seelog "github.com/cihub/seelog"
+)
+
+type SomeLogger struct {
+	inner seelog.LoggerInterface
+}
+
+func (sw *SomeLogger) Debug(s string) {
+	sw.inner.Debug(s)
+
+}
+func (sw *SomeLogger) Info(s string) {
+	sw.inner.Info(s)
+}
+func (sw *SomeLogger) Error(s string) {
+	sw.inner.Error(s)
+}
+
+var log = &SomeLogger{}
+
+func init() {
+	var err error
+	log.inner, err = seelog.LoggerFromConfigAsString(
+		`<seelog>
+			<outputs>
+				<console formatid="fmt"/>
+			</outputs>
+			<formats>
+				<format id="fmt" format="[%Func] [%Lev] %Msg%n"/>
+			</formats>
+		</seelog>
+		`)
+	if err != nil {
+		panic(err)
+	}
+	log.inner.SetAdditionalStackDepth(1)
+}
+
+func main() {
+	defer log.inner.Flush()
+	log.Debug("Test")
+	log.Info("Test2")
+}
+```
+
+Output:
+
+```
+[main.main] [Dbg] Test
+[main.main] [Inf] Test2
+```
+
+To get the idea of ```SetAdditionalStackDepth``` lets pretend that it is not called or is called with argument = 0 instead of 1. In that case the output is:
+
+```
+[main.(*SomeLogger).Debug] [Dbg] Test
+[main.(*SomeLogger).Info] [Inf] Test2
+```
+
+It is actually valid output because these are the functions where seelog was called. But in current scenario you are actually redirecting your subsystem log messages to seelog, so actually you need to know where your subsystem func was called, not the seelog one. That's why ```SetAdditionalStackDepth``` is used. Its argument is set to the additional number of caller stack frames to skip to get to the actual caller func.
