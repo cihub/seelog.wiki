@@ -217,7 +217,7 @@ It is actually valid output because these are the functions where seelog was cal
 
 ### Scenario 3: Custom receivers inside seelog
 
-In this scenario you utilize all the capabilities of seelog AND you add additional custom receivers that may be used in seelog config alongside others.
+In this scenario you utilize all the capabilities of seelog AND you add additional custom receivers which may be used in seelog config alongside others.
 
 There are two sub-scenarios here.
 
@@ -320,7 +320,7 @@ Unlike Scenario 3.1, in this case our receivers are dependent on some kind of va
 
 **Example:**
 
-This case is best illustrated when we have custom receivers that use some kind of context to log messages. Let's pretend that we need to use the following struct as our custom receiver:
+This case is best illustrated when we have custom receivers which use some kind of context to log messages. Let's pretend that we need to use the following struct as our custom receiver:
 
 ```go
 type SomeContext struct {
