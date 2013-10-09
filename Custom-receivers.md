@@ -2,7 +2,14 @@ Seelog tries to provide you with the most popular receiver options like: file (s
 
 But sometimes you run into a situation where you either have non-seelog logging system and want to use them together (e.g. Google App Engine) or you want to implement another receiver (e.g. syslog).
 
-To provide you with a possibility to implement another receiver or create an adapter for another logging system, seelog has different custom functions and techniques.
+To provide you with a possibility to implement another receiver or create an adapter for another logging system, seelog has several techniques:
+
+* ```seelog.LoggerFromWriterWithMinLevelAndFormat``` without xml config (Scenario 1.1)
+* ```seelog.LoggerFromCustomReceiver``` without xml config (Scenario 1.2)
+* ```seelog.LoggerFromConfigAs...``` with xml config and ```seelog.RegisterReceiver``` called for custom receivers (Scenario 3.1)
+* ```seelog.LoggerFromParamConfigAs...``` with xml config and ```CfgParseParams.CustomReceiverProducers``` set before parsing (Scenario 3.2)
+
+Each of these techniques is best used in a typical scenario. There are several such scenarios, that are described below.
 
 ## Custom scenarios
 
