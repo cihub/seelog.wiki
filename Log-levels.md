@@ -158,7 +158,7 @@ func main() {
 			case input := <- inputs:
 				processInput(input)
 			case <- criticalChan:
-				log. Critical("Caught value from criticalChan: Go shut down.")
+				log.Critical("Caught value from criticalChan: Go shut down.")
 				panic("Shut down due to critical fault.")
 		}	
 	}
