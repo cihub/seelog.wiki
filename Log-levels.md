@@ -159,7 +159,6 @@ func main() {
 				processInput(input)
 			case <- criticalChan:
 				log. Critical("Caught value from criticalChan: Go shut down.")
-				log.Flush()
 				panic("Shut down due to critical fault.")
 		}	
 	}
