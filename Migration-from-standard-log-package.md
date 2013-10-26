@@ -16,7 +16,7 @@ Currently (Go1.X), seelog is not compatible with standard log package and cannot
 
 ## Migration
 
-Despite the fact that actually you cannot replace log with seelog and have the same behavior (they are just incompatible, as stated above), you may want to automate the migration from log to seelog. Our recommendation here is to create a replacement script that would reflect your project specifics and your plans on using seelog. 
+Despite the fact that actually you cannot replace log with seelog and have the same behavior (they are just incompatible, as stated above), you may want to automate the migration from log to seelog. We recommend to create a replacement script for your projects. 
 
 ## Example migration script
 
