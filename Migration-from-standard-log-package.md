@@ -14,7 +14,7 @@ Example #3: log.SetPrefix. Seelog just cannot have any analogue of that, because
 
 Currently (Go1.X), seelog is not compatible with standard log package and cannot have any of 'standard log pkg compatibility' features.
 
-## Migration
+## Migration note
 
 Despite the fact that actually you cannot replace log with seelog and have the same behavior (they are just incompatible, as stated above), you may want to automate the migration from log to seelog. We recommend to create a replacement script for your projects. 
 
