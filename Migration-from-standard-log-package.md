@@ -20,7 +20,7 @@ Despite the fact that actually you cannot replace log with seelog and have the s
 
 ## Example migration script
 
-Here is a python script performing some replacements in multiple files for several log package funcs. It can be used as an example or extended to create a script for your own needs.
+Here is a Python script performing some replacements in multiple files for several log package funcs. It can be used as a stub to meet your own replacement needs.
 
 ```python
 import os, sys,shutil,re
