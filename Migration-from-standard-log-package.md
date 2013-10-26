@@ -4,11 +4,11 @@ Migration from the [log](http://golang.org/pkg/log/) package to seelog is a comm
 
 Seelog concepts are different from the standard log concepts, and thus they are not compatible.
 
-Example #1: There is no analog to log.Printf(..) in seelog, because Printf doesn't carry any log level information, so if we are migrating, it is not clear what we should replace log.Printf with. It might be seelog.Infof or seelog.Debugf or any others.
+Example #1: log.Printf. There is no analogue of this function in seelog, because Printf doesn't carry any log level information, so if we are migrating, it is not clear what we should replace log.Printf with. It might be seelog.Infof or seelog.Debugf or any others.
 
-Example #2: log.Panicf(..) that creates the message according to format and panics using the formatted message as the panic text. In seelog, a single call to any of the log functions may produce several messages with different formats (depending on the config), so it's unclear what to use as the panic text.
+Example #2: log.Panicf. It creates the message according to format and panics using the formatted message as the panic text. In seelog, a single call to any of the log functions may produce several messages with different formats (depending on the config), so it's unclear what to use as the panic text.
 
-Example #3: log.SetPrefix. seelog just cannot have any analog to that, because one call to any log func (e.g. Debug) may produce several messages with different formats, so it doesn't make sense to have one such global func. Also, one of the seelog core principles is to avoid configuration via code. All configuration is done via config files. So such function would break current seelog concepts.
+Example #3: log.SetPrefix. Seelog just cannot have any analog to that, because one call to any log func (e.g. Debug) may produce several messages with different formats, so it doesn't make sense to have one such global func. Also, one of the seelog core principles is to avoid configuration via code. All configuration is done via config files. So such function would break current seelog concepts.
 
 ## Conclusion
 
