@@ -8,7 +8,7 @@ Example #1: log.Printf. There is no analogue of this function in seelog, because
 
 Example #2: log.Panicf. It creates the message according to format and panics using the formatted message as the panic text. In seelog, a single call to any of the log functions may produce several messages with different formats (depending on the config), so it's unclear what to use as the panic text.
 
-Example #3: log.SetPrefix. Seelog just cannot have any analog to that, because one call to any log func (e.g. Debug) may produce several messages with different formats, so it doesn't make sense to have one such global func. Also, one of the seelog core principles is to avoid configuration via code. All configuration is done via config files. So such function would break current seelog concepts.
+Example #3: log.SetPrefix. Seelog just cannot have any analogue of that, because a single call to any log function (e.g. Debug) may produce several messages with different formats, so it doesn't make sense to have one such global function. Also, one of the seelog core principles is to avoid configuration via code. All configuring is made via config files. So such a function would break the seelog concepts.
 
 ## Conclusion
 
