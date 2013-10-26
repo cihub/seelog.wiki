@@ -12,7 +12,7 @@ Example #3: log.SetPrefix. Seelog just cannot have any analogue of that, because
 
 ## Conclusion
 
-There is no function in current version of standard log package (go1.0.3), that may have any analog in seelog. So seelog actually cannot have any of 'standard log pkg compatibility features'.
+Currently (Go1.X), seelog is not compatible with standard log package and cannot have any of 'standard log pkg compatibility' features.
 
 ## Migration
 
