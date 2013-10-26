@@ -4,7 +4,7 @@ Migration from the [log](http://golang.org/pkg/log/) package to seelog is a comm
 
 Seelog concepts are different from the standard log concepts, and thus they are not compatible.
 
-Example #1: there is no analog to log.Printf(..) in seelog, because Printf doesn't carry any log level information, so if we are migrating, it is not clear, what should we replace log.Printf with. It may be seelog.Infof or seelog.Debugf or any other.
+Example #1: there is no analog to log.Printf(..) in seelog, because Printf doesn't carry any log level information, so if we are migrating, it is not clear what we should replace log.Printf with. It might be seelog.Infof or seelog.Debugf or any others.
 
 Example #2: log.Panicf(..), which creates the message according to format and panics using the formatted message as the panic text. In seelog, one call to any of the log funcs may produce several messages with different formats, depending on the config. So, it's not clear, what to use as the panic text if we are talking about seelog analog to Panicf.
 
