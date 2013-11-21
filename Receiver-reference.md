@@ -19,6 +19,10 @@
 </seelog>
 ```
 
+**Important:** 
+* Do not use any special symbols that are not allowed in filenames. 
+* Do not use the same file in multi-process environment to avoid log inconsistency.
+
 ## Console writer
 
 **Function:** writes received messages to std out
@@ -67,7 +71,9 @@
 **Attributes, allowed with 'date' type:**
 * **datepattern** - This is the pattern that would be used in 'time.LocalTime().Format' to form a file name. The "date" (actually, this means both date & time) rolling occurs when 'time.LocalTime().Format(rollFileWriter.datePattern)' returns something different than the current file name. This means that you create daily rotation using a format with a day identifier like **"02.01.2006"**. Or you can create an hourly rotation using a format with an hour identifier like **"02.01.2006.15"**.
 
-**Important:** Do not use any special symbols that are not allowed in filenames. 
+**Important:** 
+* Do not use any special symbols that are not allowed in filenames. 
+* Do not use the same file in multi-process environment to avoid log inconsistency.
 
 **Example:**
 
