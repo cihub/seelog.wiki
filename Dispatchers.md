@@ -56,7 +56,7 @@ has the same meaning as
 
 **Function:** Sends received messages to all children nodes only if the log level of the received message is in the 'allowed' list
 
-**Element name:** filter
+**Element name:** Filter
 
 **Allowed attributes:** 
 
