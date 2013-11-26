@@ -4,14 +4,14 @@ You might ask: What's up with libraries! Nothing. You'd just better to bear in m
 
 The most obvious features overwhelming majority of developers would like to see include:
 
-* Disabling log from a library.
-* Make a special logger for a library.
-* Force a library to push its log messages to the application's log writers.
-* Write library log without importing 'seelog'.
+* Disable log from a library.
+* To be able to pass a custom logger to a library.
+* Force a library's logger to push its log messages to the application's log writers.
+* Use library's logger without importing Seelog package in external application.
 
-## How to write a library
+## So, how to write such a library?
 
-To write a developer-friendly library, which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go') and modify it if you need to give user more options:
+To write a user- (developer)-friendly library, which uses Seelog inside, you may use the following template (it is convenient to put it in a separate file like 'log.go') and modify it as you need more options:
 
 ```go
 package yourlibrary 
