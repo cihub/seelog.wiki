@@ -15,7 +15,7 @@ func main() {
 
 ## Loading config
 
-Most wiki sections cover Seelog tuning using a config. There are several funcs in the 'seelog' package that help you create and load the config.
+Most wiki sections cover Seelog tuning using configs. There are several funcs in the Seelog package that help you create and load configs.
 
 ```go
 logger, err := log.LoggerFromConfigAsFile("seelog.xml")
@@ -35,12 +35,12 @@ NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is descr
 
 In many scenarios log information generated cannot be processed in the main goroutine. In these cases we suggest asynchronous loggers which work in a non-blocking mode sequentially gulping down the buffered messages from the queue. In such situations it is crucial to be sure enough that no log data losses if an application suffers a panic crash. We resolved it with log.Flush() in the defer block of the main function, what guarantees that all the messages left in a log message queue will be normally processed independently of whether the application panics or not.
 
-NOTE: The only place where the defer block must be put is the **main function** of an executable, **before** any usages of the seelog constructs. Don't bother about  deferred flushing when writing packages: [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
+NOTE: The only place where the defer block must be put is the **main function** of an executable, **before** any uses of the Seelog constructs. Don't bother about  deferred flushing when writing packages: [Writing libraries with Seelog](https://github.com/cihub/seelog/wiki/Writing-libraries-with-Seelog)
 
 ## ReplaceLogger and UseLogger
 
-Both funcs change the package level variable responsible for the current logger. This variable is used in package level funcs 'Trace', 'Debug', etc.
+Both funcs change the package level variable responsible for the current logger. This variable is used in package level funcs 'Trace', 'Debug', etc. However, mind the difference.
 
-The former correctly closes the previous logger (with flushing log data) and then replaces the old one with the new one. This is the most recommended func when you change one configuration to another.
+The former correctly closes the previous logger (with flushing log data) and then replaces it with a new one. This is the most recommended method when you change log configurations.
 
-The latter only flushes the previous logger (without closing it) and then replaces it with the new one. This func should be used when you 'switch' between loggers and you don't need to close any of them when changing.
+The latter only flushes the previous logger (without closing it) and then replaces it with a new one. This method should be used when you 'switch' between loggers if you are indifferent to closing the old logger.
