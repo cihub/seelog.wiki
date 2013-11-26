@@ -1,6 +1,6 @@
 ## Why?
 
-You might ask: What's up with libraries! The short answer is they are designed to be used in outer code, which may have its own logging policy. So, if you design a library for external use, it's a great practice to expose functions which allow to control log configuration of the library.
+You might ask: What's up with libraries! Nothing. You'd just better to bear in mind that they are designed to be used in outer code, which may have its own logging policy. So, if you intend a library for external use, it's common practice to expose functions, which allow to handily control log configuration of the library.
 
 The most obvious features overwhelming majority of developers would like to see include:
 
@@ -11,7 +11,7 @@ The most obvious features overwhelming majority of developers would like to see 
 
 ## How to write a library
 
-To write a developer-friendly library, which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go') and modify it if you need to give user some more options:
+To write a developer-friendly library, which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go') and modify it if you need to give user more options:
 
 ```go
 package yourlibrary 
@@ -62,15 +62,15 @@ func FlushLog() {
 }
 ```
 
-By doing that you allow your library users to do anything they need about your library log:
+Such technique allows users to do anything with your library log:
 
-* Log is disabled by default
-* Specific logger can be passed to the library using a 'yourLibrary.UseLogger(...)' call
-* You can enable library log without importing Seelog with a 'yourLibrary.SetLogWriter(writer)' call
+* Leave library's logger disabled. 
+* Replace it with a custom logger using 'yourLibrary.UseLogger(customLogger)' call.
+* Utilize library log without importing Seelog using 'yourLibrary.SetLogWriter(customWriter)' call.
 
 ### Custom receivers
 
-In version 'v2.5', a new feature was introduced: [Custom receivers](https://github.com/cihub/seelog/wiki/custom-receivers). Using custom receivers, you may connect seelog to almost any other log system/log consumer. So if you are using seelog v2.5 or above, the template above may be changed to something more flexible using ```seelog.LoggerFromWriterWithMinLevelAndFormat``` or even ```seelog.LoggerFromCustomReceiver```.
+In version 'v2.5', a new feature was introduced: [Custom receivers](https://github.com/cihub/seelog/wiki/custom-receivers). Using custom receivers, you may connect Seelog to almost any other log system/log consumer. So if you are using Seelog v2.5 or above, the template above may be changed to something more flexible using ```seelog.LoggerFromWriterWithMinLevelAndFormat``` or even ```seelog.LoggerFromCustomReceiver```.
 
 ## Avoid using package level funcs in libraries
 
@@ -78,8 +78,8 @@ Because it can result in a non-predictable behavior. Package level funcs (Trace,
 
 ## Demonstration
 
-There is a demonstration of recommendations, given above in **seelog-examples/library**. There are several packages there that implement the following:
+Demonstration and recommendations given above are collected in **seelog-examples/library**. There you'll fined packages which implement:
 
-* Library package
-* App that uses it with Seelog features
-* App that uses it without importing Seelog
+* Library package,
+* App that uses it with Seelog features,
+* App that uses it without importing Seelog.
