@@ -1,6 +1,6 @@
 Sometimes you may want to strip debug symbols from your final binary executable file to reduce its size after the program has been debugged and to limit dynamically bound symbols.
 
-For example you can do it this way: 
+For example, you can do it this way: 
 
 ```
 go build -ldflags '-s'
