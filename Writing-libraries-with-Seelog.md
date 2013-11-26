@@ -74,11 +74,11 @@ In version 'v2.5', a new feature was introduced: [Custom receivers](https://gith
 
 ## Avoid using package level funcs in libraries
 
-Because it can result in a non-predictable behavior. Package level funcs (Trace, Debug, ... , UseConfig, ReplaceConfig, Flush, ...) are designed to be used in final applications. Use library-level logger variables like in example above.
+Asynchronous use of your library in external applications can result in an unpredictable behavior of package level funcs (Trace, Debug, ... , UseConfig, ReplaceConfig, Flush, ...) as they are designed to be only used in final applications. Use library-level logger variables instead (see, example above).
 
 ## Demonstration
 
-Demonstration and recommendations given above are collected in **seelog-examples/library**. There you'll fined packages which implement:
+Demonstration and recommendations given above are collected in **seelog-examples/library**. There you'll find there packages which implement:
 
 * Library package,
 * App that uses it with Seelog features,
