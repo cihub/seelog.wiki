@@ -1,6 +1,6 @@
 ## Why?
 
-You might ask: What's up with libraries! Nothing. You'd just better to bear in mind that they are designed to be used in outer code, which may have its own logging policy. So, if you intend a library for external use, it's common practice to expose functions, which allow to handily control log configuration of the library.
+You might ask: What's up with libraries! Nothing. You'd just better to bear in mind that they are designed to be used in outer code, which may have its own logging policy. So, if you intend a library for external use, it's common practice to expose functions which allow to handily control log configuration of the library.
 
 The most obvious features overwhelming majority of developers would like to see include:
 
