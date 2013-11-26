@@ -54,7 +54,7 @@ has the same meaning as
 
 ## Filter dispatcher
 
-**Function:** sends received messages to all children nodes only if the log level of the received message is in the 'allowed' list
+**Function:** Sends received messages to all children nodes only if the log level of the received message is in the 'allowed' list
 
 **Element name:** filter
 
