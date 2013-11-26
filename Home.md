@@ -36,7 +36,7 @@ Seelog examples can be found here: [seelog-examples](https://github.com/cihub/se
 
 # Reference
 
-* [Dispatchers](https://github.com/cihub/seelog/wiki/Dispatcher-reference)
+* [Dispatchers](https://github.com/cihub/seelog/wiki/Dispatchers)
 * [Receivers](https://github.com/cihub/seelog/wiki/Receiver-reference)
 * [Formats](https://github.com/cihub/seelog/wiki/Format-reference)
 * [Types](https://github.com/cihub/seelog/wiki/Logger-types-reference)
