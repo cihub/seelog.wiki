@@ -1,17 +1,17 @@
 ## Why?
 
-You might ask: What is so special about the libraries. The short answer is they are designed to be used in other code, that may have its own log policy. So, if you design a library for external use, it's great practice to expose functions which allow to control log configuration of the library.
+You might ask: What's up with libraries! The short answer is they are designed to be used in outer code, which may have its own logging policy. So, if you design a library for external use, it's a great practice to expose functions which allow to control log configuration of the library.
 
 The most obvious features overwhelming majority of developers would like to see include:
 
-* Disabling log from a library
-* Make a special logger for a library
-* Force a library to run its log messages in the same log files as the application
-* Write library log without importing 'seelog'
+* Disabling log from a library.
+* Make a special logger for a library.
+* Force a library to push its log messages to the application's log writers.
+* Write library log without importing 'seelog'.
 
 ## How to write a library
 
-To write a user-friendly library which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go') and modify it if you need to give user some more options:
+To write a developer-friendly library, which uses Seelog inside, you may use the following template (It is convenient to put it in a separate file like 'log.go') and modify it if you need to give user some more options:
 
 ```go
 package yourlibrary 
@@ -25,10 +25,11 @@ import (
 var logger seelog.LoggerInterface
 
 func init() {
+	// Disable logger by default.
 	DisableLog()
 }
 
-// DisableLog disables all library log output
+// DisableLog disables all library log output.
 func DisableLog() {
 	logger = seelog.Disabled
 }
