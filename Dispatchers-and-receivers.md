@@ -98,7 +98,7 @@ A working demo of dispatcher/receiver functionality can be found here: [outputs]
 
 ## List of dispatchers
 
-Check the [Reference](https://github.com/cihub/seelog/wiki/Dispatcher-reference)
+Check the [Reference](https://github.com/cihub/seelog/wiki/Dispatchers)
 
 ## List of receivers
 
