@@ -1,4 +1,4 @@
-## Splitter dispatcher
+### Splitter dispatcher
 
 **Function:** Sends received messages to all children nodes
 
@@ -52,7 +52,7 @@ has the same meaning as
 
  ,but the latter is not syntactically correct.
 
-## Filter dispatcher
+### Filter dispatcher
 
 **Function:** Sends received messages to all children nodes only if the log level of the received message is in the 'allowed' list
 
