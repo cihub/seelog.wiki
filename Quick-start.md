@@ -13,9 +13,23 @@ func main() {
 
 'Info' is just one of the log levels supported by Seelog. You can also use Trace, Debug, Info, Warn, Error, Critical levels.
 
+## Basic config
+
+This is an example of seelog config that redirects its output to console using default formatting options, constraints, etc. 
+
+```xml
+<seelog>
+	<outputs>
+		<console />
+	</outputs>
+</seelog>
+```
+
+Most wiki sections cover Seelog tuning using configs.
+
 ## Loading config
 
-Most wiki sections cover Seelog tuning using configs. There are several funcs in the Seelog package that help you create and load configs.
+There are several funcs in the Seelog package that help you load configs.
 
 ```go
 logger, err := log.LoggerFromConfigAsFile("seelog.xml")
@@ -27,7 +41,7 @@ if err != nil {
 log.ReplaceLogger(logger)
 ```
 
-There are also 'LoggerFromConfigAsBytes' and 'LoggerFromWriterWithMinLevel' funcs. The former is obvious, the latter is used to write log to an io.Writer and avoid creating Seelog xml configs.
+There are also 'LoggerFromConfigAsBytes', 'LoggerFromConfigAsString'.
 
 NOTE: You can run 'ReplaceLogger' at any time. Configurations switching is described here: [Changing config on the fly](https://github.com/cihub/seelog/wiki/Changing-config-on-the-fly)
 
