@@ -111,4 +111,4 @@ This config would work exactly as it seems to. But if you wrote these exceptions
 ## Demonstration
 
 A working example of different configurations exceptions/constraints can be found here:
-**examples/exceptions**
+[examples/exceptions](https://github.com/cihub/seelog-examples/blob/master/exceptions_main.go)
