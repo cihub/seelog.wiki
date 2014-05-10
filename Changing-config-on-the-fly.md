@@ -4,7 +4,7 @@ Seelog was designed to be as stateless as possible: There is no initialization s
 
 We have a test which demonstrates the logger switching in 1000 logging goroutines _after each message_.
 
-It is located here: [stresstest](https://github.com/cihub/seelog-examples/tree/master/stresstest)
+It is located here: [stresstest](https://github.com/cihub/seelog-examples/blob/master/stresstest_main.go)
 
 Result of one of latest stress test runs:
 
