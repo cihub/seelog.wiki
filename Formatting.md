@@ -10,11 +10,11 @@ Seelog provides functionality to change format of messages that are sent to byte
 </formats>
 ```
 
-Each 'format' node has an 'id' and 'format' attributes. Id is a unique identifier of the format that is used to link format to dispatchers/receivers. The 'format' attribute is used to specify the format string with special 'verbs', starting with '%' symbol. These verbs are replaced with context values or special strings when message is written to byte receiver.
+Each 'format' node has an 'id' and 'format' attributes. Id is a unique identifier of the format that is used to link format to dispatchers/receivers. The 'format' attribute is used to specify the format string with special formatter objects, starting with '%' symbol. These special symbols are replaced with context values or special strings when message is written to byte receiver.
 
 To check how formats are linked to dispatchers/receivers, check the 'Formatting' part of this section: [Dispatchers-and-receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
 
-## List of verbs
+## List of symbols
 
 Check the [Reference](https://github.com/cihub/seelog/wiki/Format-reference).
 
