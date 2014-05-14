@@ -208,3 +208,14 @@
 	</outputs>
 </seelog>
 ```
+
+```xml
+<outputs>
+  <conn formatid="syslog" net="tcp4" addr="server.address:5514" tls="true" insecureskipverify="true" />
+</outputs>
+<formats>
+  <format id="syslog" format="%CustomSyslogHeader(20) %Msg%n"/>
+</formats>
+```
+
+For **%CustomSyslogHeader** example code check the [custom formatters](https://github.com/cihub/seelog/wiki/Custom-formatters) section.
