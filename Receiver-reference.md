@@ -196,6 +196,8 @@
 * **net** - network ( "tcp", "udp", "tcp4", "udp4", ... )
 * **addr** - network address ( ":1000", "127.0.0.1:8888", ... )
 * **reconnectonmsg** - If true connection will be opened on each write otherwise on first write. Default - false.
+* **useTLS** - if true, TLS will be used.
+* **insecureSkipVerify** - sets the InsecureSkipVerify flag of the tls.Config. Use it if **useTLS** is set.
 
 **Example:**
 
