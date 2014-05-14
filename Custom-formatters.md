@@ -32,10 +32,10 @@ func createMyLevelFormatter(params string) log.FormatterFunc {
 }
 
 func init() {
-	err := log.RegisterCustomFormatter("MyLevel", createMyLevelFormatter)
-        if err != nil {
-             ...
-        }
+    err := log.RegisterCustomFormatter("MyLevel", createMyLevelFormatter)
+    if err != nil {
+         ...
+    }
 }
 ```
 
@@ -102,10 +102,10 @@ func init() {
 	hostName, _ = os.Hostname()
 	pid = os.Getpid()
 
-        err := log.RegisterCustomFormatter("CustomSyslogHeader", createMyLevelFormatter)
-        if err != nil {
-             ...
-        }
+    err := log.RegisterCustomFormatter("CustomSyslogHeader", createMyLevelFormatter)
+    if err != nil {
+        ...
+    }
 }
 ```
 
