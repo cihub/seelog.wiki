@@ -102,7 +102,7 @@ func init() {
 	hostName, _ = os.Hostname()
 	pid = os.Getpid()
 
-    err := log.RegisterCustomFormatter("CustomSyslogHeader", createMyLevelFormatter)
+    err := log.RegisterCustomFormatter("CustomSyslogHeader", createSyslogHeaderFormatter)
     if err != nil {
         ...
     }
