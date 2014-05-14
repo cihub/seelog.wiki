@@ -112,8 +112,8 @@ func init() {
 Now you can use the registered 'CustomSyslogHeader' in your configs:
 
 ```xml
-<outputs formatid="syslog">
-  <conn net="tcp4" addr="server.address:5514" useTLS="true" insecureSkipVerify="true" />
+<outputs>
+  <conn formatid="syslog" net="tcp4" addr="server.address:5514" useTLS="true" insecureSkipVerify="true" />
 </outputs>
 <formats>
   <format id="syslog" format="%CustomSyslogHeader(20) %Msg%n"/>
