@@ -14,7 +14,7 @@ Each 'format' node has an 'id' and 'format' attributes. Id is a unique identifie
 
 To check how formats are linked to dispatchers/receivers, check the 'Formatting' part of this section: [Dispatchers-and-receivers](https://github.com/cihub/seelog/wiki/Dispatchers-and-receivers)
 
-## List of symbols
+## List of formatters
 
 Check the [Reference](https://github.com/cihub/seelog/wiki/Format-reference).
 
