@@ -21,3 +21,7 @@ Check the [Reference](https://github.com/cihub/seelog/wiki/Format-reference).
 ## Predefined formats
 
 Check the [Predefined formats](https://github.com/cihub/seelog/wiki/Predefined-formats) section.
+
+## Custom formatters
+
+If you need to create your own custom formatters, check the [custom formatters](https://github.com/cihub/seelog/wiki/Custom-formatters) section.
