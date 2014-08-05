@@ -16,7 +16,7 @@ The main goal of making such configurations is to create different groups with c
         <splitter formatid="common">
             <console/>
             <file path="file.log"/>
-            <network address="192.168.0.2" port="8123"/>
+            <conn addr="192.168.0.2:8123"/>
         </splitter>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
@@ -41,7 +41,7 @@ So, here we use a 'splitter' element to group three receivers by format ('common
     <outputs formatid="common">
         <console/>
         <file path="file.log"/>
-        <network address="192.168.0.2" port="8123"/>
+        <conn addr="192.168.0.2:8123"/>
         <filter levels="critical">
             <file path="critical.log" formatid="critical"/>
             <smtp formatid="criticalemail" senderaddress="noreply-notification-service@none.org" sendername="Automatic notification service" hostname="mail.none.org" hostport="587" username="nns" password="123">
