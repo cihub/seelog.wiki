@@ -58,3 +58,7 @@ Both funcs change the package level variable responsible for the current logger.
 The former correctly closes the previous logger (with flushing log data) and then replaces it with a new one. This is the most recommended method when you change log configurations.
 
 The latter only flushes the previous logger (without closing it) and then replaces it with a new one. This method should be used when you change loggers and are indifferent to closing the old logger.
+
+## Demo config with all features
+
+There is a demo config which demonstrates most of the features in one place: [example config](https://github.com/cihub/seelog/wiki/Example-config). You can check it before diving into all of the features.
