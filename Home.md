@@ -17,6 +17,7 @@ If you are new to Seelog, we recommend to read the following sections from top t
 * [Formatting](https://github.com/cihub/seelog/wiki/Formatting)
 * [Colored output](https://github.com/cihub/seelog/wiki/Colorizing-output)
 * [Migrating from standard log pkg](https://github.com/cihub/seelog/wiki/Migration-from-standard-log-package)
+* [Example config](https://github.com/cihub/seelog/wiki/Example-config)
 
 ## Advanced sections:
 
