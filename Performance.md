@@ -8,7 +8,7 @@ If you have 'levels="off"' in your config, you don't get any visible effect from
 
 **X-axis**:Log statements count
 
-![Disabled](https://github.com/downloads/cihub/seelog/LogDisabled.png)
+![Disabled](https://github.com/cihub/seelog-examples/blob/master/images/perf2.png)
 
 ## Different loggers
 
@@ -60,7 +60,7 @@ _Debug (Synchronous)_:
 </seelog>
 ```
 
-![Configs](https://github.com/downloads/cihub/seelog/ConfigComparison.png)
+![Configs](https://github.com/cihub/seelog-examples/blob/master/images/perf.png)
 
 
 ## What affects performance
