@@ -147,13 +147,26 @@
 * **hostport** - TCP port of the post server (typically - 587)
 * **username** - user name used to login to the post server
 * **password** - password to the post server
-
+* **subject** - subject of the email
 
 ### Subelement: recipient
 
 **Allowed attributes:**
 
 * **address** - email address of the recipient (who receives messages from notifiers)
+
+### Subelement: header
+
+**Allowed attributes:**
+
+* **name** - name of the header
+* **value** - value of the header
+
+### Subelement: cacertdirpath
+
+**Allowed attributes:**
+
+* **path** - path to the directory with PEM certificate files.
 
 **Example:**
 
@@ -172,8 +185,13 @@
 <seelog>
   <outputs>
    <filter levels="error,critical">
-    <smtp senderaddress="nns@none.org" sendername="ANS" hostname="mail.none.org" hostport="587" username="nns" password="123">
+    <smtp senderaddress="nns@none.org" sendername="ANS" hostname="mail.none.org" hostport="587" username="nns" password="123" subject="test">
+     <cacertdirpath path="cacdp1"/>
      <recipient address="hans-meier@none.com"/>
+     <header name="Priority" value="Urgent" />
+     <header name="Importance" value="high" />
+     <header name="Sensitivity" value="Company-Confidential" />
+     <header name="Auto-Submitted" value="auto-generated" />
     </smtp>
    </filter>
   </outputs>
