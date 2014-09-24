@@ -166,7 +166,7 @@
 
 **Allowed attributes:**
 
-* **path** - path to the directory with PEM certificate files.
+* **path** - path to a directory with PEM certificate files.
 
 **Example:**
 
