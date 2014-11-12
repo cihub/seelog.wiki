@@ -4,11 +4,7 @@ We use 'receiver' term for back-end byte receivers, like log files, network chan
 ### Dispatchers
 We use 'dispatcher' term for intermediate elements which send messages to multiple underlying receivers/dispatchers.
 ### Example
-We will visualize these two concepts with an example. Here the dispatchers are green and receivers are white. Note the 'filter' dispatcher: it sends only 'critical' messages to its underlying elements.
-
-![Example of dispatchers and receivers](https://github.com/downloads/cihub/seelog/DispRecExample.png)
-
-The main goal of making such configurations is to create different groups with common format options or allowed log levels. For example, let's create an example config for the diagram above:
+The main goal of making dispatcher/receiver configurations is to create different groups with common format options or allowed log levels. For example, let's create an example config for the diagram above:
 
 ```xml
 <seelog>
