@@ -54,10 +54,6 @@ So, here we use a 'splitter' element to group three receivers by format ('common
 </seelog>
 ```
 
-This config would practically do the same as the previous but it is more efficient. Dispatcher diagram for this config looks like:
-
-![Dispatcher example 2](https://github.com/downloads/cihub/seelog/DispRecExample2.png)
-
 ## Formatting
 
 Formats are applied _only when writing_ to a byte-receiver. Dispatchers inherit format identifiers if 'formatid' is not set. Dispatchers and byte-receivers override any inherited formats if 'format id' is set.
