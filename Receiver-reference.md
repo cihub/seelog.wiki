@@ -53,11 +53,9 @@
 
 * **formatid** - format that will be used by this receiver
 * **filename** - path to the log file. On creation, this path is split into folder path and actual file name. The latter will be used as a common part for all files, that act in rolling:
-  * In case of 'date' rolling, the file names will be formed this way: 
+  * In case of 'date' rolling, the file names will be formed this way: **filename.DATE_PATTERN**.
+    For examples: app.log.11.Aug.13, app.log.11.Aug.14, app.log.11.Aug.15, ...
 
-  ```go
-     time.Now().Format(rollfileWriter.datePattern)+" "+rollFileWriter.fileName)
-  ```
   * In case of 'size' rolling, the file names will be formed this way: "**filename.#**". 
     For example: app.log, app.log.1, app.log.2, app.log.3, ...
 * **type** - rotation type: "date" or "size"
