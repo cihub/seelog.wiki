@@ -17,7 +17,7 @@ Each of these techniques is best used in a typical scenario. There are several s
 
 This is the scenario when you use seelog in all your code, but under some circumstances, want to just redirect all its output to another logging system. For example, you'd like to leave seelog calls there to be able to return to its functionality later, but currently you would like to just use it as a proxy.
 
-In this scenario, seelog doesn't use any of its filter/exception/dispatching functionality and just stands as a proxy.
+In this scenario, seelog doesn't use any of its filter/dispatching functionality and just stands as a proxy.
 
 There are two sub-cases of this scenario:
 
