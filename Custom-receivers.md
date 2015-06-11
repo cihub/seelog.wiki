@@ -489,7 +489,7 @@ func HttpHandler(rw http.ResponseWriter, req *http.Request) {
 	if err != nil {
 		// do something
 	}
-	defer l.Flush()
+	defer l.Close()
 
 	l.Debugf("Test %d", 12345)
 	l.Info("Test")
