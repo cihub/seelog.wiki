@@ -62,6 +62,7 @@
 * **namemode** - naming mode of rolled files. Possible values: "postfix", "prefix". If set to "postfix", rolled files look like 'file.log.1', 'file.log.02.01.2006'. If set to 'prefix': '1.file.log', '02.01.2006.file.log'. Default is 'postfix'.
 * **maxrolls** - Maximal count of renamed files. When this limit is exceeded, older rolls are removed. Should be >= zero. NOTE: Before version **2.3** this attribute was not applicable to the 'date' rolling writer.
 * **archivetype** - an attribute used to specify the type of the archive where old rolls are stored instead of removal. Possible values: "none", "zip". If set to "none", no archivation is performed (old rolls are just deleted).
+* **archiveexploded** - an attribute used to specify whether logs should be exploded or grouped inside the same archive file.
 * **archivepath** - an attribute used when **archivetype** is not set to "none". Specifies the path of the archive where old rolls are stored. 
 
 **Attributes, allowed with 'size' type:**
