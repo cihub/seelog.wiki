@@ -71,6 +71,7 @@
 **Attributes, allowed with 'date' type:**
 * **datepattern** - This is the pattern that would be used in 'time.LocalTime().Format' to form a file name. The "date" (actually, this means both date & time) rolling occurs when 'time.LocalTime().Format(rollFileWriter.datePattern)' returns something different than the current file name. This means that you create daily rotation using a format with a day identifier like **"02.01.2006"**. Or you can create an hourly rotation using a format with an hour identifier like **"02.01.2006.15"**.
 * **fullname** - a boolean attribute that affects the current file name. If set to "true", then current file name will use the same naming convention as the roll names. For example, log files list will look like ```app.log.11.Aug.13, app.log.11.Aug.14, app.log.11.Aug.15, ...``` instead of ```app.log, app.log.11.Aug.14, app.log.11.Aug.15, ...```. Default is "false".
+
 **Important:** 
 * Do not use any special symbols that are not allowed in filenames. 
 * Do not use the same file in multi-process environment to avoid log inconsistency.
