@@ -78,7 +78,7 @@ var levelToSyslogSeverity = map[log.LogLevel]int{
 	log.TraceLvl:    7,
 	log.DebugLvl:    7,
 	log.InfoLvl:     6,
-	log.WarnLvl:     5,
+	log.WarnLvl:     4,
 	log.ErrorLvl:    3,
 	log.CriticalLvl: 2,
 	log.Off:         7,
